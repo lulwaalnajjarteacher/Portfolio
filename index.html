@@ -151,7 +151,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
 
 <section id="songs"><div class="wrap">
   <h2>الأناشيد</h2>
-  <p class="lead">أناشيد قصصنا، نسمعها وننشدها معاً.</p>
+  <p class="lead">فيديوهات أناشيد قصصنا، نشاهدها وننشدها معاً.</p>
   <div class="grid" id="songsGrid"></div>
 </div></section>
 
@@ -215,14 +215,14 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
 
   const folderPic = ([bg, c]) => `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice"><rect width="320" height="140" fill="${bg}"/><circle cx="42" cy="34" r="9" fill="#fff"/><circle cx="282" cy="110" r="12" fill="#fff"/><g transform="translate(160 74)" stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><path d="M-70 -42 H-24 L-12 -28 H70 V42 H-70Z" fill="${c}"/><path d="M-70 -14 H70 V42 H-70Z" fill="#fff" opacity=".55"/></g></svg>`;
 
-  const notePic = ([bg, c]) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/><circle cx="44" cy="40" r="10" fill="#fff"/><circle cx="280" cy="146" r="14" fill="#fff"/><g stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><path d="M138 126 V50 L214 36 V112" fill="none" stroke-width="7" stroke-linecap="round"/><path d="M138 50 L214 36 V56 L138 70Z" fill="#1f2a44"/><ellipse cx="124" cy="128" rx="20" ry="15" fill="${c}"/><ellipse cx="200" cy="114" rx="20" ry="15" fill="${c}"/></g></svg>`;
+  const notePic = ([bg, c]) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/><circle cx="44" cy="40" r="10" fill="#fff"/><circle cx="280" cy="146" r="14" fill="#fff"/><g stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><rect x="92" y="42" width="136" height="96" rx="20" fill="${c}"/><path d="M146 70 L184 90 L146 110Z" fill="#fff"/></g><g fill="#1f2a44"><path d="M246 46 V24 L266 20 V40" fill="none" stroke="#1f2a44" stroke-width="4" stroke-linecap="round"/><ellipse cx="241" cy="47" rx="7" ry="5"/><ellipse cx="261" cy="41" rx="7" ry="5"/></g></svg>`;
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ar = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
   const safeLink = l => {
     l = String(l || "").trim();
     if (/^https:\/\/[^\s"'<>]+$/i.test(l)) return l;
-    if (/^(?!\/\/)[\w\-./%]+\.html$/i.test(l) && !l.includes("..")) return l;
+    if (/^(?!\/\/)[\w\-./%]+\.(html|mp4|webm)$/i.test(l) && !l.includes("..")) return l;
     return "#";
   };
 
@@ -269,7 +269,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
         <h3>${esc(it.name)}</h3>
         ${it.idea ? `<p class="idea"><b>الفكرة:</b> ${esc(ar(it.idea))}</p>` : ""}
         ${it.desc ? `<p class="desc">${esc(ar(it.desc))}</p>` : ""}
-        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isSong ? "استمع 🎵" : isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
+        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isSong ? "شاهد النشيد 🎬" : isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
       </div>
     </article>`;
   }
@@ -289,7 +289,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
       : `<div class="empty">قصص جديدة قريباً 📚</div>`;
     document.getElementById("songsGrid").innerHTML = songs.length
       ? songs.map((s, i) => card(s, i, "song")).join("")
-      : `<div class="empty">أناشيد جديدة قريباً 🎵</div>`;
+      : `<div class="empty">فيديوهات الأناشيد قريباً 🎬</div>`;
     document.getElementById("filesGrid").innerHTML = files.map((f, i) => card(f, i, "file")).join("");
   }
 
