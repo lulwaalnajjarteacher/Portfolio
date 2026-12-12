@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="لعبة تعليمية تفاعلية مستوحاة من قصة الفكرة الشقية - مبادرة طفل يقرأ - روضة القصور - تصميم المعلمة أ. لولوة عدنان النجار">
+    <meta name="author" content="أ. لولوة عدنان النجار - روضة القصور">
+    <!-- وسوم المشاركة على وسائل التواصل الاجتماعي والواتساب -->
+    <meta property="og:title" content="مغامرة الفكرة الشقية - روضة القصور">
+    <meta property="og:description" content="لعبة تفاعلية ممتعة لأطفال روضة القصور مستوحاة من قصة الفكرة الشقية - مبادرة طفل يقرأ 🇰🇼">
+    <meta property="og:type" content="website">
+    
+    <title>مغامرة الفكرة الشقية - روضة القصور</title>
+    
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط عربي مناسب للأطفال (Tajawal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tone.js للمؤثرات الصوتية -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            background: linear-gradient(135deg, #FEF3C7 0%, #E0F2FE 50%, #DCFCE7 100%);
+            overflow-x: hidden;
+        }
+
+        /* حركات مخصصة للأطفال */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.8)); }
+            50% { filter: drop-shadow(0 0 20px rgba(250, 204, 21, 1)); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.08); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        .idea-bulb {
+            animation: float 3s ease-in-out infinite, pulse-glow 2s infinite;
+        }
+
+        .pop-in {
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .shake-anim {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        /* تنسيق العناصر القابلة للسحب */
+        .draggable-item {
+            cursor: grab;
+            transition: transform 0.2s, box-shadow 0.2s;
+            touch-action: none; /* منع التمرير عند لمس العنصر القابل للسحب فقط */
+        }
+        .draggable-item:active {
+            cursor: grabbing;
+        }
+        .dragging-clone {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: scale(1.15) rotate(-5deg);
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.25));
+            transition: none;
+        }
+
+        /* مناطق الإفلات */
+        .drop-zone {
+            transition: all 0.3s ease;
+        }
+        .drop-zone.highlight {
+            transform: scale(1.05);
+            background-color: rgba(254, 240, 138, 0.6);
+            border-color: #F59E0B;
+            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
+        }
+
+        /* أزرار ثلاثية الأبعاد للأطفال */
+        .kid-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        .kid-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center p-3 sm:p-6 text-slate-800">
+
+    <!-- الشريط العلوي: شعار الروضة ومؤشر التقدم -->
+    <header class="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-3xl p-3 sm:p-4 shadow-lg border-4 border-amber-300 flex flex-wrap justify-between items-center gap-3 z-10">
+        <div class="flex items-center gap-3">
+            <!-- أيقونة الفكرة الشقية SVG -->
+            <div class="w-12 h-12 sm:w-14 sm:h-14 bg-amber-100 rounded-2xl flex items-center justify-center border-2 border-amber-400">
+                <svg class="w-10 h-10 idea-bulb" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="42" r="28" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>
+                    <path d="M38 66 L62 66 L58 82 L42 82 Z" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+                    <circle cx="42" cy="38" r="3.5" fill="#1E293B"/>
+                    <circle cx="58" cy="38" r="3.5" fill="#1E293B"/>
+                    <path d="M40 48 Q50 58 60 48" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                    <text x="68" y="25" font-size="24" font-weight="bold" fill="#EA580C">؟</text>
+                </svg>
+            </div>
+            <div>
+                <span class="inline-block bg-emerald-100 text-emerald-800 text-xs sm:text-sm font-extrabold px-3 py-0.5 rounded-full border border-emerald-300 mb-1">
+                    🏫 روضة القصور - الكويت
+                </span>
+                <h1 class="text-xl sm:text-2xl font-black text-amber-600">مغامرة الفكرة الشقية</h1>
+            </div>
+        </div>
+
+        <!-- النجوم / المراحل (7 نجوم لـ 7 مراحل) -->
+        <div class="flex items-center gap-2 bg-sky-50 px-3 sm:px-4 py-2 rounded-2xl border-2 border-sky-200">
+            <span class="text-xs sm:text-base font-bold text-sky-800">النجوم:</span>
+            <div id="stars-container" class="flex gap-0.5 sm:gap-1 text-lg sm:text-2xl" aria-label="عداد النجوم">
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+                <span class="star opacity-30 transition-all duration-300">⭐</span>
+            </div>
+            <button onclick="toggleSound()" id="sound-btn" class="mr-1 sm:mr-2 p-2 bg-white rounded-xl shadow border border-slate-200 text-lg sm:text-xl cursor-pointer" title="تشغيل/إيقاف الصوت" aria-label="تشغيل أو إيقاف الصوت">
+                🔊
+            </button>
+        </div>
+    </header>
+
+    <!-- منطقة اللعب الرئيسية -->
+    <main id="game-container" class="w-full max-w-4xl flex-1 flex flex-col justify-center items-center my-4 relative">
+        <!-- سيتم حقن محتوى المراحل هنا ديناميكياً -->
+    </main>
+
+    <!-- صندوق رسائل التشجيع -->
+    <div id="feedback-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden items-center justify-center z-50 p-4" role="dialog" aria-modal="true">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full text-center border-4 border-emerald-400 shadow-2xl pop-in">
+            <div id="modal-emoji" class="text-6xl sm:text-7xl mb-4 animate-bounce">🎉</div>
+            <h2 id="modal-title" class="text-2xl sm:text-3xl font-black text-emerald-600 mb-2">أحسنت يا بطل!</h2>
+            <p id="modal-text" class="text-lg sm:text-xl font-bold text-slate-600 mb-6 leading-relaxed"></p>
+            <button id="modal-btn" onclick="nextLevel()" class="kid-btn w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black text-xl py-4 px-6 rounded-2xl border-b-4 border-emerald-700">
+                هيا نكمل القصة! ⬅️
+            </button>
+        </div>
+    </div>
+
+    <!-- تذييل الصفحة -->
+    <footer class="w-full max-w-4xl text-center text-slate-700 text-xs sm:text-sm font-bold py-2 bg-white/60 rounded-2xl px-4 backdrop-blur-sm border border-amber-200">
+        مستوحاة من قصة "الفكرة الشقية" - مبادرة طفل يقرأ 🇰🇼 | <span class="text-emerald-700 font-black">تصميم المعلمة: أ. لولوة عدنان النجار</span> - روضة القصور
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. إدارة الصوت والمؤثرات (Tone.js)
+        // ==========================================
+        let soundEnabled = true;
+        let synth = null;
+
+        function initAudio() {
+            try {
+                if (!synth && window.Tone) {
+                    Tone.start();
+                    synth = new Tone.PolySynth(Tone.Synth).toDestination();
+                }
+            } catch (e) {
+                console.warn("Audio context initialization skipped:", e);
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+        }
+
+        function playSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!synth) return;
+                const now = Tone.now();
+                if (type === 'pickup') {
+                    synth.triggerAttackRelease("C5", "16n", now);
+                } else if (type === 'success') {
+                    synth.triggerAttackRelease(["C5", "E5", "G5"], "8n", now);
+                } else if (type === 'error') {
+                    synth.triggerAttackRelease("A3", "8n", now);
+                } else if (type === 'win') {
+                    synth.triggerAttackRelease("C5", "8n", now);
+                    synth.triggerAttackRelease("E5", "8n", now + 0.15);
+                    synth.triggerAttackRelease("G5", "8n", now + 0.3);
+                    synth.triggerAttackRelease("C6", "4n", now + 0.45);
+                }
+            } catch (e) {
+                // تجاهل أخطاء الصوت في المتصفحات التي تمنع التشغيل التلقائي
+            }
+        }
+
+        // ==========================================
+        // 2. بيانات المراحل التعليمية التفاعلية
+        // ==========================================
+        let currentLevel = 0;
+        let completedTasksInLevel = 0;
+        const TOTAL_LEVELS = 7;
+
+        const SVGs = {
+            idea: `<svg class="w-20 h-20 sm:w-24 sm:h-24 idea-bulb mx-auto" viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="42" r="30" fill="#FACC15" stroke="#CA8A04" stroke-width="4"/>
+                    <path d="M36 68 L64 68 L59 85 L41 85 Z" fill="#94A3B8" stroke="#475569" stroke-width="3"/>
+                    <circle cx="40" cy="38" r="4" fill="#1E293B"/>
+                    <circle cx="60" cy="38" r="4" fill="#1E293B"/>
+                    <path d="M38 48 Q50 60 62 48" fill="none" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="50" y1="2" x2="50" y2="10" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="15" y1="20" x2="22" y2="25" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="85" y1="20" x2="78" y2="25" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+                   </svg>`
+        };
+
+        // ==========================================
+        // 3. نظام السحب والإفلات الموحد (لمس + فأرة)
+        // ==========================================
+        let activeDragItem = null;
+        let dragClone = null;
+        let dragOffsetX = 0;
+        let dragOffsetY = 0;
+
+        function setupDragAndDrop() {
+            const draggables = document.querySelectorAll('.draggable-item');
+            draggables.forEach(item => {
+                item.onpointerdown = handlePointerDown;
+            });
+        }
+
+        function handlePointerDown(e) {
+            if (this.dataset.locked === "true") return;
+            e.preventDefault();
+            initAudio();
+            playSound('pickup');
+
+            activeDragItem = this;
+            const rect = activeDragItem.getBoundingClientRect();
+            
+            dragOffsetX = e.clientX - rect.left;
+            dragOffsetY = e.clientY - rect.top;
+
+            dragClone = activeDragItem.cloneNode(true);
+            dragClone.classList.add('dragging-clone');
+            dragClone.style.width = rect.width + 'px';
+            dragClone.style.height = rect.height + 'px';
+            dragClone.style.left = rect.left + 'px';
+            dragClone.style.top = rect.top + 'px';
+            document.body.appendChild(dragClone);
+
+            activeDragItem.style.opacity = '0.3';
+
+            window.addEventListener('pointermove', handlePointerMove, { passive: false });
+            window.addEventListener('pointerup', handlePointerUp);
+        }
+
+        function handlePointerMove(e) {
+            if (!dragClone) return;
+            e.preventDefault();
+
+            const x = e.clientX - dragOffsetX;
+            const y = e.clientY - dragOffsetY;
+
+            dragClone.style.left = x + 'px';
+            dragClone.style.top = y + 'px';
+
+            const dropZones = document.querySelectorAll('.drop-zone');
+            dropZones.forEach(zone => {
+                const zRect = zone.getBoundingClientRect();
+                if (e.clientX >= zRect.left && e.clientX <= zRect.right &&
+                    e.clientY >= zRect.top && e.clientY <= zRect.bottom) {
+                    zone.classList.add('highlight');
+                } else {
+                    zone.classList.remove('highlight');
+                }
+            });
+        }
+
+        function handlePointerUp(e) {
+            window.removeEventListener('pointermove', handlePointerMove);
+            window.removeEventListener('pointerup', handlePointerUp);
+
+            if (!activeDragItem || !dragClone) return;
+
+            let dropped = false;
+            const dropZones = document.querySelectorAll('.drop-zone');
+
+            dropZones.forEach(zone => {
+                zone.classList.remove('highlight');
+                const zRect = zone.getBoundingClientRect();
+                
+                if (e.clientX >= zRect.left && e.clientX <= zRect.right &&
+                    e.clientY >= zRect.top && e.clientY <= zRect.bottom) {
+                    
+                    const itemMatch = activeDragItem.dataset.match;
+                    const zoneAccept = zone.dataset.accept;
+
+                    if (itemMatch === zoneAccept && zone.dataset.filled !== "true") {
+                        dropped = true;
+                        handleSuccessfulDrop(activeDragItem, zone);
+                    } else {
+                        playSound('error');
+                    }
+                }
+            });
+
+            if (!dropped) {
+                activeDragItem.style.opacity = '1';
+            }
+
+            if (dragClone && dragClone.parentNode) {
+                dragClone.parentNode.removeChild(dragClone);
+            }
+            dragClone = null;
+            activeDragItem = null;
+        }
+
+        // ==========================================
+        // 4. منطق المراحل والتفاعل
+        // ==========================================
+        function updateStars() {
+            const stars = document.querySelectorAll('.star');
+            stars.forEach((star, idx) => {
+                if (idx < currentLevel) {
+                    star.classList.remove('opacity-30');
+                    star.classList.add('scale-125');
+                }
+            });
+        }
+
+        function showModal(emoji, title, text, btnText) {
+            playSound('win');
+            document.getElementById('modal-emoji').textContent = emoji;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-text').textContent = text;
+            document.getElementById('modal-btn').textContent = btnText;
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function nextLevel() {
+            const modal = document.getElementById('feedback-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            currentLevel++;
+            updateStars();
+            renderLevel();
+        }
+
+        function handleChoiceClick(btn, isCorrect, successEmoji, successTitle, successText, nextBtnText) {
+            initAudio();
+            if (isCorrect) {
+                btn.classList.remove('bg-white', 'border-slate-300', 'hover:border-amber-400');
+                btn.classList.add('bg-emerald-100', 'border-emerald-500', 'scale-105');
+                playSound('success');
+                
+                const allBtns = document.querySelectorAll('.choice-btn');
+                allBtns.forEach(b => b.disabled = true);
+
+                setTimeout(() => {
+                    showModal(successEmoji, successTitle, successText, nextBtnText);
+                }, 500);
+            } else {
+                playSound('error');
+                btn.classList.add('shake-anim', 'bg-red-100', 'border-red-400');
+                setTimeout(() => {
+                    btn.classList.remove('shake-anim', 'bg-red-100', 'border-red-400');
+                }, 500);
+            }
+        }
+
+        function renderLevel() {
+            const container = document.getElementById('game-container');
+            completedTasksInLevel = 0;
+
+            if (currentLevel === 0) {
+                container.innerHTML = `
+                    <div class="bg-white/95 rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-amber-400 text-center max-w-2xl w-full pop-in">
+                        ${SVGs.idea}
+                        <div class="flex flex-wrap justify-center gap-2 mt-3">
+                            <span class="inline-block bg-amber-100 text-amber-800 font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm border border-amber-300">
+                                📖 قصة: أ. مريم علي الحربي 🇰🇼
+                            </span>
+                            <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1 rounded-full text-xs sm:text-sm border border-emerald-300">
+                                👩‍🏫 تصميم المعلمة: أ. لولوة عدنان النجار
+                            </span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-black text-slate-800 mt-4 mb-4">
+                            مرحباً بأبطال روضة القصور! 👋
+                        </h2>
+                        <p class="text-lg sm:text-xl text-slate-600 font-bold leading-relaxed mb-8">
+                            في مدينتنا الجميلة، هناك <span class="text-amber-600 font-black">فكرة صغيرة وشقية</span> تقفز من رأس إلى رأس وتهمس:
+                            <br>«أكبر! أغرب! شيء لم يصنعه أحد!»
+                            <br>هل أنتم مستعدون لمساعدة أهل المدينة؟
+                        </p>
+                        <button onclick="currentLevel=1; renderLevel();" class="kid-btn bg-amber-500 hover:bg-amber-600 text-white font-black text-2xl py-4 px-10 rounded-3xl border-b-4 border-amber-700">
+                            ابدأ اللعب الآن 🚀
+                        </button>
+                    </div>
+                `;
+            } 
+            else if (currentLevel === 1) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-sky-300 pop-in">
+                        <div class="text-center mb-4">
+                            <span class="bg-sky-100 text-sky-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ١ من ${TOTAL_LEVELS}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-2">
+                                اسحب كل شيء كبير إلى صاحبه! 🎈
+                            </h2>
+                            <p class="text-slate-600 font-bold text-base sm:text-lg">
+                                همست الفكرة الشقية للجميع فصنعوا أشياءً عملاقة! ساعدهم في إيجاد أغراضهم:
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                            <div class="drop-zone bg-amber-50 border-4 border-dashed border-amber-400 rounded-3xl p-4 flex flex-col items-center justify-between min-h-[170px]" data-accept="bread" data-total="3">
+                                <div class="text-center">
+                                    <span class="text-5xl">👨‍🍳</span>
+                                    <h3 class="font-black text-lg text-amber-900 mt-1">الخبّاز</h3>
+                                    <p class="text-xs text-amber-700 font-bold">صنع أكبر رغيف!</p>
+                                </div>
+                                <div class="slot-preview w-full h-16 bg-white/70 rounded-2xl flex items-center justify-center text-slate-400 font-bold text-sm border border-amber-200">
+                                    اسحب الرغيف هنا
+                                </div>
+                            </div>
+
+                            <div class="drop-zone bg-purple-50 border-4 border-dashed border-purple-400 rounded-3xl p-4 flex flex-col items-center justify-between min-h-[170px]" data-accept="abaya" data-total="3">
+                                <div class="text-center">
+                                    <span class="text-5xl">✂️</span>
+                                    <h3 class="font-black text-lg text-purple-900 mt-1">الخيّاط</h3>
+                                    <p class="text-xs text-purple-700 font-bold">خاط أكبر عباءة!</p>
+                                </div>
+                                <div class="slot-preview w-full h-16 bg-white/70 rounded-2xl flex items-center justify-center text-slate-400 font-bold text-sm border border-purple-200">
+                                    اسحب العباءة هنا
+                                </div>
+                            </div>
+
+                            <div class="drop-zone bg-cyan-50 border-4 border-dashed border-cyan-400 rounded-3xl p-4 flex flex-col items-center justify-between min-h-[170px]" data-accept="ship" data-total="3">
+                                <div class="text-center">
+                                    <span class="text-5xl">🔨</span>
+                                    <h3 class="font-black text-lg text-cyan-900 mt-1">صانع السفن</h3>
+                                    <p class="text-xs text-cyan-700 font-bold">بنى أكبر سفينة!</p>
+                                </div>
+                                <div class="slot-preview w-full h-16 bg-white/70 rounded-2xl flex items-center justify-center text-slate-400 font-bold text-sm border border-cyan-200">
+                                    اسحب السفينة هنا
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-100 rounded-3xl p-4 border-2 border-slate-200">
+                            <p class="text-center text-sm font-extrabold text-slate-500 mb-3">👆 اسحب الأشياء من هنا إلى الأعلى:</p>
+                            <div class="flex flex-wrap justify-center gap-4 sm:gap-8">
+                                <div class="draggable-item bg-white p-4 rounded-2xl shadow-md border-2 border-purple-300 flex flex-col items-center w-28 sm:w-32" data-match="abaya">
+                                    <span class="text-5xl mb-1">🧥</span>
+                                    <span class="font-black text-sm text-slate-700">عباءة عملاقة</span>
+                                </div>
+                                <div class="draggable-item bg-white p-4 rounded-2xl shadow-md border-2 border-cyan-300 flex flex-col items-center w-28 sm:w-32" data-match="ship">
+                                    <span class="text-5xl mb-1">🚢</span>
+                                    <span class="font-black text-sm text-slate-700">سفينة ضخمة</span>
+                                </div>
+                                <div class="draggable-item bg-white p-4 rounded-2xl shadow-md border-2 border-amber-300 flex flex-col items-center w-28 sm:w-32" data-match="bread">
+                                    <span class="text-5xl mb-1">🥖</span>
+                                    <span class="font-black text-sm text-slate-700">رغيف كبير</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setupDragAndDrop();
+            }
+            else if (currentLevel === 2) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-pink-300 pop-in text-center max-w-3xl">
+                        <span class="bg-pink-100 text-pink-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ٢ من ${TOTAL_LEVELS}</span>
+                        <div class="flex justify-center items-center gap-4 my-3">
+                            <span class="text-6xl">👧🏻</span>
+                            <span class="text-4xl">💬</span>
+                            <span class="text-5xl idea-bulb">💡</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">
+                            فكرة "دانة" الذكية! 🌟
+                        </h2>
+                        <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+                            أصبحت المدينة ضيقة بسبب الأشياء الكبيرة! قالت دانة:
+                            <br><span class="text-pink-600 font-black">«لماذا لا نتعاون ونصنع شيئاً نافعاً معاً؟»</span>
+                            <br>اسحب <span class="underline text-amber-600">الفكرة الشقية 💡</span> إلى رأس <span class="underline text-pink-600">دانة 👧🏻</span> لتسمع اقتراحها!
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-center justify-around gap-8 bg-pink-50/70 p-6 rounded-3xl border-2 border-pink-200">
+                            <div class="draggable-item bg-amber-100 p-5 rounded-3xl shadow-lg border-4 border-amber-400 flex flex-col items-center" data-match="dana">
+                                <span class="text-6xl mb-2">💡</span>
+                                <span class="font-black text-amber-900">الفكرة الشقية</span>
+                                <span class="text-xs text-amber-700 font-bold">(اسحبني لدانة)</span>
+                            </div>
+
+                            <div class="text-3xl text-pink-400 font-black hidden sm:block">⬅️</div>
+
+                            <div class="drop-zone bg-white border-4 border-dashed border-pink-400 rounded-3xl p-6 flex flex-col items-center w-56" data-accept="dana" data-total="1">
+                                <span class="text-7xl mb-2">👧🏻</span>
+                                <span class="font-black text-xl text-pink-900">الطفلة دانة</span>
+                                <div class="slot-preview mt-2 px-3 py-1 bg-pink-100 rounded-xl text-pink-700 text-xs font-bold">
+                                    أفلت الفكرة هنا
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setupDragAndDrop();
+            }
+            else if (currentLevel === 3) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-4 sm:p-6 shadow-xl border-4 border-emerald-400 pop-in">
+                        <div class="text-center mb-4">
+                            <span class="bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ٣ من ${TOTAL_LEVELS}</span>
+                            <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mt-2">
+                                التعاون يصنع أشياءً نافعة! 🤝
+                            </h2>
+                            <p class="text-slate-600 font-bold text-base sm:text-lg">
+                                اسحب كل شيء كبير إلى الشيء النافع الذي صنعوه منه:
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                            <div class="drop-zone bg-orange-50 border-4 border-dashed border-orange-400 rounded-3xl p-4 flex flex-col items-center justify-between min-h-[180px]" data-accept="dough" data-total="3">
+                                <div class="text-center">
+                                    <span class="text-5xl">🥯🥯</span>
+                                    <h3 class="font-black text-lg text-orange-900 mt-1">أرغفة صغيرة للجميع</h3>
+                                    <p class="text-xs text-orange-700 font-bold">تُوزع على أهل المدينة</p>
+                                </div>
+                                <div class="slot-preview w-full h-14 bg-white/80 rounded-2xl flex items-center justify-center text-slate-400 font-bold text-xs border border-orange-200">
+                                    من أي شيء صُنعت؟
+                                </div>
+                            </div>
+
+                            <div class="drop-zone bg-indigo-50 border-4 border-dashed border-indigo-400 rounded-3xl p-4 flex flex-col items-center justify-between min-h-[180px]" data-accept="cloth" data-total="3">
+                                <div class="text-center">
+                                    <span class="text-5xl">🛋️⛱️</span>
+                                    <h3 class="font-black text-lg text-indigo-900 mt-1">وسائد ومظلات</h3>
+                                    <p class="text-xs text-indigo-700 font-bold">مريحة للقراءة واللعب</p>
+                                </div>
+                                <div class="slot-preview w-full h-14 bg-white/80 rounded-2xl flex items-center justify-center text-slate-400 font-bold text-xs border border-indigo-200">
+                                    من أي شيء صُنعت؟
+                                </div>
+                            </div>
+
+                            <div class="drop-zone bg-teal-50 border-4 border-dashed border-teal-400 rounded-3xl p-4 flex flex-col items-center justify-between min-h-[180px]" data-accept="wood" data-total="3">
+                                <div class="text-center">
+                                    <span class="text-5xl">📚⛵</span>
+                                    <h3 class="font-black text-lg text-teal-900 mt-1">مكتبة على هيئة سفينة</h3>
+                                    <p class="text-xs text-teal-700 font-bold">يقرأ فيها الأطفال معاً</p>
+                                </div>
+                                <div class="slot-preview w-full h-14 bg-white/80 rounded-2xl flex items-center justify-center text-slate-400 font-bold text-xs border border-teal-200">
+                                    من أي شيء صُنعت؟
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-emerald-50/70 rounded-3xl p-4 border-2 border-emerald-200">
+                            <div class="flex flex-wrap justify-center gap-4 sm:gap-8">
+                                <div class="draggable-item bg-white p-3 sm:p-4 rounded-2xl shadow-md border-2 border-teal-300 flex flex-col items-center w-28 sm:w-32" data-match="wood">
+                                    <span class="text-4xl sm:text-5xl mb-1">🚢</span>
+                                    <span class="font-black text-xs sm:text-sm text-slate-700">أخشاب السفينة</span>
+                                </div>
+                                <div class="draggable-item bg-white p-3 sm:p-4 rounded-2xl shadow-md border-2 border-orange-300 flex flex-col items-center w-28 sm:w-32" data-match="dough">
+                                    <span class="text-4xl sm:text-5xl mb-1">🥖</span>
+                                    <span class="font-black text-xs sm:text-sm text-slate-700">الرغيف الكبير</span>
+                                </div>
+                                <div class="draggable-item bg-white p-3 sm:p-4 rounded-2xl shadow-md border-2 border-indigo-300 flex flex-col items-center w-28 sm:w-32" data-match="cloth">
+                                    <span class="text-4xl sm:text-5xl mb-1">🧥</span>
+                                    <span class="font-black text-xs sm:text-sm text-slate-700">العباءة الكبيرة</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setupDragAndDrop();
+            }
+            else if (currentLevel === 4) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-5 sm:p-8 shadow-xl border-4 border-amber-400 pop-in text-center max-w-3xl">
+                        <span class="bg-amber-100 text-amber-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ٤ من ${TOTAL_LEVELS}</span>
+                        <div class="my-3">${SVGs.idea}</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-2">
+                            تغيّرت همسة الفكرة الشقية! ✨
+                        </h2>
+                        <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+                            لم تعد الفكرة تقول "أكبر! أغرب!"، بل صارت تهمس بكلمات جميلة!
+                            <br>اسحب <span class="text-emerald-600 font-black">الكلمات الجميلة</span> إلى سحابة الفكرة لتكتمل الجملة:
+                        </p>
+
+                        <div class="bg-sky-50 border-4 border-sky-300 rounded-3xl p-5 mb-6 flex flex-wrap items-center justify-center gap-3 text-xl sm:text-2xl font-black text-slate-800">
+                            <span>«</span>
+                            <div class="drop-zone inline-flex items-center justify-center min-w-[130px] h-14 bg-white border-4 border-dashed border-amber-400 rounded-2xl px-4 text-amber-600 text-lg" data-accept="word1" data-total="2">
+                                اسحب هنا
+                            </div>
+                            <span>!</span>
+                            <div class="drop-zone inline-flex items-center justify-center min-w-[130px] h-14 bg-white border-4 border-dashed border-emerald-400 rounded-2xl px-4 text-emerald-600 text-lg" data-accept="word2" data-total="2">
+                                اسحب هنا
+                            </div>
+                            <span>شيء نصنعه معاً!»</span>
+                        </div>
+
+                        <div class="flex flex-wrap justify-center gap-4">
+                            <div class="draggable-item bg-emerald-100 hover:bg-emerald-200 px-6 py-4 rounded-2xl shadow-md border-2 border-emerald-500 font-black text-xl text-emerald-900" data-match="word2">
+                                🌟 أنفعُ
+                            </div>
+                            <div class="draggable-item bg-amber-100 hover:bg-amber-200 px-6 py-4 rounded-2xl shadow-md border-2 border-amber-500 font-black text-xl text-amber-900" data-match="word1">
+                                💖 أجملُ
+                            </div>
+                        </div>
+                    </div>
+                `;
+                setupDragAndDrop();
+            }
+            else if (currentLevel === 5) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-purple-400 pop-in text-center max-w-3xl">
+                        <span class="bg-purple-100 text-purple-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ٥ من ${TOTAL_LEVELS} - سؤال الأذكياء</span>
+                        <div class="text-6xl my-3">🏘️🤔</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-3">
+                            لماذا حزن أهل المدينة في البداية؟
+                        </h2>
+                        <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+                            اختر الإجابة الصحيحة يا بطل:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="handleChoiceClick(this, false)" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">🌧️</span>
+                                <span class="font-black text-lg text-slate-800">لأن السماء أمطرت</span>
+                            </button>
+
+                            <button onclick="handleChoiceClick(this, true, '🏘️💡', 'إجابة صحيحة يا بطل!', 'بالفعل! الأشياء العملاقة سدّت الطرقات وضاقت المدينة على أهلها.', 'السؤال التالي ⬅️')" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">🚧</span>
+                                <span class="font-black text-lg text-slate-800">لأن الأشياء الكبيرة سدّت الطرقات</span>
+                            </button>
+
+                            <button onclick="handleChoiceClick(this, false)" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">😴</span>
+                                <span class="font-black text-lg text-slate-800">لأن الجميع شعر بالنعاس</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (currentLevel === 6) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-cyan-400 pop-in text-center max-w-3xl">
+                        <span class="bg-cyan-100 text-cyan-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ٦ من ${TOTAL_LEVELS} - سلوك البطل</span>
+                        <div class="text-6xl my-3">🏫👧🏻👦🏻</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-3">
+                            في فصلنا بروضة القصور، كيف نطبق فكرة "دانة"؟
+                        </h2>
+                        <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+                            اضغط على التصرف الصحيح الذي يحبه الله ورسوله:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="handleChoiceClick(this, false)" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">🧸🙅‍♂️</span>
+                                <span class="font-black text-lg text-slate-800">ألعب بالألعاب وحدي فقط</span>
+                            </button>
+
+                            <button onclick="handleChoiceClick(this, false)" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">🗯️😠</span>
+                                <span class="font-black text-lg text-slate-800">أغضب إذا طلب صديقي المساعدة</span>
+                            </button>
+
+                            <button onclick="handleChoiceClick(this, true, '🤝💖', 'ما شاء الله عليك!', 'التعاون والمشاركة في اللعب والقراءة يجعلان فصلنا أجمل وأسعد!', 'السؤال الأخير ⬅️')" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">🤝🧩</span>
+                                <span class="font-black text-lg text-slate-800">أتعاون وأشارك أصدقائي الألعاب</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (currentLevel === 7) {
+                container.innerHTML = `
+                    <div class="w-full bg-white/95 rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-emerald-400 pop-in text-center max-w-3xl">
+                        <span class="bg-emerald-100 text-emerald-800 font-extrabold px-4 py-1 rounded-full text-sm">المرحلة ٧ من ${TOTAL_LEVELS} - طفل يقرأ 📖</span>
+                        <div class="text-6xl my-3">⛵📚</div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-slate-800 mb-3">
+                            ماذا يفعل الأطفال في مكتبة السفينة الجميلة؟
+                        </h2>
+                        <p class="text-slate-600 font-bold text-base sm:text-lg mb-6">
+                            اختر الإجابة الصحيحة لتفوز بالنجمة السابعة:
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <button onclick="handleChoiceClick(this, true, '📖🌟', 'أنت قارئ صغير مبدع!', 'القراءة تنير عقولنا وتجعلنا نفكر بأفكار نافعة وجميلة مثل دانة!', 'استلم وسامك 🏆')" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">📖✨</span>
+                                <span class="font-black text-lg text-slate-800">يقرؤون القصص المفيدة معاً</span>
+                            </button>
+
+                            <button onclick="handleChoiceClick(this, false)" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">⚽🪟</span>
+                                <span class="font-black text-lg text-slate-800">يلعبون بالكرة داخل المكتبة</span>
+                            </button>
+
+                            <button onclick="handleChoiceClick(this, false)" class="choice-btn kid-btn bg-white hover:border-amber-400 border-4 border-slate-300 rounded-3xl p-5 flex flex-col items-center gap-2">
+                                <span class="text-5xl">🎨📕</span>
+                                <span class="font-black text-lg text-slate-800">يرسمون على صفحات الكتب</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+            else {
+                container.innerHTML = `
+                    <div class="bg-white/95 rounded-3xl p-6 sm:p-10 shadow-2xl border-4 border-emerald-400 text-center max-w-2xl w-full pop-in">
+                        <div class="text-6xl sm:text-7xl mb-3 animate-bounce">🏆🎉🇰🇼</div>
+                        <span class="inline-block bg-emerald-100 text-emerald-800 font-black px-4 py-1 rounded-full text-sm mb-2">
+                            وسام التعاون والإبداع - روضة القصور
+                        </span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-emerald-600 mb-3">
+                            مبارك يا أبطال! جمعتم النجوم السبع!
+                        </h2>
+                        <p class="text-lg sm:text-xl text-slate-700 font-bold leading-relaxed mb-6">
+                            لقد تعلمنا اليوم مع <span class="text-amber-600">الفكرة الشقية</span> و<span class="text-pink-600">دانة</span>:
+                            <br>«أجملُ! أنفعُ شيء نصنعه معاً!»
+                            <br><span class="text-base text-slate-500 mt-2 block">ربما تكون الفكرة الشقية الآن في طريقها إلى رأسك لتصنع شيئاً رائعاً مع أصدقائك في الروضة! 💡</span>
+                        </p>
+                        <button onclick="restartGame()" class="kid-btn bg-sky-500 hover:bg-sky-600 text-white font-black text-xl py-4 px-8 rounded-3xl border-b-4 border-sky-700">
+                            العب مرة أخرى 🔄
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        function handleSuccessfulDrop(item, zone) {
+            playSound('success');
+            
+            item.dataset.locked = "true";
+            item.style.opacity = '0.35';
+            item.style.cursor = 'default';
+            item.classList.remove('draggable-item');
+
+            zone.dataset.filled = "true";
+            zone.classList.remove('border-dashed');
+            zone.classList.add('bg-emerald-100', 'border-emerald-500', 'scale-105');
+            setTimeout(() => zone.classList.remove('scale-105'), 200);
+
+            const slot = zone.querySelector('.slot-preview');
+            if (slot) {
+                slot.innerHTML = `<span class="text-emerald-800 font-black text-base">✅ ${item.innerText.trim()}</span>`;
+                slot.classList.remove('bg-white/70', 'bg-white/80', 'bg-pink-100', 'text-slate-400');
+                slot.classList.add('bg-emerald-200/80');
+            } else {
+                zone.innerHTML = `<span class="text-emerald-800 font-black">${item.innerText.trim()}</span>`;
+            }
+
+            completedTasksInLevel++;
+            const totalNeeded = parseInt(zone.dataset.total);
+
+            if (completedTasksInLevel >= totalNeeded) {
+                setTimeout(() => {
+                    if (currentLevel === 1) {
+                        showModal('🥖🧥🚢', 'رائع يا بطل!', 'لقد ساعدت الخباز والخياط وصانع السفن! لكن الأشياء أصبحت كبيرة جداً وضاقت المدينة!', 'لنرى ماذا فعلت دانة ⬅️');
+                    } else if (currentLevel === 2) {
+                        showModal('💡👧🏻', 'فكرة عبقرية!', 'أعجبت الفكرة الشقية باقتراح دانة الذكي: أن يتعاون الجميع معاً!', 'هيا نتعاون معهم ⬅️');
+                    } else if (currentLevel === 3) {
+                        showModal('🤝📚', 'عمل جماعي مذهل!', 'تحولت الأشياء العملاقة إلى أرغفة لذيذة، ووسائد مريحة، ومكتبة سفينة رائعة!', 'نكمل القصة ⬅️');
+                    } else if (currentLevel === 4) {
+                        showModal('🌟✨', 'أحسنت يا بطل!', '«أجملُ! أنفعُ شيء نصنعه معاً!» هيا نجيب على أسئلة الأذكياء الآن.', 'إلى الأسئلة ⬅️');
+                    }
+                }, 600);
+            }
+        }
+
+        function restartGame() {
+            currentLevel = 0;
+            const stars = document.querySelectorAll('.star');
+            stars.forEach(star => {
+                star.classList.add('opacity-30');
+                star.classList.remove('scale-125');
+            });
+            renderLevel();
+        }
+
+        window.onload = function() {
+            renderLevel();
+        };
+    </script>
+</body>
+</html>
