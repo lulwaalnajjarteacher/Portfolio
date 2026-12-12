@@ -50,6 +50,7 @@ section h2{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
 .file .play{background:var(--green);box-shadow:0 5px 0 #37863f}
 .file .play:active{box-shadow:0 2px 0 #37863f}
 .file .thumb{aspect-ratio:16/7}
+.play.soon{background:#cfd5e0;color:#55607a;box-shadow:0 5px 0 #b3bbc9;cursor:default}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px}
 .card{background:var(--card);border:3px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
 .card:hover{transform:translateY(-5px);border-color:var(--sky)}
@@ -194,7 +195,8 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   const builtinFiles = [
     {type:"ملف", name:"بصمة معلم", link:"https://canva.link/635hcgqcibnclxk"},
     {type:"ملف", name:"منابت الأثر", link:"https://canva.link/4z9l86de8c02c38"},
-    {type:"ملف", name:"مآثر", link:"https://canva.link/2amepsop68998wi"}
+    {type:"ملف", name:"مآثر", link:"https://canva.link/2amepsop68998wi"},
+    {type:"ملف", name:"أناشيد القصص", link:""}
   ];
 
   thumbs["projects/naughty-idea.html"] = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".5" stop-color="#e0f2fe"/><stop offset="1" stop-color="#dcfce7"/></linearGradient></defs><rect width="320" height="180" fill="url(#s3)"/><g fill="#94a3b8" stroke="#475569" stroke-width="2"><rect x="18" y="104" width="34" height="56" rx="3"/><rect x="58" y="86" width="40" height="74" rx="3"/><rect x="222" y="96" width="38" height="64" rx="3"/><rect x="266" y="112" width="36" height="48" rx="3"/></g><g fill="#fff"><rect x="26" y="114" width="8" height="8"/><rect x="68" y="98" width="8" height="8"/><rect x="82" y="98" width="8" height="8"/><rect x="232" y="108" width="8" height="8"/><rect x="276" y="122" width="8" height="8"/></g><rect y="158" width="320" height="22" fill="#86efac"/><g transform="translate(160 78)"><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><path d="M0 -62 V-50"/><path d="M-46 -40 L-37 -32"/><path d="M46 -40 L37 -32"/></g><circle r="34" fill="#facc15" stroke="#ca8a04" stroke-width="4"/><path d="M-15 30 H15 L11 48 H-11Z" fill="#94a3b8" stroke="#475569" stroke-width="3"/><circle cx="-11" cy="-4" r="4" fill="#1e293b"/><circle cx="11" cy="-4" r="4" fill="#1e293b"/><path d="M-12 8 Q0 20 12 8" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/></g><text x="196" y="44" font-size="28" font-weight="900" fill="#ea580c" font-family="Cairo">؟</text></svg>`;
@@ -251,13 +253,13 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     const pic = thumbs[it.link] || (isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
     const chips = [it.cat && `<span class="cat">${esc(it.cat)}</span>`, it.skill && `<span class="skill">${esc(ar(it.skill))}</span>`].filter(Boolean).join("");
     return `<article class="card${isStory ? " story" : isFile ? " file" : ""}">
-      <a class="thumb" href="${esc(url)}"${ext} aria-label="${esc(it.name)}" tabindex="-1">${pic}</a>
+      ${url === "#" ? `<div class="thumb">${pic}</div>` : `<a class="thumb" href="${esc(url)}"${ext} aria-label="${esc(it.name)}" tabindex="-1">${pic}</a>`}
       <div class="body">
         ${chips ? `<div class="meta">${chips}</div>` : ""}
         <h3>${esc(it.name)}</h3>
         ${it.idea ? `<p class="idea"><b>الفكرة:</b> ${esc(ar(it.idea))}</p>` : ""}
         ${it.desc ? `<p class="desc">${esc(ar(it.desc))}</p>` : ""}
-        <a class="play" href="${esc(url)}"${ext}>${isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>
+        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
       </div>
     </article>`;
   }
