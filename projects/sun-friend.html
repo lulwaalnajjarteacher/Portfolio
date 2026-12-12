@@ -1,0 +1,2751 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Angry Birds Adventure – مغامرة التعلّم: صديقة الشمس</title>
+  <style>
+    /* ==========================================================================
+       1. التصميم العام والخطوط المتناسقة لمرحلة رياض الأطفال
+       ========================================================================== */
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Fredoka:wght@600;700&display=swap');
+
+    :root {
+      --primary-sun: #ffb703;
+      --primary-orange: #fb8500;
+      --sky-blue: #219ebc;
+      --deep-navy: #023047;
+      --leaf-green: #38b000;
+      --berry-red: #e63946;
+      --cream-card: #fffdf7;
+      --shadow-soft: 0 12px 28px rgba(2, 48, 71, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Cairo', 'Fredoka', system-ui, sans-serif;
+      background: linear-gradient(180deg, #4cc9f0 0%, #90e0ef 65%, #70e000 100%);
+      color: var(--deep-navy);
+      touch-action: none;
+    }
+
+    #game-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    canvas#gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    canvas#gameCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* ==========================================================================
+       2. شريط المعلومات العلوي (HUD)
+       ========================================================================== */
+    #hud {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      pointer-events: none;
+    }
+
+    .hud-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      pointer-events: auto;
+    }
+
+    .hud-pill {
+      background: rgba(255, 253, 247, 0.94);
+      border: 3px solid #ffd166;
+      border-radius: 999px;
+      padding: 5px 13px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 800;
+      font-size: clamp(0.82rem, 1.8vw, 1rem);
+      color: var(--deep-navy);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+      transition: transform 0.2s ease;
+    }
+
+    .hud-pill.highlight {
+      border-color: var(--primary-orange);
+      background: #fff8e6;
+    }
+
+    .hud-btn {
+      background: linear-gradient(180deg, #ffca3a 0%, #ff9f1c 100%);
+      border: 3px solid #ffffff;
+      border-radius: 50px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: clamp(0.82rem, 1.7vw, 0.96rem);
+      color: #3d1e00;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #c96a00, 0 8px 15px rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .hud-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .hud-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #c96a00;
+    }
+
+    .hud-btn.blue {
+      background: linear-gradient(180deg, #4cc9f0 0%, #3a86ff 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #1d4ed8, 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hud-btn.blue:active {
+      box-shadow: 0 2px 0 #1d4ed8;
+    }
+
+    .hud-btn.green {
+      background: linear-gradient(180deg, #70e000 0%, #38b000 100%);
+      color: #ffffff;
+      box-shadow: 0 5px 0 #1b6b00, 0 8px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .hud-btn.green:active {
+      box-shadow: 0 2px 0 #1b6b00;
+    }
+
+    /* شريط تقدم الأسئلة */
+    .q-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 253, 247, 0.94);
+      border: 3px solid #06d6a0;
+      border-radius: 999px;
+      padding: 4px 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    .q-progress-bar {
+      width: clamp(65px, 10vw, 115px);
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+    }
+
+    .q-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06d6a0, #38b000);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* شريط مساعد عائم أسفل الشاشة */
+    #hint-banner {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 15;
+      background: rgba(2, 48, 71, 0.82);
+      color: #fff;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 2px solid #ffd166;
+      font-size: clamp(0.82rem, 1.9vw, 0.98rem);
+      font-weight: 700;
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+      max-width: 94vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+      transition: opacity 0.3s ease;
+    }
+
+    /* ==========================================================================
+       3. الشاشات والنوافذ المنبثقة (Overlays & Modals)
+       ========================================================================== */
+    .overlay-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: radial-gradient(circle at top, rgba(255, 225, 105, 0.38), rgba(2, 48, 71, 0.72));
+      backdrop-filter: blur(6px);
+      opacity: 1;
+      transition: opacity 0.3s ease;
+    }
+
+    .overlay-screen.hidden {
+      display: none;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .card-panel {
+      background: var(--cream-card);
+      border: 5px solid #ffb703;
+      border-radius: 32px;
+      padding: clamp(18px, 3.5vw, 30px);
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35), inset 0 4px 0 #fff;
+      animation: popIn 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.82) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .game-logo-en {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.7rem, 4.6vw, 2.7rem);
+      font-weight: 700;
+      background: linear-gradient(180deg, #ff595e 0%, #ff9f1c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 0 #590d22);
+      letter-spacing: 0.5px;
+      line-height: 1.15;
+    }
+
+    .game-logo-ar {
+      font-size: clamp(1.2rem, 3.2vw, 1.75rem);
+      font-weight: 900;
+      color: var(--deep-navy);
+      margin-top: 2px;
+    }
+
+    .lesson-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff3b0;
+      border: 2px dashed #fb8500;
+      color: #7f4f24;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      margin: 10px 0 14px;
+    }
+
+    /* شبكة خريطة المراحل الأربع */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+
+    @media (min-width: 580px) {
+      .stages-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stage-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f1faee 100%);
+      border: 3px solid #70e000;
+      border-radius: 22px;
+      padding: 12px 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .stage-card:hover:not(.locked) {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 10px 20px rgba(56, 176, 0, 0.25);
+    }
+
+    .stage-card.active-stage {
+      border-color: #fb8500;
+      background: linear-gradient(180deg, #fffdf5 0%, #ffe8cc 100%);
+      box-shadow: 0 0 0 3px rgba(251, 133, 0, 0.28);
+    }
+
+    .stage-card.locked {
+      background: #e9ecef;
+      border-color: #adb5bd;
+      opacity: 0.78;
+      cursor: not-allowed;
+    }
+
+    .stage-icon {
+      font-size: 2rem;
+      line-height: 1.1;
+    }
+
+    .stage-en {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      color: #1d3557;
+      font-weight: 700;
+    }
+
+    .stage-ar {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #2b9348;
+    }
+
+    .stage-stars {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+    }
+
+    /* أزرار الإجراءات الكبيرة */
+    .big-cta-btn {
+      background: linear-gradient(180deg, #52b788 0%, #2d6a4f 100%);
+      border: 4px solid #ffffff;
+      border-radius: 999px;
+      padding: 13px 34px;
+      font-family: inherit;
+      font-size: clamp(1.1rem, 2.8vw, 1.4rem);
+      font-weight: 900;
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #1b4332, 0 14px 24px rgba(0, 0, 0, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      margin: 6px;
+    }
+
+    .big-cta-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .big-cta-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 3px 0 #1b4332;
+    }
+
+    .big-cta-btn.orange {
+      background: linear-gradient(180deg, #ffb703 0%, #fb8500 100%);
+      color: #2b1400;
+      box-shadow: 0 7px 0 #b85d00, 0 14px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .big-cta-btn.orange:active {
+      box-shadow: 0 3px 0 #b85d00;
+    }
+
+    /* ==========================================================================
+       4. نافذة السؤال التعليمي التفاعلية لرياض الأطفال
+       ========================================================================== */
+    .question-header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(90deg, #ffb703, #fb8500);
+      color: #fff;
+      font-weight: 900;
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(251, 133, 0, 0.35);
+      margin-bottom: 12px;
+    }
+
+    .question-text-box {
+      background: #f0f9ff;
+      border: 3px solid #38bdf8;
+      border-radius: 24px;
+      padding: 16px 18px;
+      font-size: clamp(1.2rem, 3.2vw, 1.55rem);
+      font-weight: 900;
+      color: #023047;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      width: 100%;
+      background: #ffffff;
+      border: 3px solid #cbd5e1;
+      border-radius: 22px;
+      padding: 13px 18px;
+      font-family: inherit;
+      font-size: clamp(1.05rem, 2.7vw, 1.3rem);
+      font-weight: 800;
+      color: #1e293b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: right;
+      box-shadow: 0 5px 0 #cbd5e1;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+      transform: translateY(-2px);
+    }
+
+    .option-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #cbd5e1;
+    }
+
+    .option-letter {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: #ffb703;
+      color: #fff;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 3px 0 #d97706;
+    }
+
+    .option-btn.correct-anim {
+      background: #dcfce7 !important;
+      border-color: #22c55e !important;
+      box-shadow: 0 5px 0 #16a34a !important;
+      color: #14532d !important;
+      transform: scale(1.02);
+    }
+
+    .option-btn.wrong-anim {
+      background: #fee2e2 !important;
+      border-color: #ef4444 !important;
+      box-shadow: 0 5px 0 #dc2626 !important;
+      color: #7f1d1d !important;
+      animation: shakeX 0.4s ease;
+    }
+
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-5px); }
+    }
+
+    .feedback-banner {
+      min-height: 44px;
+      border-radius: 16px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .feedback-banner.success {
+      background: #dcfce7;
+      color: #15803d;
+      border: 2px solid #4ade80;
+    }
+
+    .feedback-banner.encourage {
+      background: #fef3c7;
+      color: #b45309;
+      border: 2px solid #fbbf24;
+    }
+
+    /* ==========================================================================
+       5. شاشة الانتقال بين المراحل وشاشة الفوز ومراجعة الإجابات
+       ========================================================================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .stat-box {
+      background: #fff8e7;
+      border: 3px solid #ffd166;
+      border-radius: 20px;
+      padding: 10px;
+    }
+
+    .stat-val {
+      font-size: 1.5rem;
+      font-weight: 900;
+      color: #fb8500;
+    }
+
+    .stat-lbl {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #475569;
+    }
+
+    .review-item {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 18px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      text-align: right;
+    }
+
+    .review-q {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .review-a {
+      color: #15803d;
+      font-weight: 800;
+      background: #dcfce7;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .credit-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 2px dashed #fde68a;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #64748b;
+    }
+
+    /* شريط إشعار سريع أعلى الوسط */
+    #toast-msg {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 45;
+      background: linear-gradient(90deg, #ff9f1c, #ffbf69);
+      color: #2b1400;
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 8px 22px;
+      font-weight: 900;
+      font-size: 1rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+    }
+
+    #toast-msg.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div id="game-wrapper">
+    <!-- لوحة الرسم التفاعلية الرئيسية -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- شريط المعلومات العلوي (HUD) -->
+    <div id="hud">
+      <div class="hud-group">
+        <button class="hud-btn blue" id="btnMap" title="خريطة المراحل">
+          <span>🗺️</span>
+          <span id="hudStageName">1. Green Hills</span>
+        </button>
+
+        <div class="hud-pill" title="الطيور المتبقية">
+          <span>🐦</span>
+          <span id="hudBirds">3</span>
+        </div>
+
+        <div class="q-progress-wrap" title="تقدم الأسئلة">
+          <span>❓</span>
+          <span id="hudQCount" style="font-weight:900;font-size:0.9rem;">0/2</span>
+          <div class="q-progress-bar">
+            <div class="q-progress-fill" id="hudQFill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hud-group">
+        <div class="hud-pill highlight" title="النقاط">
+          <span>🏆</span>
+          <span id="hudScore">0</span>
+        </div>
+        <div class="hud-pill" title="العملات">
+          <span>🪙</span>
+          <span id="hudCoins">0</span>
+        </div>
+        <div class="hud-pill" title="النجوم">
+          <span>⭐</span>
+          <span id="hudStars">0</span>
+        </div>
+        <button class="hud-btn" id="btnRetry" title="إعادة المرحلة">🔄 إعادة</button>
+        <button class="hud-btn" id="btnSound" title="تشغيل/إيقاف الصوت">🔊</button>
+      </div>
+    </div>
+
+    <!-- شريط التلميحات التفاعلي -->
+    <div id="hint-banner">🎯 اسحب الطائر للخلف بالمقلاع ثم أطلقه نحو صناديق الأسئلة والأهداف!</div>
+
+    <!-- رسالة إشعار عائمة -->
+    <div id="toast-msg"></div>
+
+    <!-- ======================================================================
+         شاشة البداية وخريطة المراحل (Start Screen)
+         ====================================================================== -->
+    <div id="startScreen" class="overlay-screen">
+      <div class="card-panel">
+        <div style="font-size: 3rem; line-height: 1; margin-bottom: 4px;">🌻☀️🐦</div>
+        <h1 class="game-logo-en">Angry Birds Adventure</h1>
+        <h2 class="game-logo-ar">مغامرة التعلّم: صديقة الشمس</h2>
+
+        <div class="lesson-badge">
+          <span>📚 مبادرة طفل يقرأ</span>
+          <span>•</span>
+          <span>🧒 مرحلة رياض الأطفال</span>
+          <span>•</span>
+          <span>⭐ مستوى سهل</span>
+        </div>
+
+        <p style="font-size: 0.96rem; font-weight: 700; color: #334155; margin-bottom: 8px;">
+          اسحب الطائر بالمقلاع وأطلقه لتحطيم الحواجز، وافتح <strong>صناديق الأسئلة الذهبية</strong> لتجيب عن أسئلة قصة «صديقة الشمس» وتفتح المراحل الأربع!
+        </p>
+
+        <!-- خريطة المراحل الأربع -->
+        <div class="stages-grid" id="stageMapGrid"></div>
+
+        <div>
+          <button class="big-cta-btn" id="btnStartGame">
+            <span>🚀 Start Game</span>
+            <span>– ابدأ المغامرة</span>
+          </button>
+        </div>
+
+        <div class="credit-footer">
+          تصميم المعلمة أ. لولوة عدنان النجار – روضة القصور
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         نافذة السؤال التعليمي (Question Modal)
+         ====================================================================== -->
+    <div id="questionModal" class="overlay-screen hidden">
+      <div class="card-panel" style="border-color: #38bdf8; max-width: 600px;">
+        <div class="question-header-badge">
+          <span>🎁 صندوق المعرفة</span>
+          <span id="qBadgeNum">سؤال 1 من 8</span>
+        </div>
+
+        <div class="question-text-box">
+          <div id="qText">نص السؤال هنا</div>
+          <button class="hud-btn blue" id="btnSpeakQ" style="margin-top: 10px; font-size: 0.88rem;">
+            🔊 استمع للسؤال
+          </button>
+        </div>
+
+        <div class="options-list" id="qOptionsList"></div>
+
+        <div class="feedback-banner" id="qFeedback" style="display:none;"></div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         نافذة إكمال المرحلة (Stage Complete Modal)
+         ====================================================================== -->
+    <div id="stageClearModal" class="overlay-screen hidden">
+      <div class="card-panel" style="border-color: #70e000; max-width: 520px;">
+        <div style="font-size: 3.4rem; margin-bottom: 4px;">🌟🎉🌻</div>
+        <h2 style="font-size: 1.8rem; font-weight: 900; color: #2b9348;">أحسنت يا بطل!</h2>
+        <p id="stageClearMsg" style="font-size: 1.05rem; font-weight: 700; color: #334155; margin: 8px 0 14px;">
+          لقد أكملت المرحلة وأجبت عن جميع الأسئلة بنجاح!
+        </p>
+        <div id="stageClearStars" style="font-size: 2.3rem; letter-spacing: 6px; margin-bottom: 14px;">⭐⭐⭐</div>
+        <button class="big-cta-btn orange" id="btnNextStage">
+          <span>المرحلة التالية ⬅️</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         شاشة الفوز النهائية (Win Screen)
+         ====================================================================== -->
+    <div id="winScreen" class="overlay-screen hidden">
+      <div class="card-panel" style="border-color: #ffb703; max-width: 620px;">
+        <div style="font-size: 4rem; line-height: 1.1; margin-bottom: 4px;">🏆🌻☀️</div>
+        <h1 class="game-logo-en" style="font-size: clamp(2rem, 5vw, 3rem);">Amazing Work!</h1>
+        <h2 style="font-size: 1.45rem; font-weight: 900; color: #023047;">عمل رائع! لقد أنهيت مغامرة صديقة الشمس</h2>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" id="winScore">0</div>
+            <div class="stat-lbl">🏆 النتيجة النهائية</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="winCorrect">8 / 8</div>
+            <div class="stat-lbl">✅ الإجابات الصحيحة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="winTargets">0</div>
+            <div class="stat-lbl">🎯 الأهداف المسقطة</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" id="winStars">12 ⭐</div>
+            <div class="stat-lbl">⭐ النجوم المكتسبة</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px;">
+          <button class="big-cta-btn" id="btnPlayAgain">🔄 Play Again</button>
+          <button class="big-cta-btn orange" id="btnReviewAnswers">📖 Review Answers</button>
+        </div>
+
+        <div class="credit-footer">
+          تصميم المعلمة أ. لولوة عدنان النجار – روضة القصور
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         نافذة مراجعة الأسئلة والإجابات (Review Answers Modal)
+         ====================================================================== -->
+    <div id="reviewModal" class="overlay-screen hidden">
+      <div class="card-panel" style="border-color: #219ebc; max-width: 660px;">
+        <h2 style="font-size: 1.6rem; font-weight: 900; color: #023047; margin-bottom: 12px;">
+          📖 مراجعة أسئلة قصة «صديقة الشمس»
+        </h2>
+        <div id="reviewListContainer" style="max-height: 58vh; overflow-y: auto; padding-left: 4px;"></div>
+        <button class="big-cta-btn" id="btnCloseReview" style="margin-top: 14px;">✅ إغلاق المراجعة</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * لعبة: Angry Birds Adventure – مغامرة التعلّم: صديقة الشمس
+     * الفئة: مرحلة رياض الأطفال (مستوى سهل)
+     * تصميم: المعلمة أ. لولوة عدنان النجار – روضة القصور
+     * ============================================================================
+     */
+
+    // 1. بيانات الأسئلة المعتمدة حرفياً من قصة "صديقة الشمس" (8 أسئلة موزعة على 4 مراحل)
+    const QUESTIONS_DATA = [
+      // المرحلة 1: Green Hills
+      {
+        id: 1,
+        stage: 0,
+        question: "ما لون بتلات الزهرة الصديقة للشمس؟",
+        options: ["صفراء", "زرقاء", "سوداء"],
+        correctIndex: 0
+      },
+      {
+        id: 2,
+        stage: 0,
+        question: "ماذا تمنح الشمسُ الزهرةَ طوال فصل الصيف؟",
+        options: ["الثلج والبرد", "الضوء والدفء", "الرياح القوية"],
+        correctIndex: 1
+      },
+      // المرحلة 2: Wooden Challenge
+      {
+        id: 3,
+        stage: 1,
+        question: "إلى أين ترفع الزهرةُ رأسَها في كل صباح؟",
+        options: ["جهة الشمس", "تحت الأرض", "داخل الصندوق"],
+        correctIndex: 0
+      },
+      {
+        id: 4,
+        stage: 1,
+        question: "ماذا يحدث عندما تغيب الشمسُ في نهاية كل يوم؟",
+        options: ["يظهر الثلج", "تنام الزهرة", "يتوقف البحر"],
+        correctIndex: 1
+      },
+      // المرحلة 3: Stone Fortress
+      {
+        id: 5,
+        stage: 2,
+        question: "عمَّ كانت الزهرة تحكي للشمس في فصل الصيف؟",
+        options: ["عن النحلات والفراشات والأطفال", "عن السيارات والقطارات", "عن الكواكب والنجوم"],
+        correctIndex: 0
+      },
+      {
+        id: 6,
+        stage: 2,
+        question: "أين كانت الشمسُ عندما غطّتها الغيوم في فصل الخريف؟",
+        options: ["خلف الغيوم وستعود", "سافرت بعيداً ولن تعود", "تحت الماء"],
+        correctIndex: 0
+      },
+      // المرحلة 4: Final Showdown
+      {
+        id: 7,
+        stage: 3,
+        question: "كيف كان الجو في فصل الشتاء وماذا هطل كثيراً؟",
+        options: ["حار جداً وهطل الرمل", "بارد جداً وهطل المطر كثيراً", "دافئ جداً وتساقطت الثمار"],
+        correctIndex: 1
+      },
+      {
+        id: 8,
+        stage: 3,
+        question: "في أي فصل عادت الشمسُ لتنشر أشعتها وتلامس وجه الزهرة من جديد؟",
+        options: ["فصل الربيع", "منتصف الليل", "وقت الغروب فقط"],
+        correctIndex: 0
+      }
+    ];
+
+    // 2. تعريف المراحل الأربع وخصائصها البصرية والهندسية
+    const STAGES_CONFIG = [
+      {
+        index: 0,
+        enName: "Green Hills",
+        arName: "التلال الخضراء",
+        icon: "🌱",
+        theme: "spring_river",
+        skyTop: "#4cc9f0",
+        skyBottom: "#caf0f8",
+        hillBack: "#70e000",
+        hillFront: "#38b000",
+        groundColor: "#2b9348",
+        birdsCount: 4,
+        birdTypes: ["red", "yellow", "red", "blue"],
+        description: "بداية مشرقة عند النهر مع صديقة الشمس!"
+      },
+      {
+        index: 1,
+        enName: "Wooden Challenge",
+        arName: "التحدي الخشبي",
+        icon: "🪵",
+        theme: "summer_garden",
+        skyTop: "#38bdf8",
+        skyBottom: "#fef08a",
+        hillBack: "#80ed99",
+        hillFront: "#57cc99",
+        groundColor: "#22577a",
+        birdsCount: 4,
+        birdTypes: ["yellow", "red", "blue", "yellow"],
+        description: "أبراج خشبية في حديقة الصيف المليئة بالفراشات!"
+      },
+      {
+        index: 2,
+        enName: "Stone Fortress",
+        arName: "القلعة الحجرية",
+        icon: "🏰",
+        theme: "autumn_clouds",
+        skyTop: "#64748b",
+        skyBottom: "#fde68a",
+        hillBack: "#f4a261",
+        hillFront: "#e76f51",
+        groundColor: "#6d597a",
+        birdsCount: 5,
+        birdTypes: ["red", "blue", "yellow", "red", "yellow"],
+        description: "قلعة الخريف الحجرية خلف الغيوم الدافئة!"
+      },
+      {
+        index: 3,
+        enName: "Final Showdown",
+        arName: "المواجهة النهائية",
+        icon: "👑",
+        theme: "spring_bloom",
+        skyTop: "#00b4d8",
+        skyBottom: "#ffd166",
+        hillBack: "#9ef01a",
+        hillFront: "#38b000",
+        groundColor: "#007200",
+        birdsCount: 5,
+        birdTypes: ["yellow", "blue", "red", "yellow", "red"],
+        description: "عودة الربيع المبهجة والتحدي الكبير!"
+      }
+    ];
+
+    // 3. نظام المؤثرات الصوتية المدمج (Web Audio API بدون ملفات خارجية)
+    class SoundEngine {
+      constructor() {
+        this.enabled = true;
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === "suspended") {
+          this.ctx.resume();
+        }
+      }
+
+      playTone(freq, type, duration, vol = 0.18, slideTo = null) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          if (slideTo) {
+            osc.frequency.exponentialRampToValueAtTime(slideTo, this.ctx.currentTime + duration);
+          }
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + duration);
+        } catch (e) {}
+      }
+
+      stretch() { this.playTone(190, "sine", 0.08, 0.07, 250); }
+      launch() { this.playTone(260, "triangle", 0.28, 0.22, 620); }
+      ability() { this.playTone(520, "sine", 0.22, 0.2, 980); }
+      woodHit() { this.playTone(150, "square", 0.14, 0.15, 75); }
+      glassHit() { this.playTone(1100, "sine", 0.16, 0.14, 1650); }
+      stoneHit() { this.playTone(95, "sawtooth", 0.18, 0.18, 50); }
+      targetPop() {
+        this.playTone(420, "sine", 0.12, 0.2, 680);
+        setTimeout(() => this.playTone(760, "triangle", 0.18, 0.2, 940), 70);
+      }
+      boxOpen() {
+        this.playTone(523, "sine", 0.14, 0.2);
+        setTimeout(() => this.playTone(659, "sine", 0.14, 0.2), 90);
+        setTimeout(() => this.playTone(784, "sine", 0.22, 0.22), 180);
+      }
+      correct() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => {
+          setTimeout(() => this.playTone(n, "triangle", 0.22, 0.22), i * 95);
+        });
+      }
+      wrong() {
+        this.playTone(250, "sawtooth", 0.2, 0.14, 180);
+        setTimeout(() => this.playTone(190, "sawtooth", 0.25, 0.14, 150), 140);
+      }
+      win() {
+        const melody = [523, 659, 784, 1046, 784, 1046];
+        melody.forEach((n, i) => {
+          setTimeout(() => this.playTone(n, "triangle", 0.25, 0.24), i * 120);
+        });
+      }
+    }
+
+    const sound = new SoundEngine();
+
+    // 4. إدارة الحالة وحفظ التقدم في LocalStorage
+    const STORAGE_KEY = "angry_birds_sun_friend_save_v1";
+
+    const gameState = {
+      unlockedStage: 0,
+      currentStage: 0,
+      score: 0,
+      coins: 0,
+      stageStars: [0, 0, 0, 0],
+      answeredQuestions: new Set(),
+      totalTargetsKnocked: 0,
+      isModalOpen: false,
+      stageCompleted: false,
+      soundEnabled: true
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const data = JSON.parse(saved);
+          gameState.unlockedStage = Math.min(3, Math.max(0, data.unlockedStage || 0));
+          gameState.stageStars = Array.isArray(data.stageStars) && data.stageStars.length === 4
+            ? data.stageStars : [0, 0, 0, 0];
+          gameState.soundEnabled = data.soundEnabled !== undefined ? data.soundEnabled : true;
+          sound.enabled = gameState.soundEnabled;
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          unlockedStage: gameState.unlockedStage,
+          stageStars: gameState.stageStars,
+          soundEnabled: gameState.soundEnabled
+        }));
+      } catch (e) {}
+    }
+
+    // 5. إعداد الـ Canvas ونظام الإحداثيات المتجاوب
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // أبعاد عالم منطقية ثابتة التناسب لضمان دقة الفيزياء على الجوال والكمبيوتر
+    const WORLD_W = 1280;
+    const WORLD_H = 720;
+    const GROUND_Y = 615;
+    const SLING_X = 225;
+    const SLING_Y = 485;
+    const MAX_PULL = 135;
+    const GRAVITY = 0.44;
+
+    let scaleX = 1;
+    let scaleY = 1;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = canvas.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+
+      // احتواء العالم بالكامل مع ملء الشاشة بسلاسة
+      const scale = Math.min(canvas.width / WORLD_W, canvas.height / WORLD_H);
+      // نستخدم تغطية مرنة تضمن عدم قص المقلاع أو القلعة أبداً
+      scaleX = canvas.width / WORLD_W;
+      scaleY = canvas.height / WORLD_H;
+      offsetX = 0;
+      offsetY = 0;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+
+    // تحويل إحداثيات الماوس/اللمس إلى إحداثيات العالم المنطقية
+    function screenToWorld(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = ((clientX - rect.left) / rect.width) * WORLD_W;
+      const y = ((clientY - rect.top) / rect.height) * WORLD_H;
+      return { x, y };
+    }
+
+    // 6. كائنات الفيزياء والعناصر التفاعلية داخل المرحلة
+    let blocks = [];
+    let targets = [];
+    let questionBoxes = [];
+    let birdsQueue = [];
+    let activeBirds = []; // الطيور المنطلقة في الهواء (تدعم الانقسام!)
+    let currentBird = null;
+    let isDragging = false;
+    let dragPos = { x: SLING_X, y: SLING_Y };
+    let particles = [];
+    let floatingTexts = [];
+    let clouds = [];
+    let butterflies = [];
+    let screenShake = 0;
+    let settleTimer = 0;
+    let activeQuestionObj = null;
+    let pendingFallbackTimer = 0;
+
+    // إنشاء السحب والفراشات المتحركة في الخلفية
+    function initAmbientEntities() {
+      clouds = [];
+      for (let i = 0; i < 6; i++) {
+        clouds.push({
+          x: i * 240 + 60,
+          y: 65 + (i % 3) * 48,
+          speed: 0.18 + (i % 3) * 0.08,
+          scale: 0.75 + (i % 3) * 0.22
+        });
+      }
+      butterflies = [];
+      for (let i = 0; i < 5; i++) {
+        butterflies.push({
+          x: 320 + i * 190,
+          y: 350 + (i % 2) * 90,
+          phase: i * 1.4,
+          color: i % 2 === 0 ? "#ffbe0b" : "#ff006e"
+        });
+      }
+    }
+
+    // بناء هندسة كل مرحلة من المراحل الأربع (منشآت + خنازير كرتونية + صناديق أسئلة)
+    function buildStage(stageIdx) {
+      blocks = [];
+      targets = [];
+      questionBoxes = [];
+      particles = [];
+      floatingTexts = [];
+      activeBirds = [];
+      isDragging = false;
+      screenShake = 0;
+      settleTimer = 0;
+      pendingFallbackTimer = 0;
+      gameState.stageCompleted = false;
+
+      const cfg = STAGES_CONFIG[stageIdx];
+      const stageQs = QUESTIONS_DATA.filter(q => q.stage === stageIdx);
+
+      // تجهيز الطيور المتاحة للمرحلة
+      birdsQueue = cfg.birdTypes.map((type, idx) => ({
+        type,
+        x: SLING_X - 55 - idx * 42,
+        y: GROUND_Y - 22,
+        vx: 0,
+        vy: 0,
+        radius: 22,
+        rotation: 0,
+        launched: false,
+        usedAbility: false,
+        trail: []
+      }));
+
+      loadNextBird();
+
+      // helper لإنشاء الكتل والخنزير وصندوق السؤال
+      const addBlock = (x, y, w, h, material) => {
+        const hpMap = { glass: 35, wood: 75, stone: 145 };
+        blocks.push({
+          x, y, w, h,
+          vx: 0, vy: 0,
+          material,
+          hp: hpMap[material],
+          maxHp: hpMap[material],
+          destroyed: false
+        });
+      };
+
+      const addTarget = (x, y, hat = "none") => {
+        targets.push({
+          x, y,
+          vx: 0, vy: 0,
+          radius: 24,
+          hp: 55,
+          hat,
+          defeated: false,
+          blinkTimer: Math.random() * 120
+        });
+      };
+
+      const addQBox = (x, y, questionData) => {
+        questionBoxes.push({
+          x, y,
+          w: 52, h: 52,
+          vx: 0, vy: 0,
+          questionData,
+          opened: gameState.answeredQuestions.has(questionData.id),
+          pulse: 0
+        });
+      };
+
+      if (stageIdx === 0) {
+        // المرحلة 1: Green Hills (بداية سهلة وممتعة)
+        // برج أيسر مع صندوق السؤال 1
+        addBlock(730, GROUND_Y - 90, 24, 90, "wood");
+        addBlock(840, GROUND_Y - 90, 24, 90, "wood");
+        addBlock(720, GROUND_Y - 114, 154, 24, "wood");
+        addTarget(795, GROUND_Y - 24, "leaf");
+        addQBox(769, GROUND_Y - 166, stageQs[0]);
+
+        // برج أيمن مع صندوق السؤال 2
+        addBlock(960, GROUND_Y - 95, 24, 95, "glass");
+        addBlock(1070, GROUND_Y - 95, 24, 95, "glass");
+        addBlock(950, GROUND_Y - 119, 154, 24, "wood");
+        addTarget(1025, GROUND_Y - 24, "none");
+        addQBox(999, GROUND_Y - 171, stageQs[1]);
+
+      } else if (stageIdx === 1) {
+        // المرحلة 2: Wooden Challenge (أبراج خشبية متعددة الطوابق)
+        // حصن خشبي أول
+        addBlock(690, GROUND_Y - 100, 24, 100, "wood");
+        addBlock(810, GROUND_Y - 100, 24, 100, "wood");
+        addBlock(680, GROUND_Y - 124, 164, 24, "wood");
+        addTarget(760, GROUND_Y - 24, "leaf");
+        addQBox(734, GROUND_Y - 176, stageQs[0]);
+
+        // حصن خشبي ثانٍ أعلى
+        addBlock(910, GROUND_Y - 100, 24, 100, "wood");
+        addBlock(1040, GROUND_Y - 100, 24, 100, "wood");
+        addBlock(900, GROUND_Y - 124, 174, 24, "wood");
+        addTarget(985, GROUND_Y - 24, "helmet");
+
+        addBlock(925, GROUND_Y - 204, 22, 80, "glass");
+        addBlock(1025, GROUND_Y - 204, 22, 80, "glass");
+        addBlock(915, GROUND_Y - 228, 142, 24, "wood");
+        addTarget(985, GROUND_Y - 148, "none");
+        addQBox(959, GROUND_Y - 280, stageQs[1]);
+
+      } else if (stageIdx === 2) {
+        // المرحلة 3: Stone Fortress (قلعة حجرية وزجاجية وخشبية)
+        // جدار أمامي زجاجي
+        addBlock(650, GROUND_Y - 90, 22, 90, "glass");
+        addBlock(650, GROUND_Y - 180, 22, 90, "glass");
+
+        // برج أوسط حجري
+        addBlock(740, GROUND_Y - 105, 28, 105, "stone");
+        addBlock(870, GROUND_Y - 105, 28, 105, "stone");
+        addBlock(730, GROUND_Y - 131, 178, 26, "stone");
+        addTarget(815, GROUND_Y - 24, "helmet");
+        addQBox(789, GROUND_Y - 183, stageQs[0]);
+
+        // برج خلفي
+        addBlock(960, GROUND_Y - 105, 28, 105, "stone");
+        addBlock(1090, GROUND_Y - 105, 28, 105, "wood");
+        addBlock(950, GROUND_Y - 131, 178, 26, "wood");
+        addTarget(1035, GROUND_Y - 24, "helmet");
+        addTarget(1035, GROUND_Y - 155, "leaf");
+        addQBox(1009, GROUND_Y - 231, stageQs[1]);
+
+      } else {
+        // المرحلة 4: Final Showdown (القلعة الكبرى للتحدي النهائي)
+        // بوابة أمامية
+        addBlock(640, GROUND_Y - 95, 24, 95, "wood");
+        addBlock(745, GROUND_Y - 95, 24, 95, "glass");
+        addBlock(632, GROUND_Y - 119, 145, 24, "wood");
+        addTarget(702, GROUND_Y - 24, "leaf");
+        addQBox(676, GROUND_Y - 171, stageQs[0]);
+
+        // القصر الرئيسي
+        addBlock(820, GROUND_Y - 110, 28, 110, "stone");
+        addBlock(965, GROUND_Y - 110, 28, 110, "stone");
+        addBlock(1105, GROUND_Y - 110, 28, 110, "stone");
+        addBlock(810, GROUND_Y - 136, 333, 26, "stone");
+
+        addTarget(900, GROUND_Y - 24, "helmet");
+        addTarget(1040, GROUND_Y - 24, "crown");
+
+        // طابق علوي
+        addBlock(860, GROUND_Y - 221, 24, 85, "glass");
+        addBlock(1060, GROUND_Y - 221, 24, 85, "glass");
+        addBlock(850, GROUND_Y - 245, 244, 24, "wood");
+        addTarget(970, GROUND_Y - 160, "helmet");
+        addQBox(944, GROUND_Y - 297, stageQs[1]);
+      }
+
+      updateHUD();
+    }
+
+    function loadNextBird() {
+      if (birdsQueue.length > 0) {
+        currentBird = birdsQueue.shift();
+        currentBird.x = SLING_X;
+        currentBird.y = SLING_Y;
+        currentBird.vx = 0;
+        currentBird.vy = 0;
+        currentBird.launched = false;
+        currentBird.usedAbility = false;
+        currentBird.trail = [];
+        dragPos = { x: SLING_X, y: SLING_Y };
+      } else {
+        currentBird = null;
+      }
+      updateHUD();
+    }
+
+    // 7. نظام الجزيئات والنصوص العائمة
+    function spawnParticles(x, y, color, count = 14, speed = 5) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const spd = 1 + Math.random() * speed;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * spd,
+          vy: Math.sin(angle) * spd - 2,
+          size: 4 + Math.random() * 6,
+          color,
+          life: 1,
+          decay: 0.02 + Math.random() * 0.02
+        });
+      }
+    }
+
+    function spawnFloatingText(x, y, text, color = "#ffb703") {
+      floatingTexts.push({
+        x, y, text, color,
+        life: 1,
+        vy: -1.4
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast-msg");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    // 8. التحكم بالسحب والإطلاق والقدرات الخاصة (ماوس + لمس)
+    function handlePointerDown(clientX, clientY) {
+      if (gameState.isModalOpen || gameState.stageCompleted) return;
+      sound.init();
+
+      // إذا كان هناك طائر محلق في الهواء ولم يستخدم قدرته بعد -> تفعيل القدرة الخاصة!
+      const flyingBird = activeBirds.find(b => b.launched && !b.usedAbility && b.y < GROUND_Y - 30);
+      if (flyingBird) {
+        activateBirdAbility(flyingBird);
+        return;
+      }
+
+      if (!currentBird || currentBird.launched) return;
+      const pt = screenToWorld(clientX, clientY);
+      const dist = Math.hypot(pt.x - currentBird.x, pt.y - currentBird.y);
+      if (dist <= 75) {
+        isDragging = true;
+        sound.stretch();
+      }
+    }
+
+    function handlePointerMove(clientX, clientY) {
+      if (!isDragging || !currentBird) return;
+      const pt = screenToWorld(clientX, clientY);
+      let dx = pt.x - SLING_X;
+      let dy = pt.y - SLING_Y;
+      const dist = Math.hypot(dx, dy);
+
+      if (dist > MAX_PULL) {
+        dx = (dx / dist) * MAX_PULL;
+        dy = (dy / dist) * MAX_PULL;
+      }
+
+      dragPos.x = SLING_X + dx;
+      dragPos.y = SLING_Y + dy;
+      currentBird.x = dragPos.x;
+      currentBird.y = dragPos.y;
+    }
+
+    function handlePointerUp() {
+      if (!isDragging || !currentBird) return;
+      isDragging = false;
+
+      const dx = SLING_X - currentBird.x;
+      const dy = SLING_Y - currentBird.y;
+      const pullDist = Math.hypot(dx, dy);
+
+      if (pullDist < 18) {
+        // إعادة الطائر لمكانه إذا كان السحب بسيطاً جداً
+        currentBird.x = SLING_X;
+        currentBird.y = SLING_Y;
+        dragPos = { x: SLING_X, y: SLING_Y };
+        return;
+      }
+
+      const power = 0.215;
+      currentBird.vx = dx * power;
+      currentBird.vy = dy * power;
+      currentBird.launched = true;
+      activeBirds.push(currentBird);
+      currentBird = null;
+      settleTimer = 0;
+
+      sound.launch();
+      spawnParticles(SLING_X, SLING_Y, "#fff3b0", 10, 3);
+      updateHUD();
+    }
+
+    // قدرات الطيور الكرتونية الأصلية عند النقر أثناء الطيران
+    function activateBirdAbility(bird) {
+      bird.usedAbility = true;
+      sound.ability();
+
+      if (bird.type === "yellow") {
+        // طائر الشمس الذهبي: اندفاع سريع وقوي للأمام
+        bird.vx *= 1.55;
+        bird.vy *= 0.7;
+        spawnParticles(bird.x, bird.y, "#ffd166", 18, 6);
+        spawnFloatingText(bird.x, bird.y - 25, "⚡ اندفاع الشمس!", "#ffb703");
+      } else if (bird.type === "blue") {
+        // طائر النسيم الأزرق: ينقسم إلى 3 طيور صغيرة مرحة
+        spawnParticles(bird.x, bird.y, "#4cc9f0", 16, 5);
+        spawnFloatingText(bird.x, bird.y - 25, "✨ انقسام النسيم!", "#00b4d8");
+        [-2.8, 2.8].forEach(offsetVy => {
+          activeBirds.push({
+            type: "blue_mini",
+            x: bird.x,
+            y: bird.y,
+            vx: bird.vx * 1.05,
+            vy: bird.vy + offsetVy,
+            radius: 15,
+            rotation: 0,
+            launched: true,
+            usedAbility: true,
+            trail: []
+          });
+        });
+      } else {
+        // الطائر الأحمر القائد: دفعة نارية قوية
+        bird.vx *= 1.35;
+        bird.vy += 2.2;
+        spawnParticles(bird.x, bird.y, "#ff595e", 16, 6);
+        spawnFloatingText(bird.x, bird.y - 25, "🔥 ضربة البطل!", "#e63946");
+      }
+    }
+
+    // مستمعو أحداث الماوس واللمس
+    canvas.addEventListener("mousedown", e => handlePointerDown(e.clientX, e.clientY));
+    window.addEventListener("mousemove", e => handlePointerMove(e.clientX, e.clientY));
+    window.addEventListener("mouseup", () => handlePointerUp());
+
+    canvas.addEventListener("touchstart", e => {
+      if (e.touches.length > 0) {
+        e.preventDefault();
+        handlePointerDown(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchmove", e => {
+      if (isDragging && e.touches.length > 0) {
+        e.preventDefault();
+        handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    }, { passive: false });
+
+    window.addEventListener("touchend", () => handlePointerUp());
+
+    // 9. محرك الفيزياء والتصادمات
+    function circleRectCollision(cx, cy, cr, rx, ry, rw, rh) {
+      const closestX = Math.max(rx, Math.min(cx, rx + rw));
+      const closestY = Math.max(ry, Math.min(cy, ry + rh));
+      const dx = cx - closestX;
+      const dy = cy - closestY;
+      const distSq = dx * dx + dy * dy;
+      if (distSq < cr * cr) {
+        const dist = Math.sqrt(distSq) || 0.001;
+        return {
+          collided: true,
+          nx: dx / dist,
+          ny: dy / dist,
+          penetration: cr - dist
+        };
+      }
+      return { collided: false };
+    }
+
+    function updatePhysics() {
+      if (gameState.isModalOpen) return;
+
+      // تحريك السحب والفراشات
+      clouds.forEach(c => {
+        c.x += c.speed;
+        if (c.x > WORLD_W + 140) c.x = -140;
+      });
+      butterflies.forEach(b => {
+        b.phase += 0.06;
+        b.x += Math.cos(b.phase * 0.4) * 0.6;
+        b.y += Math.sin(b.phase) * 0.7;
+      });
+
+      if (screenShake > 0) screenShake *= 0.85;
+      if (screenShake < 0.3) screenShake = 0;
+
+      // تحديث الطيور المنطلقة
+      for (let i = activeBirds.length - 1; i >= 0; i--) {
+        const b = activeBirds[i];
+        b.vy += GRAVITY;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.rotation += b.vx * 0.04;
+
+        if (Math.hypot(b.vx, b.vy) > 2) {
+          b.trail.push({ x: b.x, y: b.y });
+          if (b.trail.length > 18) b.trail.shift();
+        }
+
+        // تصادم الطائر مع الأرض
+        if (b.y + b.radius >= GROUND_Y) {
+          b.y = GROUND_Y - b.radius;
+          b.vy *= -0.48;
+          b.vx *= 0.78;
+          if (Math.abs(b.vy) < 1.2) b.vy = 0;
+        }
+
+        // التصادم مع الكتل القابلة للتدمير
+        blocks.forEach(blk => {
+          if (blk.destroyed) return;
+          const col = circleRectCollision(b.x, b.y, b.radius, blk.x, blk.y, blk.w, blk.h);
+          if (col.collided) {
+            const speed = Math.hypot(b.vx, b.vy);
+            const damage = speed * (b.type === "yellow" ? 5.2 : 3.8);
+            blk.hp -= damage;
+
+            // دفع الطائر والكتلة
+            b.x += col.nx * col.penetration;
+            b.y += col.ny * col.penetration;
+            b.vx = (b.vx - 2 * (b.vx * col.nx + b.vy * col.ny) * col.nx) * 0.58;
+            b.vy = (b.vy - 2 * (b.vx * col.nx + b.vy * col.ny) * col.ny) * 0.58;
+
+            blk.vx += -col.nx * speed * 0.35;
+            blk.vy += -col.ny * speed * 0.25;
+
+            if (blk.material === "glass") sound.glassHit();
+            else if (blk.material === "stone") sound.stoneHit();
+            else sound.woodHit();
+
+            if (blk.hp <= 0) {
+              destroyBlock(blk);
+            } else {
+              spawnParticles(b.x, b.y, getMaterialColor(blk.material), 6, 3);
+            }
+          }
+        });
+
+        // التصادم مع صناديق الأسئلة الذهبية
+        questionBoxes.forEach(qb => {
+          const col = circleRectCollision(b.x, b.y, b.radius, qb.x, qb.y, qb.w, qb.h);
+          if (col.collided) {
+            b.vx *= -0.5;
+            b.vy *= -0.5;
+            triggerQuestionBox(qb);
+          }
+        });
+
+        // التصادم مع الأهداف (الخنازير الكرتونية)
+        targets.forEach(t => {
+          if (t.defeated) return;
+          const dx = b.x - t.x;
+          const dy = b.y - t.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < b.radius + t.radius) {
+            const speed = Math.hypot(b.vx, b.vy);
+            t.hp -= speed * 5.5 + 25;
+            t.vx += (dx / (dist || 1)) * -speed * 0.4;
+            b.vx *= 0.65;
+            b.vy *= 0.65;
+            if (t.hp <= 0) {
+              defeatTarget(t);
+            } else {
+              sound.targetPop();
+              spawnParticles(t.x, t.y, "#80ed99", 8, 3);
+            }
+          }
+        });
+
+        // إزالة الطيور الخارجة عن الحدود أو المتوقفة
+        if (b.x > WORLD_W + 80 || b.x < -80 || (Math.hypot(b.vx, b.vy) < 0.35 && b.y >= GROUND_Y - b.radius - 2)) {
+          b.idleFrames = (b.idleFrames || 0) + 1;
+          if (b.idleFrames > 55 || b.x > WORLD_W + 80 || b.x < -80) {
+            spawnParticles(b.x, b.y, "#ffffff", 8, 2);
+            activeBirds.splice(i, 1);
+          }
+        }
+      }
+
+      // فيزياء الكتل (الجاذبية والسقوط والتصادم)
+      blocks.forEach(blk => {
+        if (blk.destroyed) return;
+        blk.vy += GRAVITY * 0.85;
+        blk.x += blk.vx;
+        blk.y += blk.vy;
+        blk.vx *= 0.9;
+
+        if (blk.y + blk.h >= GROUND_Y) {
+          if (blk.vy > 7) {
+            blk.hp -= blk.vy * 3;
+            if (blk.hp <= 0) destroyBlock(blk);
+          }
+          blk.y = GROUND_Y - blk.h;
+          blk.vy = 0;
+        }
+
+        // دعم الكتل فوق بعضها
+        blocks.forEach(other => {
+          if (other === blk || other.destroyed) return;
+          if (
+            blk.x + blk.w - 4 > other.x &&
+            blk.x + 4 < other.x + other.w &&
+            blk.y + blk.h >= other.y &&
+            blk.y + blk.h <= other.y + 18 &&
+            blk.vy >= 0
+          ) {
+            blk.y = other.y - blk.h;
+            blk.vy = 0;
+          }
+        });
+
+        // سقوط الكتلة على هدف
+        targets.forEach(t => {
+          if (t.defeated) return;
+          const col = circleRectCollision(t.x, t.y, t.radius, blk.x, blk.y, blk.w, blk.h);
+          if (col.collided && Math.hypot(blk.vx, blk.vy) > 2.2) {
+            t.hp -= Math.hypot(blk.vx, blk.vy) * 6;
+            if (t.hp <= 0) defeatTarget(t);
+          }
+        });
+
+        // اصطدام الكتلة بصندوق السؤال يفتحه أيضاً لمساعدة الطفل!
+        questionBoxes.forEach(qb => {
+          if (qb.opened) return;
+          if (
+            blk.x < qb.x + qb.w &&
+            blk.x + blk.w > qb.x &&
+            blk.y < qb.y + qb.h &&
+            blk.y + blk.h > qb.y &&
+            Math.hypot(blk.vx, blk.vy) > 2.8
+          ) {
+            triggerQuestionBox(qb);
+          }
+        });
+      });
+
+      // فيزياء صناديق الأسئلة الذهبية
+      questionBoxes.forEach(qb => {
+        qb.pulse += 0.07;
+        qb.vy += GRAVITY * 0.85;
+        qb.y += qb.vy;
+
+        if (qb.y + qb.h >= GROUND_Y) {
+          qb.y = GROUND_Y - qb.h;
+          qb.vy = 0;
+        }
+
+        blocks.forEach(blk => {
+          if (blk.destroyed) return;
+          if (
+            qb.x + qb.w - 4 > blk.x &&
+            qb.x + 4 < blk.x + blk.w &&
+            qb.y + qb.h >= blk.y &&
+            qb.y + qb.h <= blk.y + 18 &&
+            qb.vy >= 0
+          ) {
+            qb.y = blk.y - qb.h;
+            qb.vy = 0;
+          }
+        });
+      });
+
+      // فيزياء الأهداف (الخنازير الكرتونية)
+      targets.forEach(t => {
+        if (t.defeated) return;
+        t.blinkTimer--;
+        if (t.blinkTimer < -10) t.blinkTimer = 110 + Math.random() * 90;
+
+        t.vy += GRAVITY * 0.85;
+        t.x += t.vx;
+        t.y += t.vy;
+        t.vx *= 0.88;
+
+        if (t.y + t.radius >= GROUND_Y) {
+          if (t.vy > 7.5) {
+            t.hp -= t.vy * 4;
+            if (t.hp <= 0) defeatTarget(t);
+          }
+          t.y = GROUND_Y - t.radius;
+          t.vy = 0;
+        }
+
+        blocks.forEach(blk => {
+          if (blk.destroyed) return;
+          if (
+            t.x + t.radius * 0.7 > blk.x &&
+            t.x - t.radius * 0.7 < blk.x + blk.w &&
+            t.y + t.radius >= blk.y &&
+            t.y + t.radius <= blk.y + 18 &&
+            t.vy >= 0
+          ) {
+            t.y = blk.y - t.radius;
+            t.vy = 0;
+          }
+        });
+
+        if (t.x > WORLD_W + 40 || t.x < -40) {
+          defeatTarget(t);
+        }
+      });
+
+      // تحديث الجزيئات والنصوص العائمة
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.vy += 0.15;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= p.decay;
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+
+      for (let i = floatingTexts.length - 1; i >= 0; i--) {
+        const ft = floatingTexts[i];
+        ft.y += ft.vy;
+        ft.life -= 0.018;
+        if (ft.life <= 0) floatingTexts.splice(i, 1);
+      }
+
+      // إدارة تحميل الطائر التالي أو التحقق من حالة المرحلة
+      if (!currentBird && activeBirds.length === 0 && !gameState.isModalOpen && !gameState.stageCompleted) {
+        settleTimer++;
+        if (settleTimer > 45) {
+          settleTimer = 0;
+          if (birdsQueue.length > 0) {
+            loadNextBird();
+          } else {
+            checkStageEndOrRescue();
+          }
+        }
+      }
+    }
+
+    function getMaterialColor(mat) {
+      if (mat === "glass") return "#a8dadc";
+      if (mat === "stone") return "#8d99ae";
+      return "#d4a373";
+    }
+
+    function destroyBlock(blk) {
+      if (blk.destroyed) return;
+      blk.destroyed = true;
+      screenShake = 6;
+      gameState.score += 50;
+      gameState.coins += 2;
+      spawnParticles(blk.x + blk.w / 2, blk.y + blk.h / 2, getMaterialColor(blk.material), 16, 5);
+      spawnFloatingText(blk.x + blk.w / 2, blk.y, "+50", "#ffd166");
+      updateHUD();
+    }
+
+    function defeatTarget(t) {
+      if (t.defeated) return;
+      t.defeated = true;
+      screenShake = 8;
+      gameState.score += 150;
+      gameState.coins += 5;
+      gameState.totalTargetsKnocked++;
+      sound.targetPop();
+      spawnParticles(t.x, t.y, "#70e000", 22, 6);
+      spawnFloatingText(t.x, t.y - 20, "+150 🎯", "#70e000");
+      updateHUD();
+      checkStageCompletion();
+    }
+
+    // 10. نظام الأسئلة التعليمي التفاعلي داخل المغامرة
+    function triggerQuestionBox(qb) {
+      if (qb.opened || gameState.isModalOpen) return;
+      qb.opened = true;
+      sound.boxOpen();
+      spawnParticles(qb.x + qb.w / 2, qb.y + qb.h / 2, "#ffd166", 24, 6);
+      openQuestionModal(qb.questionData);
+    }
+
+    function openQuestionModal(qData) {
+      gameState.isModalOpen = true;
+      activeQuestionObj = qData;
+
+      const modal = document.getElementById("questionModal");
+      document.getElementById("qBadgeNum").textContent = `سؤال ${qData.id} من ${QUESTIONS_DATA.length}`;
+      document.getElementById("qText").textContent = qData.question;
+
+      const feedback = document.getElementById("qFeedback");
+      feedback.style.display = "none";
+      feedback.className = "feedback-banner";
+
+      const list = document.getElementById("qOptionsList");
+      list.innerHTML = "";
+      const letters = ["أ", "ب", "ج"];
+
+      qData.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx] || idx + 1}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => handleOptionSelect(idx, btn, qData);
+        list.appendChild(btn);
+      });
+
+      modal.classList.remove("hidden");
+    }
+
+    function handleOptionSelect(selectedIndex, btnEl, qData) {
+      const feedback = document.getElementById("qFeedback");
+      const allBtns = document.querySelectorAll("#qOptionsList .option-btn");
+
+      if (selectedIndex === qData.correctIndex) {
+        // إجابة صحيحة!
+        sound.correct();
+        allBtns.forEach(b => (b.disabled = true));
+        btnEl.classList.add("correct-anim");
+
+        feedback.style.display = "flex";
+        feedback.className = "feedback-banner success";
+        feedback.innerHTML = "🌟 أحسنت يا بطل! إجابة صحيحة +250 نقطة وطائر إضافي! 🐦";
+
+        gameState.answeredQuestions.add(qData.id);
+        gameState.score += 250;
+        gameState.coins += 10;
+
+        // مكافأة طائر إضافي قوي لمساعدة الطفل في التصويب!
+        const bonusBird = {
+          type: "yellow",
+          x: SLING_X - 55 - birdsQueue.length * 42,
+          y: GROUND_Y - 22,
+          vx: 0,
+          vy: 0,
+          radius: 22,
+          rotation: 0,
+          launched: false,
+          usedAbility: false,
+          trail: []
+        };
+        if (!currentBird && activeBirds.length === 0) {
+          currentBird = bonusBird;
+          currentBird.x = SLING_X;
+          currentBird.y = SLING_Y;
+          dragPos = { x: SLING_X, y: SLING_Y };
+        } else {
+          birdsQueue.push(bonusBird);
+        }
+
+        updateHUD();
+
+        setTimeout(() => {
+          document.getElementById("questionModal").classList.add("hidden");
+          gameState.isModalOpen = false;
+          activeQuestionObj = null;
+          showToast("🎁 حصلت على طائر الشمس الذهبي كمكافأة!");
+          checkStageCompletion();
+        }, 1450);
+
+      } else {
+        // إجابة خاطئة -> رسالة تشجيعية والسماح بالمحاولة مجدداً
+        sound.wrong();
+        btnEl.classList.remove("wrong-anim");
+        void btnEl.offsetWidth;
+        btnEl.classList.add("wrong-anim");
+
+        feedback.style.display = "flex";
+        feedback.className = "feedback-banner encourage";
+        feedback.innerHTML = "💛 حاول مرة أخرى يا بطل! تذكّر أحداث قصة صديقة الشمس 🌻";
+      }
+    }
+
+    // نطق السؤال باللغة العربية لمساعدة أطفال رياض الأطفال
+    document.getElementById("btnSpeakQ").addEventListener("click", () => {
+      if (!activeQuestionObj || !("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const textToRead = `${activeQuestionObj.question} ... ${activeQuestionObj.options.join(" ... أم ... ")}`;
+      const utter = new SpeechSynthesisUtterance(textToRead);
+      utter.lang = "ar-SA";
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    });
+
+    // التحقق من إكمال المرحلة أو مساعدة الطفل إذا نفدت الطيور وبقي صندوق سؤال
+    function checkStageCompletion() {
+      if (gameState.stageCompleted || gameState.isModalOpen) return;
+
+      const stageQs = QUESTIONS_DATA.filter(q => q.stage === gameState.currentStage);
+      const allQsDone = stageQs.every(q => gameState.answeredQuestions.has(q.id));
+      const allTargetsDone = targets.every(t => t.defeated);
+
+      if (allQsDone && allTargetsDone) {
+        completeCurrentStage();
+      } else if (allQsDone && !allTargetsDone && !currentBird && activeBirds.length === 0 && birdsQueue.length === 0) {
+        // إذا أجاب على كل الأسئلة ونفدت الطيور وبقي هدف، نمنحه طائراً أخيراً لإكمال المتعة
+        birdsQueue.push({
+          type: "yellow",
+          x: SLING_X, y: SLING_Y, vx: 0, vy: 0,
+          radius: 22, rotation: 0, launched: false, usedAbility: false, trail: []
+        });
+        loadNextBird();
+        showToast("🐦 طائر مساعدة إضافي لإسقاط باقي الأهداف!");
+      }
+    }
+
+    function checkStageEndOrRescue() {
+      const unopenedBox = questionBoxes.find(qb => !qb.opened);
+      const remainingTarget = targets.find(t => !t.defeated);
+
+      if (unopenedBox) {
+        // لكي لا يتعطل طفل الروضة أبداً: إذا نفدت الطيور وبقي صندوق سؤال، يفتح الصندوق تلقائياً للإجابة والحصول على طائر!
+        showToast("📦 لنفتح صندوق السؤال للحصول على طائر جديد!");
+        triggerQuestionBox(unopenedBox);
+      } else if (remainingTarget) {
+        // منح طائر إنقاذ لإكمال المرحلة
+        birdsQueue.push({
+          type: "red",
+          x: SLING_X, y: SLING_Y, vx: 0, vy: 0,
+          radius: 22, rotation: 0, launched: false, usedAbility: false, trail: []
+        });
+        loadNextBird();
+        showToast("💪 فرصة إضافية! صوّب نحو الهدف المتبقي!");
+      } else {
+        checkStageCompletion();
+      }
+    }
+
+    function completeCurrentStage() {
+      gameState.stageCompleted = true;
+      gameState.isModalOpen = true;
+      sound.win();
+
+      // حساب النجوم المكتسبة في المرحلة (من 1 إلى 3)
+      const remainingBirds = birdsQueue.length + (currentBird ? 1 : 0);
+      const earnedStars = remainingBirds >= 2 ? 3 : remainingBirds === 1 ? 2 : 3;
+      gameState.stageStars[gameState.currentStage] = Math.max(
+        gameState.stageStars[gameState.currentStage],
+        earnedStars
+      );
+      gameState.score += remainingBirds * 100;
+
+      if (gameState.currentStage < 3) {
+        gameState.unlockedStage = Math.max(gameState.unlockedStage, gameState.currentStage + 1);
+      }
+      saveProgress();
+      updateHUD();
+
+      if (gameState.currentStage === 3) {
+        // إكمال جميع المراحل الأربع -> عرض شاشة الفوز الاحتفالية!
+        showWinScreen();
+      } else {
+        const nextCfg = STAGES_CONFIG[gameState.currentStage + 1];
+        document.getElementById("stageClearMsg").textContent =
+          `رائع! فتحت الآن المرحلة التالية: ${nextCfg.enName} (${nextCfg.arName})`;
+        document.getElementById("stageClearStars").textContent = "⭐".repeat(earnedStars);
+        document.getElementById("stageClearModal").classList.remove("hidden");
+      }
+    }
+
+    function showWinScreen() {
+      const totalStars = gameState.stageStars.reduce((a, b) => a + b, 0);
+      document.getElementById("winScore").textContent = gameState.score;
+      document.getElementById("winCorrect").textContent = `${gameState.answeredQuestions.size} / ${QUESTIONS_DATA.length}`;
+      document.getElementById("winTargets").textContent = gameState.totalTargetsKnocked;
+      document.getElementById("winStars").textContent = `${totalStars} ⭐`;
+      document.getElementById("winScreen").classList.remove("hidden");
+    }
+
+    // 11. الرسم الفني الغني للعالم والشخصيات على Canvas
+    function drawWorld() {
+      ctx.save();
+      ctx.scale(scaleX, scaleY);
+
+      if (screenShake > 0) {
+        const sx = (Math.random() - 0.5) * screenShake;
+        const sy = (Math.random() - 0.5) * screenShake;
+        ctx.translate(sx, sy);
+      }
+
+      const cfg = STAGES_CONFIG[gameState.currentStage];
+
+      // 1) السماء المتدرجة لكل مرحلة
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, GROUND_Y);
+      skyGrad.addColorStop(0, cfg.skyTop);
+      skyGrad.addColorStop(1, cfg.skyBottom);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+      // 2) الشمس المبتسمة (شخصية القصة) في السماء
+      drawSmilingSun(cfg);
+
+      // 3) السحب المتحركة
+      clouds.forEach(c => drawCloud(c.x, c.y, c.scale, cfg.theme === "autumn_clouds"));
+
+      // 4) الجبال والتلال الخلفية والأمامية
+      drawHills(cfg);
+
+      // 5) زهرة عباد الشمس (صديقة الشمس) تبتسم بجانب المقلاع!
+      drawSunflowerFriend(95, GROUND_Y, cfg);
+
+      // 6) الأرضية العشبية الغنية
+      drawGround(cfg);
+
+      // 7) الفراشات الملونة
+      butterflies.forEach(b => drawButterfly(b));
+
+      // 8) الجزء الخلفي للمقلاع والحزام المطاطي الخلفي
+      drawSlingshotBack();
+
+      // 9) مسار التصويب المنقّط أثناء السحب
+      if (isDragging && currentBird) {
+        drawTrajectory();
+      }
+
+      // 10) الكتل القابلة للتدمير (خشب / زجاج / حجر)
+      blocks.forEach(blk => {
+        if (!blk.destroyed) drawBlock(blk);
+      });
+
+      // 11) صناديق الأسئلة الذهبية التفاعلية
+      questionBoxes.forEach(qb => drawQuestionBox(qb));
+
+      // 12) الأهداف الكرتونية (الخنازير الكرتونية الأصلية)
+      targets.forEach(t => {
+        if (!t.defeated) drawTargetCritter(t);
+      });
+
+      // 13) الطيور المنتظرة في الطابور
+      birdsQueue.forEach((b, idx) => {
+        const bx = SLING_X - 60 - idx * 42;
+        const by = GROUND_Y - 22 + Math.abs(Math.sin(Date.now() * 0.005 + idx)) * -5;
+        drawCartoonBird(bx, by, b.radius, b.type, 0);
+      });
+
+      // 14) الطائر الحالي على المقلاع
+      if (currentBird) {
+        drawCartoonBird(currentBird.x, currentBird.y, currentBird.radius, currentBird.type, 0);
+      }
+
+      // 15) الطيور المحلّقة وأثر حركتها
+      activeBirds.forEach(b => {
+        b.trail.forEach((pt, idx) => {
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, (idx / b.trail.length) * 6, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(255, 255, 255, 0.55)";
+          ctx.fill();
+        });
+        drawCartoonBird(b.x, b.y, b.radius, b.type, b.rotation);
+      });
+
+      // 16) الذراع الأمامية للمقلاع والحزام الأمامي
+      drawSlingshotFront();
+
+      // 17) الجزيئات والنصوص العائمة
+      particles.forEach(p => {
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+
+      floatingTexts.forEach(ft => {
+        ctx.globalAlpha = Math.max(0, ft.life);
+        ctx.font = "900 24px Cairo, sans-serif";
+        ctx.textAlign = "center";
+        ctx.strokeStyle = "#023047";
+        ctx.lineWidth = 4;
+        ctx.strokeText(ft.text, ft.x, ft.y);
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+      });
+      ctx.globalAlpha = 1;
+
+      ctx.restore();
+    }
+
+    function drawSmilingSun(cfg) {
+      const sunX = 1130;
+      const sunY = 115;
+      const t = Date.now() * 0.002;
+
+      ctx.save();
+      ctx.translate(sunX, sunY);
+
+      // هالة الضوء
+      const glow = ctx.createRadialGradient(0, 0, 20, 0, 0, 110);
+      glow.addColorStop(0, "rgba(255, 224, 102, 0.85)");
+      glow.addColorStop(1, "rgba(255, 224, 102, 0)");
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(0, 0, 110, 0, Math.PI * 2);
+      ctx.fill();
+
+      // أشعة الشمس الدوارة
+      ctx.save();
+      ctx.rotate(t * 0.4);
+      ctx.fillStyle = "#ffb703";
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate((Math.PI * 2) / 12);
+        ctx.beginPath();
+        ctx.moveTo(-10, -48);
+        ctx.lineTo(0, -72);
+        ctx.lineTo(10, -48);
+        ctx.closePath();
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // قرص الشمس
+      ctx.fillStyle = "#ffd166";
+      ctx.strokeStyle = "#fb8500";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(0, 0, 44, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // وجه الشمس المبتسم
+      ctx.fillStyle = "#5c2b00";
+      ctx.beginPath();
+      ctx.arc(-14, -6, 4.5, 0, Math.PI * 2);
+      ctx.arc(14, -6, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // خدود وردية
+      ctx.fillStyle = "rgba(255, 107, 107, 0.45)";
+      ctx.beginPath();
+      ctx.arc(-22, 6, 7, 0, Math.PI * 2);
+      ctx.arc(22, 6, 7, 0, Math.PI * 2);
+      ctx.fill();
+
+      // ابتسامة لطيفة
+      ctx.strokeStyle = "#5c2b00";
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.arc(0, 4, 14, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawCloud(x, y, s, isAutumn) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+      ctx.fillStyle = isAutumn ? "rgba(226, 232, 240, 0.92)" : "rgba(255, 255, 255, 0.9)";
+      ctx.beginPath();
+      ctx.arc(0, 0, 28, 0, Math.PI * 2);
+      ctx.arc(26, -8, 34, 0, Math.PI * 2);
+      ctx.arc(58, 0, 26, 0, Math.PI * 2);
+      ctx.arc(28, 12, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawHills(cfg) {
+      // تلال خلفية
+      ctx.fillStyle = cfg.hillBack;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.quadraticCurveTo(220, 420, 480, GROUND_Y);
+      ctx.quadraticCurveTo(780, 390, 1080, GROUND_Y);
+      ctx.quadraticCurveTo(1200, 470, WORLD_W, GROUND_Y);
+      ctx.fill();
+
+      // نهر أزرق لطيف مستوحى من القصة
+      if (cfg.theme === "spring_river" || cfg.theme === "spring_bloom") {
+        ctx.fillStyle = "#48cae4";
+        ctx.beginPath();
+        ctx.moveTo(430, GROUND_Y);
+        ctx.quadraticCurveTo(510, 545, 590, GROUND_Y);
+        ctx.fill();
+      }
+
+      // تلال أمامية
+      ctx.fillStyle = cfg.hillFront;
+      ctx.beginPath();
+      ctx.moveTo(0, GROUND_Y);
+      ctx.quadraticCurveTo(160, 490, 370, GROUND_Y);
+      ctx.quadraticCurveTo(660, 485, 940, GROUND_Y);
+      ctx.quadraticCurveTo(1140, 500, WORLD_W, GROUND_Y);
+      ctx.fill();
+    }
+
+    function drawSunflowerFriend(x, groundY, cfg) {
+      const sway = Math.sin(Date.now() * 0.003) * 4;
+      const headY = groundY - 115;
+
+      ctx.save();
+      // الساق الخضراء
+      ctx.strokeStyle = "#2b9348";
+      ctx.lineWidth = 9;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x, groundY);
+      ctx.quadraticCurveTo(x + sway * 0.5, groundY - 60, x + sway, headY);
+      ctx.stroke();
+
+      // وريقات خضراء
+      ctx.fillStyle = "#55a630";
+      ctx.beginPath();
+      ctx.ellipse(x - 18, groundY - 52, 18, 9, -0.5, 0, Math.PI * 2);
+      ctx.ellipse(x + 18, groundY - 68, 18, 9, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // رأس الزهرة وبتلاتها الصفراء (إجابة السؤال الأول!)
+      ctx.translate(x + sway, headY);
+      ctx.fillStyle = "#ffbe0b";
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate((Math.PI * 2) / 12);
+        ctx.beginPath();
+        ctx.ellipse(0, -24, 7, 14, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // وجه الزهرة الدائري
+      ctx.fillStyle = "#bc6c25";
+      ctx.beginPath();
+      ctx.arc(0, 0, 18, 0, Math.PI * 2);
+      ctx.fill();
+
+      // عينا الزهرة تنظران نحو الشمس
+      ctx.fillStyle = "#fff";
+      ctx.beginPath();
+      ctx.arc(-6, -4, 4, 0, Math.PI * 2);
+      ctx.arc(6, -4, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#1d1e2c";
+      ctx.beginPath();
+      ctx.arc(-5, -5, 2, 0, Math.PI * 2);
+      ctx.arc(7, -5, 2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // ابتسامة الزهرة
+      ctx.strokeStyle = "#fff";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(0, 2, 7, 0.1 * Math.PI, 0.9 * Math.PI);
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function drawGround(cfg) {
+      // طبقة العشب العلوية
+      ctx.fillStyle = "#70e000";
+      ctx.fillRect(0, GROUND_Y, WORLD_W, 18);
+
+      // طبقة التربة
+      ctx.fillStyle = cfg.groundColor;
+      ctx.fillRect(0, GROUND_Y + 18, WORLD_W, WORLD_H - GROUND_Y - 18);
+
+      // زخرفة أعشاب صغيرة
+      ctx.fillStyle = "#38b000";
+      for (let gx = 20; gx < WORLD_W; gx += 45) {
+        ctx.beginPath();
+        ctx.moveTo(gx, GROUND_Y);
+        ctx.lineTo(gx + 8, GROUND_Y - 9);
+        ctx.lineTo(gx + 16, GROUND_Y);
+        ctx.fill();
+      }
+    }
+
+    function drawButterfly(b) {
+      const wing = Math.abs(Math.sin(b.phase * 2.5)) * 8 + 3;
+      ctx.save();
+      ctx.translate(b.x, b.y);
+      ctx.fillStyle = b.color;
+      ctx.beginPath();
+      ctx.ellipse(-5, 0, wing, 6, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(5, 0, wing, 6, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawSlingshotBack() {
+      // الذراع الخلفية للمقلاع
+      ctx.strokeStyle = "#582f0e";
+      ctx.lineWidth = 14;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(SLING_X, SLING_Y + 45);
+      ctx.lineTo(SLING_X + 18, SLING_Y - 12);
+      ctx.stroke();
+
+      // الحزام المطاطي الخلفي
+      const bandX = currentBird ? currentBird.x : SLING_X;
+      const bandY = currentBird ? currentBird.y : SLING_Y;
+      ctx.strokeStyle = "#3d1e00";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(SLING_X + 18, SLING_Y - 10);
+      ctx.lineTo(bandX, bandY);
+      ctx.stroke();
+    }
+
+    function drawSlingshotFront() {
+      // الحزام المطاطي الأمامي
+      const bandX = currentBird ? currentBird.x : SLING_X;
+      const bandY = currentBird ? currentBird.y : SLING_Y;
+      ctx.strokeStyle = "#6f1d1b";
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(SLING_X - 18, SLING_Y - 8);
+      ctx.lineTo(bandX, bandY);
+      ctx.stroke();
+
+      // جذع المقلاع والذراع الأمامية
+      ctx.strokeStyle = "#7f4f24";
+      ctx.lineWidth = 16;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(SLING_X, GROUND_Y);
+      ctx.lineTo(SLING_X, SLING_Y + 45);
+      ctx.lineTo(SLING_X - 18, SLING_Y - 10);
+      ctx.stroke();
+
+      // قاعدة المقلاع
+      ctx.fillStyle = "#582f0e";
+      ctx.beginPath();
+      ctx.roundRect(SLING_X - 24, GROUND_Y - 10, 48, 14, 6);
+      ctx.fill();
+    }
+
+    function drawTrajectory() {
+      const dx = SLING_X - currentBird.x;
+      const dy = SLING_Y - currentBird.y;
+      const vx = dx * 0.215;
+      const vy = dy * 0.215;
+
+      for (let step = 3; step <= 42; step += 3) {
+        const px = currentBird.x + vx * step;
+        const py = currentBird.y + vy * step + 0.5 * GRAVITY * step * step;
+        if (py > GROUND_Y) break;
+        ctx.beginPath();
+        ctx.arc(px, py, Math.max(3, 7 - step * 0.1), 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.fill();
+        ctx.strokeStyle = "#fb8500";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    }
+
+    // رسم الطيور الكرتونية الأصلية اللطيفة
+    function drawCartoonBird(x, y, r, type, rot) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(rot);
+
+      let bodyColor = "#e63946";
+      let bellyColor = "#ffd6a5";
+      let crestColor = "#c1121f";
+
+      if (type === "yellow") {
+        bodyColor = "#ffb703";
+        bellyColor = "#fff3b0";
+        crestColor = "#fb8500";
+      } else if (type === "blue" || type === "blue_mini") {
+        bodyColor = "#3a86ff";
+        bellyColor = "#caf0f8";
+        crestColor = "#023e8a";
+      }
+
+      // ذيل صغير
+      ctx.fillStyle = "#1d1e2c";
+      ctx.beginPath();
+      ctx.moveTo(-r + 2, 0);
+      ctx.lineTo(-r - 11, -7);
+      ctx.lineTo(-r - 8, 2);
+      ctx.lineTo(-r - 11, 8);
+      ctx.closePath();
+      ctx.fill();
+
+      // ريشة الرأس
+      ctx.fillStyle = crestColor;
+      ctx.beginPath();
+      ctx.ellipse(-2, -r - 4, 6, 10, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(5, -r - 3, 5, 9, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // الجسم الدائري
+      ctx.fillStyle = bodyColor;
+      ctx.strokeStyle = "#1d1e2c";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // البطن الفاتح
+      ctx.fillStyle = bellyColor;
+      ctx.beginPath();
+      ctx.arc(2, r * 0.45, r * 0.62, Math.PI, 0, true);
+      ctx.fill();
+
+      // العيون الكرتونية المعبرة
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(4, -5, r * 0.27, 0, Math.PI * 2);
+      ctx.arc(13, -5, r * 0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = "#1d1e2c";
+      ctx.beginPath();
+      ctx.arc(5.5, -5, r * 0.12, 0, Math.PI * 2);
+      ctx.arc(14, -5, r * 0.11, 0, Math.PI * 2);
+      ctx.fill();
+
+      // حواجب مرحة
+      ctx.strokeStyle = "#1d1e2c";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, -12);
+      ctx.lineTo(9, -9);
+      ctx.lineTo(17, -12);
+      ctx.stroke();
+
+      // المنقار البرتقالي
+      ctx.fillStyle = "#ff9f1c";
+      ctx.beginPath();
+      ctx.moveTo(9, 0);
+      ctx.lineTo(r + 8, 3);
+      ctx.lineTo(9, 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    // رسم الكتل (خشب / زجاج / حجر)
+    function drawBlock(blk) {
+      ctx.save();
+      if (blk.material === "wood") {
+        ctx.fillStyle = "#d4a373";
+        ctx.strokeStyle = "#7f4f24";
+      } else if (blk.material === "glass") {
+        ctx.fillStyle = "rgba(168, 218, 220, 0.78)";
+        ctx.strokeStyle = "#457b9d";
+      } else {
+        ctx.fillStyle = "#8d99ae";
+        ctx.strokeStyle = "#2b2d42";
+      }
+
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(blk.x, blk.y, blk.w, blk.h, 6);
+      ctx.fill();
+      ctx.stroke();
+
+      // تفاصيل داخلية للمادة
+      if (blk.material === "glass") {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.7)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(blk.x + 6, blk.y + 8);
+        ctx.lineTo(blk.x + blk.w - 6, blk.y + blk.h - 8);
+        ctx.stroke();
+      } else if (blk.material === "wood") {
+        ctx.strokeStyle = "rgba(127, 79, 36, 0.35)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(blk.x + blk.w / 2, blk.y + 5);
+        ctx.lineTo(blk.x + blk.w / 2, blk.y + blk.h - 5);
+        ctx.stroke();
+      }
+
+      // إظهار تشققات إذا تضررت الكتلة
+      if (blk.hp < blk.maxHp * 0.55) {
+        ctx.strokeStyle = "#1d1e2c";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(blk.x + blk.w * 0.3, blk.y + 4);
+        ctx.lineTo(blk.x + blk.w * 0.6, blk.y + blk.h * 0.5);
+        ctx.lineTo(blk.x + blk.w * 0.4, blk.y + blk.h - 4);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // رسم صندوق السؤال الذهبي التفاعلي
+    function drawQuestionBox(qb) {
+      ctx.save();
+      const glowScale = qb.opened ? 0 : Math.sin(qb.pulse) * 3;
+      const x = qb.x - glowScale / 2;
+      const y = qb.y - glowScale / 2;
+      const w = qb.w + glowScale;
+      const h = qb.h + glowScale;
+
+      if (!qb.opened) {
+        ctx.shadowColor = "#ffd166";
+        ctx.shadowBlur = 16;
+      }
+
+      ctx.fillStyle = qb.opened ? "#94a3b8" : "#ffb703";
+      ctx.strokeStyle = qb.opened ? "#475569" : "#ffffff";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "900 30px Fredoka, Cairo, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(qb.opened ? "✓" : "?", x + w / 2, y + h / 2 + 2);
+
+      ctx.restore();
+    }
+
+    // رسم الأهداف الكرتونية (الخنازير الكرتونية الأصلية المرحة)
+    function drawTargetCritter(t) {
+      ctx.save();
+      ctx.translate(t.x, t.y);
+
+      // أذنان صغيرتان
+      ctx.fillStyle = "#52b788";
+      ctx.strokeStyle = "#1b4332";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(-14, -18, 7, 0, Math.PI * 2);
+      ctx.arc(14, -18, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // الجسم الدائري الأخضر
+      ctx.fillStyle = "#70e000";
+      ctx.beginPath();
+      ctx.arc(0, 0, t.radius, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // قبعة أو تاج حسب المرحلة
+      if (t.hat === "leaf") {
+        ctx.fillStyle = "#2b9348";
+        ctx.beginPath();
+        ctx.ellipse(0, -t.radius - 3, 12, 5, -0.2, 0, Math.PI * 2);
+        ctx.fill();
+      } else if (t.hat === "helmet") {
+        ctx.fillStyle = "#adb5bd";
+        ctx.beginPath();
+        ctx.arc(0, -4, t.radius + 1, Math.PI, 0);
+        ctx.fill();
+        ctx.stroke();
+      } else if (t.hat === "crown") {
+        ctx.fillStyle = "#ffd166";
+        ctx.beginPath();
+        ctx.moveTo(-14, -t.radius + 2);
+        ctx.lineTo(-10, -t.radius - 14);
+        ctx.lineTo(0, -t.radius - 5);
+        ctx.lineTo(10, -t.radius - 14);
+        ctx.lineTo(14, -t.radius + 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // الأنف الكرتوني
+      ctx.fillStyle = "#9ef01a";
+      ctx.beginPath();
+      ctx.ellipse(0, 4, 11, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#1b4332";
+      ctx.beginPath();
+      ctx.arc(-4, 4, 2.3, 0, Math.PI * 2);
+      ctx.arc(4, 4, 2.3, 0, Math.PI * 2);
+      ctx.fill();
+
+      // العيون مع حركة الرمش
+      if (t.blinkTimer > 0) {
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(-11, -6, 6, 0, Math.PI * 2);
+        ctx.arc(11, -6, 6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#1d1e2c";
+        ctx.beginPath();
+        ctx.arc(-12, -6, 2.6, 0, Math.PI * 2);
+        ctx.arc(10, -6, 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = "#1b4332";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.moveTo(-15, -6);
+        ctx.lineTo(-7, -6);
+        ctx.moveTo(7, -6);
+        ctx.lineTo(15, -6);
+        ctx.stroke();
+      }
+
+      ctx.restore();
+    }
+
+    // 12. تحديث واجهة المستخدم (HUD & Stage Map)
+    function updateHUD() {
+      const cfg = STAGES_CONFIG[gameState.currentStage];
+      document.getElementById("hudStageName").textContent = `${cfg.index + 1}. ${cfg.enName}`;
+
+      const totalBirdsLeft = birdsQueue.length + (currentBird ? 1 : 0);
+      document.getElementById("hudBirds").textContent = totalBirdsLeft;
+
+      document.getElementById("hudScore").textContent = gameState.score;
+      document.getElementById("hudCoins").textContent = gameState.coins;
+
+      const totalStars = gameState.stageStars.reduce((a, b) => a + b, 0);
+      document.getElementById("hudStars").textContent = totalStars;
+
+      const stageQs = QUESTIONS_DATA.filter(q => q.stage === gameState.currentStage);
+      const answeredInStage = stageQs.filter(q => gameState.answeredQuestions.has(q.id)).length;
+      document.getElementById("hudQCount").textContent = `${answeredInStage}/${stageQs.length}`;
+      document.getElementById("hudQFill").style.width = `${(answeredInStage / stageQs.length) * 100}%`;
+
+      document.getElementById("btnSound").textContent = sound.enabled ? "🔊" : "🔇";
+    }
+
+    function renderStageMap() {
+      const grid = document.getElementById("stageMapGrid");
+      grid.innerHTML = "";
+
+      STAGES_CONFIG.forEach((stg, idx) => {
+        const isLocked = idx > gameState.unlockedStage;
+        const isActive = idx === gameState.currentStage;
+        const stars = gameState.stageStars[idx] || 0;
+
+        const card = document.createElement("div");
+        card.className = `stage-card ${isLocked ? "locked" : ""} ${isActive ? "active-stage" : ""}`;
+        card.innerHTML = `
+          <div class="stage-icon">${isLocked ? "🔒" : stg.icon}</div>
+          <div class="stage-en">${idx + 1}. ${stg.enName}</div>
+          <div class="stage-ar">${stg.arName}</div>
+          <div class="stage-stars">${"⭐".repeat(stars)}${"☆".repeat(3 - stars)}</div>
+        `;
+
+        if (!isLocked) {
+          card.onclick = () => {
+            gameState.currentStage = idx;
+            renderStageMap();
+          };
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    function renderReviewAnswers() {
+      const container = document.getElementById("reviewListContainer");
+      container.innerHTML = "";
+
+      QUESTIONS_DATA.forEach((q, i) => {
+        const stg = STAGES_CONFIG[q.stage];
+        const div = document.createElement("div");
+        div.className = "review-item";
+        div.innerHTML = `
+          <div style="font-size:0.8rem;font-weight:800;color:#64748b;margin-bottom:4px;">
+            ${stg.icon} المرحلة ${q.stage + 1}: ${stg.enName} (${stg.arName})
+          </div>
+          <div class="review-q">${i + 1}. ${q.question}</div>
+          <div class="review-a">✅ الإجابة الصحيحة: ${q.options[q.correctIndex]}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // 13. ربط أزرار التحكم والنوافذ
+    document.getElementById("btnStartGame").addEventListener("click", () => {
+      sound.init();
+      sound.boxOpen();
+      document.getElementById("startScreen").classList.add("hidden");
+      gameState.isModalOpen = false;
+      buildStage(gameState.currentStage);
+    });
+
+    document.getElementById("btnMap").addEventListener("click", () => {
+      renderStageMap();
+      document.getElementById("startScreen").classList.remove("hidden");
+    });
+
+    document.getElementById("btnRetry").addEventListener("click", () => {
+      sound.stretch();
+      // إعادة أسئلة المرحلة الحالية لإتاحة اللعب من جديد بمتعة
+      QUESTIONS_DATA.filter(q => q.stage === gameState.currentStage).forEach(q => {
+        gameState.answeredQuestions.delete(q.id);
+      });
+      buildStage(gameState.currentStage);
+      showToast("🔄 تمت إعادة المرحلة!");
+    });
+
+    document.getElementById("btnSound").addEventListener("click", () => {
+      sound.enabled = !sound.enabled;
+      gameState.soundEnabled = sound.enabled;
+      saveProgress();
+      updateHUD();
+      if (sound.enabled) sound.boxOpen();
+    });
+
+    document.getElementById("btnNextStage").addEventListener("click", () => {
+      document.getElementById("stageClearModal").classList.add("hidden");
+      gameState.isModalOpen = false;
+      if (gameState.currentStage < 3) {
+        gameState.currentStage++;
+        buildStage(gameState.currentStage);
+      }
+    });
+
+    document.getElementById("btnPlayAgain").addEventListener("click", () => {
+      document.getElementById("winScreen").classList.add("hidden");
+      gameState.currentStage = 0;
+      gameState.score = 0;
+      gameState.coins = 0;
+      gameState.totalTargetsKnocked = 0;
+      gameState.answeredQuestions.clear();
+      gameState.isModalOpen = false;
+      buildStage(0);
+    });
+
+    document.getElementById("btnReviewAnswers").addEventListener("click", () => {
+      renderReviewAnswers();
+      document.getElementById("reviewModal").classList.remove("hidden");
+    });
+
+    document.getElementById("btnCloseReview").addEventListener("click", () => {
+      document.getElementById("reviewModal").classList.add("hidden");
+    });
+
+    // 14. حلقة التحديث والرسم الرئيسية (Game Loop)
+    function gameLoop() {
+      updatePhysics();
+      drawWorld();
+      requestAnimationFrame(gameLoop);
+    }
+
+    // التهيئة عند اكتمال تحميل الصفحة
+    window.onload = function () {
+      loadProgress();
+      resizeCanvas();
+      initAmbientEntities();
+      renderStageMap();
+      buildStage(gameState.currentStage);
+      gameLoop();
+    };
+  </script>
+</body>
+</html>

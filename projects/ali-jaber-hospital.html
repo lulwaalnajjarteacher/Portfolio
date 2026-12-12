@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>علي في مستشفى جابر - ألعاب تعليمية لرياض الأطفال</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+
+  :root {
+    --sky: #E0F2FE;
+    --blue-main: #0284C7;
+    --blue-dark: #0369A1;
+    --blue-light: #38BDF8;
+    --teal: #14B8A6;
+    --green: #22C55E;
+    --green-dark: #15803D;
+    --amber: #F59E0B;
+    --amber-dark: #B45309;
+    --coral: #F43F5E;
+    --coral-dark: #BE123C;
+    --purple: #8B5CF6;
+    --purple-dark: #6D28D9;
+    --cream: #FFFBEB;
+    --card-bg: #FFFFFF;
+    --text-dark: #0F172A;
+    --text-muted: #475569;
+    --shadow-3d: 0 8px 0 rgba(15, 23, 42, 0.14), 0 14px 24px rgba(15, 23, 42, 0.12);
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 45%, #F0FDF4 100%);
+    min-height: 100vh;
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* Decorative Floating Clouds & Sparkles */
+  .bg-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 999px;
+    filter: drop-shadow(0 6px 12px rgba(2, 132, 199, 0.1));
+    animation: floatCloud 28s linear infinite;
+  }
+  .cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+  }
+  .cloud.c1 { width: 140px; height: 46px; top: 7%; right: -160px; }
+  .cloud.c1::before { width: 64px; height: 64px; top: -30px; right: 22px; }
+  .cloud.c1::after { width: 48px; height: 48px; top: -20px; right: 72px; }
+  .cloud.c2 { width: 180px; height: 54px; top: 22%; right: -220px; animation-duration: 38s; animation-delay: -12s; opacity: 0.7; }
+  .cloud.c2::before { width: 80px; height: 80px; top: -36px; right: 30px; }
+  .cloud.c2::after { width: 58px; height: 58px; top: -24px; right: 95px; }
+
+  @keyframes floatCloud {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100vw - 300px)); }
+  }
+
+  /* Top Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 4px solid #BAE6FD;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 6px 18px rgba(2, 132, 199, 0.1);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .brand-badge {
+    width: 52px;
+    height: 52px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #38BDF8, #0284C7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 0 #0369A1;
+    flex-shrink: 0;
+  }
+  .brand-title h1 {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.5vw, 1.55rem);
+    font-weight: 900;
+    color: var(--blue-dark);
+    line-height: 1.2;
+  }
+  .brand-title span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--teal);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .stat-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #FEF3C7;
+    border: 3px solid #F59E0B;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    color: #92400E;
+    box-shadow: 0 4px 0 #D97706;
+  }
+  .stat-pill.points {
+    background: #E0F2FE;
+    border-color: #0284C7;
+    color: #075985;
+    box-shadow: 0 4px 0 #0369A1;
+  }
+
+  /* 3D Buttons */
+  .btn-3d {
+    border: none;
+    border-radius: 18px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+    color: #fff;
+    text-decoration: none;
+  }
+  .btn-3d:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 rgba(0,0,0,0.2) !important;
+  }
+  .btn-blue { background: linear-gradient(180deg, #38BDF8, #0284C7); box-shadow: 0 6px 0 #0369A1; }
+  .btn-green { background: linear-gradient(180deg, #4ADE80, #16A34A); box-shadow: 0 6px 0 #15803D; }
+  .btn-amber { background: linear-gradient(180deg, #FBBF24, #D97706); box-shadow: 0 6px 0 #B45309; }
+  .btn-purple { background: linear-gradient(180deg, #A78BFA, #7C3AED); box-shadow: 0 6px 0 #5B21B6; }
+  .btn-coral { background: linear-gradient(180deg, #FB7185, #E11D48); box-shadow: 0 6px 0 #9F1239; }
+  .btn-teal { background: linear-gradient(180deg, #2DD4BF, #0D9488); box-shadow: 0 6px 0 #115E59; }
+
+  /* Main Container */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 18px 16px 48px;
+  }
+
+  .screen { display: none; animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .screen.active { display: block; }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(12px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Hero Banner on Home */
+  .hero-banner {
+    background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+    border: 4px solid #7DD3FC;
+    border-radius: var(--radius-xl);
+    padding: 20px 24px;
+    box-shadow: var(--shadow-3d);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 760px) {
+    .hero-banner { grid-template-columns: 1fr; text-align: center; }
+  }
+
+  .hero-text h2 {
+    margin: 0 0 8px;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 900;
+    color: var(--blue-dark);
+  }
+  .hero-text p {
+    margin: 0 0 16px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  @media (max-width: 760px) {
+    .hero-actions { justify-content: center; }
+  }
+
+  .cast-showcase {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+    padding: 14px;
+    border-radius: 22px;
+    border: 3px dashed #38BDF8;
+  }
+  .cast-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .cast-item:hover { transform: translateY(-6px) scale(1.06); }
+  .cast-item span {
+    background: #fff;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--blue-dark);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+
+  /* Games Grid */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+
+  .game-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-xl);
+    border: 4px solid #E2E8F0;
+    padding: 18px;
+    box-shadow: var(--shadow-3d);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.18s ease, border-color 0.18s ease;
+  }
+  .game-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue-light);
+  }
+  .game-card.completed {
+    border-color: #4ADE80;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F0FDF4 100%);
+  }
+
+  .game-num {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--blue-main);
+    color: #fff;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 3px 0 var(--blue-dark);
+  }
+  .game-stars {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 1.1rem;
+    background: #FEF3C7;
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 2px solid #F59E0B;
+  }
+
+  .game-icon-box {
+    width: 96px;
+    height: 96px;
+    border-radius: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.1rem;
+    margin: 10px 0 12px;
+    box-shadow: inset 0 -6px 0 rgba(0,0,0,0.1);
+  }
+  .game-card h3 {
+    margin: 0 0 6px;
+    font-size: 1.25rem;
+    font-weight: 900;
+    color: var(--text-dark);
+  }
+  .game-card p {
+    margin: 0 0 14px;
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  /* Active Game Stage */
+  .stage-header {
+    background: #fff;
+    border-radius: 24px;
+    border: 4px solid #7DD3FC;
+    padding: 14px 20px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 6px 0 #BAE6FD;
+  }
+  .stage-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stage-title-wrap h2 {
+    margin: 0;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--blue-dark);
+  }
+
+  .instruction-bar {
+    background: linear-gradient(90deg, #FEF3C7, #FDE68A);
+    border: 3px solid #F59E0B;
+    border-radius: 20px;
+    padding: 12px 18px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: 0 5px 0 #D97706;
+  }
+  .instruction-text {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #78350F;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .game-board {
+    background: #FFFFFF;
+    border: 4px solid #CBD5E1;
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-3d);
+    min-height: 380px;
+  }
+
+  /* Game 1: Story Sequence */
+  .seq-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  @media (max-width: 720px) { .seq-slots { grid-template-columns: repeat(2, 1fr); } }
+
+  .seq-slot {
+    min-height: 175px;
+    border: 4px dashed #38BDF8;
+    border-radius: 22px;
+    background: #F0F9FF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    position: relative;
+    transition: all 0.2s;
+  }
+  .seq-slot.drag-over { background: #BAE6FD; transform: scale(1.03); }
+  .seq-slot-num {
+    position: absolute;
+    top: -14px;
+    background: #0284C7;
+    color: #fff;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 0 #0369A1;
+  }
+  .seq-pool {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+  @media (max-width: 720px) { .seq-pool { grid-template-columns: repeat(2, 1fr); } }
+
+  .seq-card {
+    background: #FFFBEB;
+    border: 4px solid #F59E0B;
+    border-radius: 20px;
+    padding: 12px;
+    text-align: center;
+    cursor: grab;
+    box-shadow: 0 6px 0 #D97706;
+    transition: transform 0.15s;
+  }
+  .seq-card:active { cursor: grabbing; transform: scale(0.97); }
+  .seq-card.selected { border-color: #16A34A; background: #DCFCE7; transform: translateY(-6px); }
+  .seq-card p { margin: 8px 0 0; font-weight: 800; font-size: 0.98rem; color: #1E293B; }
+
+  /* Game 2: Who Am I */
+  .riddle-box {
+    background: linear-gradient(135deg, #EEF2FF, #E0E7FF);
+    border: 4px solid #818CF8;
+    border-radius: 24px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 22px;
+  }
+  .riddle-box p {
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: #312E81;
+    margin: 0 0 12px;
+  }
+  .char-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+  .char-choice-btn {
+    background: #fff;
+    border: 4px solid #CBD5E1;
+    border-radius: 24px;
+    padding: 16px 10px;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #94A3B8;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--text-dark);
+    transition: transform 0.15s;
+  }
+  .char-choice-btn:hover { transform: translateY(-4px); border-color: #38BDF8; }
+
+  /* Game 3: Germ Catcher */
+  .germ-arena {
+    position: relative;
+    height: 360px;
+    background: radial-gradient(circle at center, #F0F9FF 0%, #BAE6FD 100%);
+    border-radius: 24px;
+    border: 4px solid #0284C7;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .germ-target {
+    position: absolute;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8rem;
+    cursor: pointer;
+    animation: wobble 1.8s ease-in-out infinite;
+    filter: drop-shadow(0 6px 8px rgba(0,0,0,0.2));
+    transition: transform 0.15s;
+  }
+  .germ-target:active { transform: scale(1.3); }
+  @keyframes wobble {
+    0%, 100% { transform: translateY(0) rotate(-6deg); }
+    50% { transform: translateY(-10px) rotate(6deg); }
+  }
+  .soap-pop {
+    position: absolute;
+    font-size: 2.5rem;
+    pointer-events: none;
+    animation: popFade 0.6s ease-out forwards;
+  }
+  @keyframes popFade {
+    0% { opacity: 1; transform: scale(0.5); }
+    100% { opacity: 0; transform: scale(1.8) translateY(-30px); }
+  }
+
+  /* Game 4: Healthy Food */
+  .food-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+  }
+  @media (max-width: 650px) { .food-stage { grid-template-columns: 1fr; } }
+
+  .basket-box {
+    border-radius: 24px;
+    padding: 16px;
+    min-height: 170px;
+    text-align: center;
+    border: 4px dashed;
+    transition: transform 0.2s;
+  }
+  .basket-healthy { background: #F0FDF4; border-color: #22C55E; }
+  .basket-unhealthy { background: #FFF1F2; border-color: #F43F5E; }
+  .basket-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 2.2rem;
+  }
+  .food-belt {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .food-item {
+    background: #fff;
+    border: 4px solid #F59E0B;
+    border-radius: 20px;
+    padding: 12px 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #D97706;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  .food-item span.emoji { font-size: 2.8rem; }
+
+  /* Game 5: Maze */
+  .maze-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .maze-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 62px);
+    grid-template-rows: repeat(5, 62px);
+    gap: 6px;
+    background: #0369A1;
+    padding: 10px;
+    border-radius: 22px;
+    box-shadow: 0 8px 0 #0C4A6E;
+  }
+  @media (max-width: 420px) {
+    .maze-grid {
+      grid-template-columns: repeat(5, 52px);
+      grid-template-rows: repeat(5, 52px);
+    }
+  }
+  .maze-cell {
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.9rem;
+    background: #E0F2FE;
+    cursor: pointer;
+  }
+  .maze-cell.wall { background: #1E293B; cursor: not-allowed; }
+  .maze-cell.goal { background: #DCFCE7; border: 3px solid #22C55E; }
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 68px);
+    grid-template-rows: repeat(2, 62px);
+    gap: 8px;
+  }
+
+  /* Game 6 & 7: Quiz & True/False */
+  .quiz-card {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .quiz-visual {
+    font-size: 4.5rem;
+    margin: 8px 0;
+  }
+  .quiz-q {
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--blue-dark);
+    margin-bottom: 20px;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+  }
+  .tf-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .tf-btn {
+    width: 170px;
+    height: 130px;
+    border-radius: 28px;
+    font-size: 1.6rem;
+    font-weight: 900;
+    flex-direction: column;
+  }
+
+  /* Game 8: Memory Match */
+  .memory-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .mem-card {
+    aspect-ratio: 1;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #38BDF8, #0284C7);
+    border: 4px solid #0369A1;
+    box-shadow: 0 6px 0 #0C4A6E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 2.5rem;
+    color: #fff;
+    transition: transform 0.25s;
+  }
+  .mem-card.flipped, .mem-card.matched {
+    background: #FFFBEB;
+    border-color: #F59E0B;
+    box-shadow: 0 6px 0 #D97706;
+    transform: rotateY(180deg);
+  }
+  .mem-card.matched {
+    background: #DCFCE7;
+    border-color: #22C55E;
+    box-shadow: 0 6px 0 #15803D;
+  }
+
+  /* Modals (Victory, Story, Teacher Dashboard, QR Code) */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(6px);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #fff;
+    border-radius: 30px;
+    border: 5px solid #38BDF8;
+    max-width: 720px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 24px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    text-align: center;
+    animation: popIn 0.3s ease;
+  }
+
+  .teacher-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    text-align: right;
+  }
+  .teacher-table th, .teacher-table td {
+    padding: 10px 12px;
+    border-bottom: 2px solid #E2E8F0;
+    font-weight: 700;
+  }
+  .teacher-table th {
+    background: #F0F9FF;
+    color: var(--blue-dark);
+  }
+
+  /* QR Modal Styling */
+  .qr-box {
+    background: #F8FAFC;
+    border: 4px dashed #0284C7;
+    border-radius: 24px;
+    padding: 18px;
+    margin: 16px auto;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .qr-input-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .qr-input {
+    padding: 10px 14px;
+    border-radius: 14px;
+    border: 3px solid #CBD5E1;
+    font-family: inherit;
+    font-size: 0.95rem;
+    width: 100%;
+    max-width: 380px;
+    direction: ltr;
+  }
+
+  /* Confetti Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-decor">
+  <div class="cloud c1"></div>
+  <div class="cloud c2"></div>
+</div>
+<canvas id="confettiCanvas"></canvas>
+
+<header>
+  <div class="brand" onclick="goHome()">
+    <div class="brand-badge">
+      <!-- Mini Jaber Hospital Icon -->
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none">
+        <rect x="6" y="10" width="28" height="24" rx="5" fill="#FFFFFF"/>
+        <rect x="17" y="4" width="6" height="12" rx="2" fill="#F43F5E"/>
+        <rect x="14" y="7" width="12" height="6" rx="2" fill="#F43F5E"/>
+        <rect x="11" y="18" width="5" height="5" rx="1" fill="#38BDF8"/>
+        <rect x="24" y="18" width="5" height="5" rx="1" fill="#38BDF8"/>
+        <rect x="17" y="25" width="6" height="9" rx="2" fill="#0284C7"/>
+      </svg>
+    </div>
+    <div class="brand-title">
+      <h1>علي في مستشفى جابر</h1>
+      <span>ألعاب تعليمية تفاعلية لرياض الأطفال (4 سنوات)</span>
+    </div>
+  </div>
+
+  <div class="header-controls">
+    <div class="stat-pill" title="النجوم المكتسبة">⭐ <span id="starCount">0</span></div>
+    <div class="stat-pill points" title="النقاط">🏆 <span id="pointCount">0</span></div>
+    <button class="btn-3d btn-teal" onclick="openQRModal()" title="باركود اللعبة">📱 باركود</button>
+    <button class="btn-3d btn-purple" onclick="openTeacherModal()">👩‍🏫 لوحة المعلمة</button>
+  </div>
+</header>
+
+<main>
+  <!-- HOME SCREEN -->
+  <section id="homeScreen" class="screen active">
+    <div class="hero-banner">
+      <div class="hero-text">
+        <h2>أهلاً بكم في رحلة علي ولمعة! 🌟</h2>
+        <p>هيا نلعب ونتعلم مع علي وقطرة الماء السحرية «لمعة» في مستشفى جابر الأحمد! أكمل الألعاب الثماني واجمع النجوم.</p>
+        <div class="hero-actions">
+          <button class="btn-3d btn-amber" onclick="openStoryModal()">📖 استمع للقصة</button>
+          <button class="btn-3d btn-green" onclick="startGame(0)">▶️ ابدأ اللعب الآن</button>
+        </div>
+      </div>
+      <div class="cast-showcase" id="castShowcase"></div>
+    </div>
+
+    <div class="games-grid" id="gamesGrid"></div>
+  </section>
+
+  <!-- GAME STAGE SCREEN -->
+  <section id="gameScreen" class="screen">
+    <div class="stage-header">
+      <div class="stage-title-wrap">
+        <button class="btn-3d btn-coral" onclick="goHome()">🏠 الرئيسية</button>
+        <h2 id="stageTitle">عنوان اللعبة</h2>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn-3d btn-amber" onclick="repeatInstruction()">🔊 أعد الصوت</button>
+        <button class="btn-3d btn-blue" onclick="nextGame()">التالي ⬅️</button>
+      </div>
+    </div>
+
+    <div class="instruction-bar">
+      <div class="instruction-text">
+        <span style="font-size:1.8rem;">💧</span>
+        <span id="instructionText">تعليمات اللعبة تظهر هنا</span>
+      </div>
+    </div>
+
+    <div class="game-board" id="gameBoard"></div>
+  </section>
+</main>
+
+<!-- STORY MODAL -->
+<div class="modal-backdrop" id="storyModal">
+  <div class="modal-card">
+    <h2 style="color:var(--blue-dark); margin-top:0;">📖 قصة: علي في مستشفى جابر</h2>
+    <div id="storyContent" style="text-align:right; font-size:1.15rem; line-height:1.8; font-weight:700; color:#1E293B; background:#F0F9FF; padding:18px; border-radius:20px; border:3px solid #BAE6FD;">
+      <p>1️⃣ شعر البطل الصغير <strong>علي</strong> بألم في بطنه، فأخذه <strong>الأب</strong> و<strong>الأم</strong> بسيارتهما إلى <strong>مستشفى جابر الأحمد</strong> الكبير والجميل.</p>
+      <p>2️⃣ في المستشفى، ظهرت صديقته السحرية قطرة الماء المضيئة <strong>«لمعة»</strong> ومعها جوهرة زرقاء، وعلمته كيف يحارب الجراثيم بالماء والصابون!</p>
+      <p>3️⃣ رحبت <strong>الممرضة</strong> اللطيفة بعلي، وفحصته بلطف، ونصحته بتناول <strong>الطعام الصحي</strong> من الفواكه والخضروات.</p>
+      <p>4️⃣ تعافى علي بسرعة وعاد سعيداً قوياً مع عائلته! 🎉</p>
+    </div>
+    <div style="margin-top:18px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-3d btn-amber" onclick="speakStory()">🔊 اقرأ القصة بصوت عالٍ</button>
+      <button class="btn-3d btn-green" onclick="closeModal('storyModal'); startGame(0);">🎮 هيا نلعب!</button>
+    </div>
+  </div>
+</div>
+
+<!-- VICTORY MODAL -->
+<div class="modal-backdrop" id="victoryModal">
+  <div class="modal-card" style="border-color:#F59E0B; background:linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 100%);">
+    <div style="font-size:4.5rem; margin-bottom:6px;">🏆🌟🎉</div>
+    <h2 id="victoryTitle" style="color:#B45309; font-size:1.9rem; margin:0 0 8px;">أحسنت يا بطل!</h2>
+    <p id="victoryMsg" style="font-size:1.2rem; font-weight:800; color:#334155; margin:0 0 18px;">لقد أكملت اللعبة بنجاح وحصلت على 3 نجوم!</p>
+    <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+      <button class="btn-3d btn-green" onclick="closeModal('victoryModal'); nextGame();">اللعبة التالية ⬅️</button>
+      <button class="btn-3d btn-blue" onclick="closeModal('victoryModal'); goHome();">🏠 قائمة الألعاب</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER DASHBOARD MODAL -->
+<div class="modal-backdrop" id="teacherModal">
+  <div class="modal-card" style="max-width:780px;">
+    <h2 style="color:var(--purple-dark); margin-top:0;">👩‍🏫 لوحة متابعة المعلمة (تقييم المهارات)</h2>
+    <p style="font-weight:700; color:var(--text-muted); margin-top:-6px;">تقرير إنجاز الطفل في الألعاب التعليمية الثماني لرياض الأطفال</p>
+    
+    <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-bottom:12px;">
+      <div class="stat-pill">⭐ مجموع النجوم: <span id="tStars">0</span> / 24</div>
+      <div class="stat-pill points">🏆 النقاط: <span id="tPoints">0</span></div>
+      <div class="stat-pill" style="background:#DCFCE7; border-color:#22C55E; color:#166534;">✅ الألعاب المكتملة: <span id="tCompleted">0</span> / 8</div>
+    </div>
+
+    <table class="teacher-table">
+      <thead>
+        <tr>
+          <th>اللعبة</th>
+          <th>المهارة المستهدفة</th>
+          <th>الحالة</th>
+          <th>النجوم</th>
+        </tr>
+      </thead>
+      <tbody id="teacherTableBody"></tbody>
+    </table>
+
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
+      <button class="btn-3d btn-blue" onclick="copyTeacherReport()">📋 نسخ التقرير</button>
+      <button class="btn-3d btn-teal" onclick="window.print()">🖨️ طباعة</button>
+      <button class="btn-3d btn-coral" onclick="resetProgress()">🔄 تصفير التقدم</button>
+      <button class="btn-3d btn-green" onclick="closeModal('teacherModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- QR CODE MODAL -->
+<div class="modal-backdrop" id="qrModal">
+  <div class="modal-card">
+    <h2 style="color:var(--blue-dark); margin-top:0;">📱 باركود الدخول السريع للعبة</h2>
+    <p style="font-weight:700; color:var(--text-muted);">امسح الرمز بكاميرا الآيباد أو الهاتف لفتح «علي في مستشفى جابر» مباشرة</p>
+    
+    <div class="qr-box" id="qrPrintArea">
+      <canvas id="qrCanvas" width="220" height="220" style="border-radius:12px; background:#fff;"></canvas>
+      <div style="font-weight:900; color:var(--blue-dark); font-size:1.05rem;">علي في مستشفى جابر 🏥💧</div>
+      <div id="qrUrlDisplay" style="font-size:0.82rem; color:#475569; direction:ltr; max-width:260px; word-break:break-all;"></div>
+    </div>
+
+    <div class="qr-input-group">
+      <input type="text" id="customUrlInput" class="qr-input" placeholder="أدخل رابط اللعبة المستضاف هنا لتحديث الباركود...">
+      <button class="btn-3d btn-blue" onclick="updateCustomQR()">تحديث الرمز</button>
+    </div>
+
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+      <button class="btn-3d btn-green" onclick="copyGameLink()">🔗 نسخ الرابط</button>
+      <button class="btn-3d btn-amber" onclick="downloadQR()">⬇️ تحميل الباركود</button>
+      <button class="btn-3d btn-purple" onclick="window.print()">🖨️ طباعة</button>
+      <button class="btn-3d btn-coral" onclick="closeModal('qrModal')">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= CHARACTER SVG AVATARS ================= */
+const AVATARS = {
+  ali: `<svg width="68" height="68" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="36" fill="#DBEAFE"/>
+    <circle cx="40" cy="36" r="20" fill="#FDBA74"/>
+    <path d="M20 32 C20 14, 60 14, 60 32 C54 24, 26 24, 20 32 Z" fill="#1E293B"/>
+    <circle cx="33" cy="35" r="2.8" fill="#0F172A"/>
+    <circle cx="47" cy="35" r="2.8" fill="#0F172A"/>
+    <path d="M34 44 Q40 50 46 44" stroke="#9A3412" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M22 68 C22 54, 58 54, 58 68 Z" fill="#0284C7"/>
+    <polygon points="40,56 45,62 40,68 35,62" fill="#38BDF8" stroke="#fff" stroke-width="1.5"/>
+  </svg>`,
+  lamaa: `<svg width="68" height="68" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="36" fill="#E0F2FE"/>
+    <path d="M40 12 C40 12, 62 36, 62 50 A22 22 0 1 1 18 50 C18 36, 40 12, 40 12 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3"/>
+    <ellipse cx="32" cy="42" rx="4" ry="7" fill="#BAE6FD" transform="rotate(-20 32 42)"/>
+    <circle cx="34" cy="48" r="3" fill="#0F172A"/>
+    <circle cx="46" cy="48" r="3" fill="#0F172A"/>
+    <path d="M35 55 Q40 61 45 55" stroke="#0369A1" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="54" y="24" font-size="14">✨</text>
+  </svg>`,
+  mother: `<svg width="68" height="68" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="36" fill="#FCE7F3"/>
+    <path d="M18 44 C18 16, 62 16, 62 44 L64 68 L16 68 Z" fill="#A855F7"/>
+    <circle cx="40" cy="37" r="18" fill="#FED7AA"/>
+    <circle cx="34" cy="36" r="2.5" fill="#0F172A"/>
+    <circle cx="46" cy="36" r="2.5" fill="#0F172A"/>
+    <path d="M35 44 Q40 49 45 44" stroke="#BE185D" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  father: `<svg width="68" height="68" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="36" fill="#FEF3C7"/>
+    <path d="M20 34 C20 14, 60 14, 60 34 L63 68 L17 68 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <path d="M22 22 L58 22" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="40" cy="37" r="17" fill="#FDBA74"/>
+    <circle cx="34" cy="35" r="2.5" fill="#0F172A"/>
+    <circle cx="46" cy="35" r="2.5" fill="#0F172A"/>
+    <path d="M34 44 Q40 48 46 44" stroke="#78350F" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  nurse: `<svg width="68" height="68" viewBox="0 0 80 80">
+    <circle cx="40" cy="40" r="36" fill="#CCFBF1"/>
+    <rect x="27" y="12" width="26" height="10" rx="3" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <path d="M40 14 V20 M37 17 H43" stroke="#F43F5E" stroke-width="2.5"/>
+    <circle cx="40" cy="37" r="18" fill="#FED7AA"/>
+    <circle cx="34" cy="36" r="2.5" fill="#0F172A"/>
+    <circle cx="46" cy="36" r="2.5" fill="#0F172A"/>
+    <path d="M35 44 Q40 49 45 44" stroke="#0F766E" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M22 68 C22 54, 58 54, 58 68 Z" fill="#14B8A6"/>
+  </svg>`
+};
+
+/* ================= GAME DEFINITIONS ================= */
+const GAMES = [
+  { id: 0, title: 'ترتيب أحداث القصة', desc: 'رتب صور رحلة علي إلى مستشفى جابر', skill: 'التسلسل المنطقي وفهم القصة', icon: '📖', color: '#DBEAFE' },
+  { id: 1, title: 'من أنا؟', desc: 'استمع للوصف واختر الشخصية الصحيحة', skill: 'الاستماع والتمييز السمعي والبصري', icon: '🎭', color: '#EDE9FE' },
+  { id: 2, title: 'صائد الجراثيم', desc: 'ساعد لمعة في القضاء على الجراثيم بالصابون', skill: 'التآزر البصري الحركي والنظافة', icon: '🫧', color: '#CCFBF1' },
+  { id: 3, title: 'الطعام الصحي', desc: 'ضع الطعام المفيد في طبق علي الصحي', skill: 'التصنيف والوعي الغذائي', icon: '🥗', color: '#DCFCE7' },
+  { id: 4, title: 'متاهة مستشفى جابر', desc: 'ساعد علي للوصول إلى عيادة الممرضة', skill: 'حل المشكلات والاتجاهات المكانية', icon: '🏥', color: '#FEF3C7' },
+  { id: 5, title: 'اختر الإجابة', desc: 'أجب عن أسئلة القصة والنظافة', skill: 'الفهم القرائي والاستيعاب', icon: '❓', color: '#E0E7FF' },
+  { id: 6, title: 'صح أم خطأ', desc: 'هل هذا التصرف صحي وسليم؟', skill: 'التفكير الناقد والسلوك الصحي', icon: '✅', color: '#FCE7F3' },
+  { id: 7, title: 'ذاكرة الصور', desc: 'اكتشف البطاقات المتشابهة للشخصيات', skill: 'الذاكرة البصرية والتركيز', icon: '🃏', color: '#FFEDD5' }
+];
+
+/* ================= STATE & LOCAL STORAGE ================= */
+const STORAGE_KEY = 'ali_jaber_hospital_v1';
+let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || {
+  stars: [0,0,0,0,0,0,0,0],
+  points: 0
+};
+let currentGameIndex = 0;
+let currentInstruction = '';
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  updateHeaderStats();
+}
+
+function updateHeaderStats() {
+  const totalStars = state.stars.reduce((a, b) => a + b, 0);
+  document.getElementById('starCount').textContent = totalStars;
+  document.getElementById('pointCount').textContent = state.points;
+}
+
+/* ================= SOUND & ARABIC TTS ================= */
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+function playTone(freq, type = 'sine', duration = 0.25, delay = 0) {
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+    gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(audioCtx.currentTime + delay);
+    osc.stop(audioCtx.currentTime + delay + duration);
+  } catch (e) {}
+}
+
+function playSuccess() {
+  playTone(523.25, 'triangle', 0.18, 0);
+  playTone(659.25, 'triangle', 0.18, 0.12);
+  playTone(783.99, 'triangle', 0.3, 0.24);
+}
+function playError() {
+  playTone(240, 'sawtooth', 0.22, 0);
+  playTone(190, 'sawtooth', 0.28, 0.15);
+}
+function playPop() {
+  playTone(680, 'sine', 0.12, 0);
+}
+
+function speakArabic(text) {
+  currentInstruction = text;
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'ar-SA';
+    utter.rate = 0.92;
+    utter.pitch = 1.1;
+    window.speechSynthesis.speak(utter);
+  }
+}
+
+function repeatInstruction() {
+  if (currentInstruction) speakArabic(currentInstruction);
+}
+
+function speakStory() {
+  speakArabic('شعر البطل الصغير علي بألم في بطنه، فأخذه الأب والأم إلى مستشفى جابر الأحمد. هناك ظهرت قطرة الماء المضيئة لمعة وعلمته كيف يحارب الجراثيم بالماء والصابون. فحصته الممرضة اللطيفة ونصحته بتناول الطعام الصحي، فتعافى وعاد سعيداً.');
+}
+
+/* ================= NAVIGATION & RENDER HOME ================= */
+function renderHome() {
+  const castData = [
+    { key: 'ali', name: 'علي', greet: 'أنا علي البطل الصغير!' },
+    { key: 'lamaa', name: 'لمعة', greet: 'أنا لمعة قطرة الماء السحرية!' },
+    { key: 'nurse', name: 'الممرضة', greet: 'أنا الممرضة، أساعد الأطفال في مستشفى جابر!' },
+    { key: 'mother', name: 'الأم', greet: 'أنا أم علي، أحب طفلي وأعتني به!' },
+    { key: 'father', name: 'الأب', greet: 'أنا والد علي، أخذته إلى مستشفى جابر!' }
+  ];
+  document.getElementById('castShowcase').innerHTML = castData.map(c => `
+    <div class="cast-item" onclick="playPop(); speakArabic('${c.greet}')">
+      ${AVATARS[c.key]}
+      <span>${c.name}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('gamesGrid').innerHTML = GAMES.map((g, idx) => {
+    const s = state.stars[idx] || 0;
+    const starsStr = s > 0 ? '⭐'.repeat(s) : '☆☆☆';
+    return `
+      <div class="game-card ${s > 0 ? 'completed' : ''}" onclick="startGame(${idx})">
+        <div class="game-num">${idx + 1}</div>
+        <div class="game-stars">${starsStr}</div>
+        <div class="game-icon-box" style="background:${g.color};">${g.icon}</div>
+        <h3>${g.title}</h3>
+        <p>${g.desc}</p>
+        <button class="btn-3d btn-blue" style="width:100%;">العب الآن ▶️</button>
+      </div>
+    `;
+  }).join('');
+}
+
+function goHome() {
+  window.speechSynthesis && window.speechSynthesis.cancel();
+  document.getElementById('gameScreen').classList.remove('active');
+  document.getElementById('homeScreen').classList.add('active');
+  renderHome();
+}
+
+function startGame(idx) {
+  currentGameIndex = idx;
+  const g = GAMES[idx];
+  document.getElementById('homeScreen').classList.remove('active');
+  document.getElementById('gameScreen').classList.add('active');
+  document.getElementById('stageTitle').textContent = `${g.icon} ${g.title}`;
+  
+  const loaders = [
+    loadGame1_Sequence,
+    loadGame2_WhoAmI,
+    loadGame3_GermCatcher,
+    loadGame4_HealthyFood,
+    loadGame5_Maze,
+    loadGame6_Quiz,
+    loadGame7_TrueFalse,
+    loadGame8_Memory
+  ];
+  loaders[idx]();
+}
+
+function nextGame() {
+  const next = (currentGameIndex + 1) % GAMES.length;
+  startGame(next);
+}
+
+function completeCurrentGame(starsEarned = 3, bonusPoints = 30) {
+  playSuccess();
+  launchConfetti();
+  if ((state.stars[currentGameIndex] || 0) < starsEarned) {
+    state.stars[currentGameIndex] = starsEarned;
+  }
+  state.points += bonusPoints;
+  saveState();
+
+  const g = GAMES[currentGameIndex];
+  document.getElementById('victoryTitle').textContent = `رائع يا بطل! أنهيت ${g.title}`;
+  document.getElementById('victoryMsg').textContent = `حصلت على ${starsEarned} نجوم و ${bonusPoints} نقطة!`;
+  speakArabic(`أحسنت يا بطل! لقد أكملت لعبة ${g.title} بنجاح!`);
+  document.getElementById('victoryModal').classList.add('open');
+}
+
+/* ================= GAME 1: STORY SEQUENCE ================= */
+function loadGame1_Sequence() {
+  const instr = 'رتب أحداث القصة من واحد إلى أربعة! اسحب البطاقة أو اضغط عليها ثم اضغط على المربع المناسب.';
+  document.getElementById('instructionText').textContent = instr;
+  speakArabic(instr);
+
+  const events = [
+    { order: 1, emoji: '🤒🚗', text: 'علي يشعر بألم في بطنه ويذهب للمستشفى' },
+    { order: 2, emoji: '🏥👨‍👩‍👦', text: 'وصول علي والأب والأم إلى مستشفى جابر' },
+    { order: 3, emoji: '💧🧼', text: 'لمعة تعلم علي غسل اليدين ومحاربة الجراثيم' },
+    { order: 4, emoji: '👩‍⚕️🍎', text: 'الممرضة تفحص علي ويتعافى بالطعام الصحي' }
+  ];
+  const shuffled = [...events].sort(() => Math.random() - 0.5);
+  let selectedCardOrder = null;
+  let placed = { 1: null, 2: null, 3: null, 4: null };
+
+  function render() {
+    const board = document.getElementById('gameBoard');
+    board.innerHTML = `
+      <div class="seq-slots">
+        ${[1,2,3,4].map(slotNum => {
+          const item = placed[slotNum];
+          return `
+            <div class="seq-slot" data-slot="${slotNum}" onclick="handleSlotClick(${slotNum})"
+                 ondragover="event.preventDefault(); this.classList.add('drag-over');"
+                 ondragleave="this.classList.remove('drag-over');"
+                 ondrop="handleSlotDrop(event, ${slotNum})">
+              <div class="seq-slot-num">${slotNum}</div>
+              ${item ? `<div style="font-size:2.6rem;">${item.emoji}</div><p style="font-weight:800; text-align:center; margin:6px 0 0;">${item.text}</p>` : `<span style="color:#0284C7; font-weight:800;">ضع الحدث رقم ${slotNum}</span>`}
+            </div>
+          `;
+        }).join('')}
+      </div>
+      <div class="seq-pool">
+        ${shuffled.filter(ev => !Object.values(placed).some(p => p && p.order === ev.order)).map(ev => `
+          <div class="seq-card ${selectedCardOrder === ev.order ? 'selected' : ''}"
+               draggable="true"
+               ondragstart="event.dataTransfer.setData('text/plain', ${ev.order})"
+               onclick="selectSeqCard(${ev.order})">
+            <div style="font-size:2.8rem;">${ev.emoji}</div>
+            <p>${ev.text}</p>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  window.selectSeqCard = (order) => {
+    playPop();
+    selectedCardOrder = order;
+    render();
+  };
+
+  function tryPlace(order, slotNum) {
+    if (order === slotNum) {
+      playSuccess();
+      placed[slotNum] = events.find(e => e.order === order);
+      selectedCardOrder = null;
+      render();
+      if (Object.values(placed).every(Boolean)) {
+        setTimeout(() => completeCurrentGame(3, 40), 500);
+      }
+    } else {
+      playError();
+      speakArabic('حاول مرة أخرى! فكر في ترتيب القصة.');
+    }
+  }
+
+  window.handleSlotClick = (slotNum) => {
+    if (selectedCardOrder !== null) tryPlace(selectedCardOrder, slotNum);
+  };
+  window.handleSlotDrop = (e, slotNum) => {
+    e.preventDefault();
+    const order = parseInt(e.dataTransfer.getData('text/plain'), 10);
+    tryPlace(order, slotNum);
+  };
+
+  render();
+}
+
+/* ================= GAME 2: WHO AM I ================= */
+function loadGame2_WhoAmI() {
+  const questions = [
+    { clue: 'أنا قطرة ماء سحرية مضيئة أساعد علي في محاربة الجراثيم. من أنا؟', answer: 'lamaa' },
+    { clue: 'أنا البطل الصغير الذي زار مستشفى جابر وأحمل الجوهرة الزرقاء. من أنا؟', answer: 'ali' },
+    { clue: 'أرتدي قبعة بيضاء وأفحص الأطفال بلطف في مستشفى جابر. من أنا؟', answer: 'nurse' },
+    { clue: 'قدت السيارة وأخذت ابني علي إلى مستشفى جابر. من أنا؟', answer: 'father' }
+  ];
+  let qIdx = 0;
+
+  function renderQ() {
+    const q = questions[qIdx];
+    document.getElementById('instructionText').textContent = q.clue;
+    speakArabic(q.clue);
+
+    const choices = [
+      { id: 'ali', name: 'علي' },
+      { id: 'lamaa', name: 'لمعة' },
+      { id: 'nurse', name: 'الممرضة' },
+      { id: 'father', name: 'الأب' }
+    ];
+
+    document.getElementById('gameBoard').innerHTML = `
+      <div class="riddle-box">
+        <div style="font-size:2.5rem; margin-bottom:6px;">🤔❓</div>
+        <p>${q.clue}</p>
+        <div style="font-weight:800; color:#4338CA;">السؤال ${qIdx + 1} من ${questions.length}</div>
+      </div>
+      <div class="char-choices">
+        ${choices.map(c => `
+          <button class="char-choice-btn" onclick="checkWho('${c.id}')">
+            ${AVATARS[c.id]}
+            <span>${c.name}</span>
+          </button>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  window.checkWho = (id) => {
+    if (id === questions[qIdx].answer) {
+      playSuccess();
+      qIdx++;
+      if (qIdx < questions.length) {
+        speakArabic('إجابة صحيحة! السؤال التالي.');
+        setTimeout(renderQ, 650);
+      } else {
+        completeCurrentGame(3, 40);
+      }
+    } else {
+      playError();
+      speakArabic('ليست هذه الشخصية، استمع للوصف وحاول مرة أخرى.');
+    }
+  };
+
+  renderQ();
+}
+
+/* ================= GAME 3: GERM CATCHER ================= */
+function loadGame3_GermCatcher() {
+  const instr = 'اضغط على الجراثيم بسرعة لتنظيفها بالماء والصابون مع لمعة!';
+  document.getElementById('instructionText').textContent = instr;
+  speakArabic(instr);
+
+  let caught = 0;
+  const targetTotal = 8;
+
+  document.getElementById('gameBoard').innerHTML = `
+    <div style="text-align:center; margin-bottom:12px; font-size:1.25rem; font-weight:900; color:var(--blue-dark);">
+      الجراثيم النظيفة: <span id="germScore">0</span> / ${targetTotal} 🫧
+    </div>
+    <div class="germ-arena" id="germArena">
+      <div style="pointer-events:none; text-align:center;">
+        ${AVATARS.lamaa}
+        <div style="font-weight:900; color:#0369A1;">اضغط على الجراثيم!</div>
+      </div>
+    </div>
+  `;
+
+  const arena = document.getElementById('germArena');
+  const germIcons = ['🦠', '👾', '🧫'];
+
+  for (let i = 0; i < targetTotal; i++) {
+    const g = document.createElement('div');
+    g.className = 'germ-target';
+    g.textContent = germIcons[i % germIcons.length];
+    g.style.top = (12 + Math.random() * 68) + '%';
+    g.style.left = (10 + Math.random() * 75) + '%';
+    g.style.animationDelay = (i * 0.2) + 's';
+    g.onclick = function(e) {
+      playPop();
+      const pop = document.createElement('div');
+      pop.className = 'soap-pop';
+      pop.textContent = '🫧✨';
+      pop.style.left = g.style.left;
+      pop.style.top = g.style.top;
+      arena.appendChild(pop);
+      g.remove();
+      caught++;
+      document.getElementById('germScore').textContent = caught;
+      if (caught >= targetTotal) {
+        setTimeout(() => completeCurrentGame(3, 40), 500);
+      }
+    };
+    arena.appendChild(g);
+  }
+}
+
+/* ================= GAME 4: HEALTHY FOOD ================= */
+function loadGame4_HealthyFood() {
+  const instr = 'اضغط على الطعام الصحي المفيد لوضعه في طبق علي، وأبعد الحلويات الضارة!';
+  document.getElementById('instructionText').textContent = instr;
+  speakArabic(instr);
+
+  const foods = [
+    { id: 1, name: 'تفاح', emoji: '🍎', healthy: true },
+    { id: 2, name: 'حلوى', emoji: '🍭', healthy: false },
+    { id: 3, name: 'جزر', emoji: '🥕', healthy: true },
+    { id: 4, name: 'حليب', emoji: '🥛', healthy: true },
+    { id: 5, name: 'مشروب غازي', emoji: '🥤', healthy: false },
+    { id: 6, name: 'موز', emoji: '🍌', healthy: true }
+  ];
+  let sortedIds = [];
+  let healthyList = [];
+  let unhealthyList = [];
+
+  function render() {
+    document.getElementById('gameBoard').innerHTML = `
+      <div class="food-stage">
+        <div class="basket-box basket-healthy">
+          <h3 style="margin:0; color:#15803D;">🥗 طبق علي الصحي</h3>
+          <div class="basket-items">${healthyList.join(' ')}</div>
+        </div>
+        <div class="basket-box basket-unhealthy">
+          <h3 style="margin:0; color:#BE123C;">🚫 أطعمة نبتعد عنها</h3>
+          <div class="basket-items">${unhealthyList.join(' ')}</div>
+        </div>
+      </div>
+      <div class="food-belt">
+        ${foods.filter(f => !sortedIds.includes(f.id)).map(f => `
+          <div class="food-item" onclick="pickFood(${f.id})">
+            <span class="emoji">${f.emoji}</span>
+            <span>${f.name}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  window.pickFood = (id) => {
+    const item = foods.find(f => f.id === id);
+    if (!item) return;
+    playSuccess();
+    sortedIds.push(id);
+    if (item.healthy) {
+      healthyList.push(item.emoji);
+      speakArabic(`ممتاز! ${item.name} طعام صحي ومفيد!`);
+    } else {
+      unhealthyList.push(item.emoji);
+      speakArabic(`أحسنت! نبتعد عن ${item.name} لنحافظ على صحة بطننا.`);
+    }
+    render();
+    if (sortedIds.length === foods.length) {
+      setTimeout(() => completeCurrentGame(3, 40), 700);
+    }
+  };
+
+  render();
+}
+
+/* ================= GAME 5: HOSPITAL MAZE ================= */
+function loadGame5_Maze() {
+  const instr = 'ساعد علي للوصول إلى الممرضة في مستشفى جابر باستخدام الأسهم أو الضغط على المربع المجاور!';
+  document.getElementById('instructionText').textContent = instr;
+  speakArabic(instr);
+
+  // 0 = path, 1 = wall
+  const grid = [
+    [0, 0, 1, 0, 0],
+    [1, 0, 1, 0, 1],
+    [0, 0, 0, 0, 0],
+    [0, 1, 1, 1, 0],
+    [0, 0, 0, 0, 0]
+  ];
+  let player = { r: 0, c: 0 };
+  const goal = { r: 4, c: 4 };
+
+  function render() {
+    let cellsHtml = '';
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 5; c++) {
+        const isWall = grid[r][c] === 1;
+        const isPlayer = player.r === r && player.c === c;
+        const isGoal = goal.r === r && goal.c === c;
+        let content = '';
+        if (isPlayer) content = '👦';
+        else if (isGoal) content = '👩‍⚕️';
+        else if (isWall) content = '🧱';
+        cellsHtml += `<div class="maze-cell ${isWall ? 'wall' : ''} ${isGoal ? 'goal' : ''}" onclick="stepTo(${r},${c})">${content}</div>`;
+      }
+    }
+
+    document.getElementById('gameBoard').innerHTML = `
+      <div class="maze-wrap">
+        <div class="maze-grid">${cellsHtml}</div>
+        <div class="dpad">
+          <div></div>
+          <button class="btn-3d btn-blue" onclick="moveMaze(-1,0)">⬆️</button>
+          <div></div>
+          <button class="btn-3d btn-blue" onclick="moveMaze(0,1)">➡️</button>
+          <button class="btn-3d btn-blue" onclick="moveMaze(1,0)">⬇️</button>
+          <button class="btn-3d btn-blue" onclick="moveMaze(0,-1)">⬅️</button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.moveMaze = (dr, dc) => {
+    const nr = player.r + dr;
+    const nc = player.c + dc;
+    if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5 && grid[nr][nc] === 0) {
+      playPop();
+      player = { r: nr, c: nc };
+      render();
+      if (player.r === goal.r && player.c === goal.c) {
+        setTimeout(() => completeCurrentGame(3, 40), 300);
+      }
+    } else {
+      playError();
+    }
+  };
+
+  window.stepTo = (r, c) => {
+    const dist = Math.abs(r - player.r) + Math.abs(c - player.c);
+    if (dist === 1) moveMaze(r - player.r, c - player.c);
+  };
+
+  render();
+}
+
+/* ================= GAME 6: MULTIPLE CHOICE QUIZ ================= */
+function loadGame6_Quiz() {
+  const questions = [
+    {
+      visual: '🏥',
+      q: 'إلى أي مستشفى ذهب علي مع والديه؟',
+      options: ['مستشفى جابر الأحمد', 'حديقة الحيوان', 'المدرسة'],
+      correct: 0
+    },
+    {
+      visual: '🧼💧',
+      q: 'بماذا نغسل أيدينا لنقضي على الجراثيم؟',
+      options: ['بالرمل فقط', 'بالماء والصابون', 'بالعصير'],
+      correct: 1
+    },
+    {
+      visual: '💧✨',
+      q: 'ما اسم قطرة الماء المضيئة صديقة علي؟',
+      options: ['نجمة', 'غيمة', 'لمعة'],
+      correct: 2
+    }
+  ];
+  let idx = 0;
+
+  function render() {
+    const item = questions[idx];
+    document.getElementById('instructionText').textContent = item.q;
+    speakArabic(item.q);
+
+    document.getElementById('gameBoard').innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-visual">${item.visual}</div>
+        <div class="quiz-q">${item.q}</div>
+        <div class="quiz-options">
+          ${item.options.map((opt, i) => `
+            <button class="btn-3d btn-blue" style="padding:18px; font-size:1.2rem;" onclick="answerQuiz(${i})">${opt}</button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }
+
+  window.answerQuiz = (choice) => {
+    if (choice === questions[idx].correct) {
+      playSuccess();
+      idx++;
+      if (idx < questions.length) {
+        setTimeout(render, 500);
+      } else {
+        completeCurrentGame(3, 40);
+      }
+    } else {
+      playError();
+      speakArabic('حاول مرة أخرى يا بطل!');
+    }
+  };
+
+  render();
+}
+
+/* ================= GAME 7: TRUE OR FALSE ================= */
+function loadGame7_TrueFalse() {
+  const statements = [
+    { visual: '🧼🙌', text: 'نغسل أيدينا بالماء والصابون قبل الأكل وبعده.', isTrue: true },
+    { visual: '🍭🍬', text: 'أكل الحلوى الكثيرة كل يوم مفيد للبطن والأسنان.', isTrue: false },
+    { visual: '👩‍⚕️🩺', text: 'نستمع لنصائح الطبيب والممرضة لنبقى بصحة جيدة.', isTrue: true }
+  ];
+  let idx = 0;
+
+  function render() {
+    const s = statements[idx];
+    document.getElementById('instructionText').textContent = s.text;
+    speakArabic(s.text + ' هل هذا صح أم خطأ؟');
+
+    document.getElementById('gameBoard').innerHTML = `
+      <div class="quiz-card">
+        <div class="quiz-visual">${s.visual}</div>
+        <div class="quiz-q">${s.text}</div>
+        <div class="tf-buttons">
+          <button class="btn-3d btn-green tf-btn" onclick="answerTF(true)">
+            <span style="font-size:2.8rem;">✔️</span>
+            <span>صح</span>
+          </button>
+          <button class="btn-3d btn-coral tf-btn" onclick="answerTF(false)">
+            <span style="font-size:2.8rem;">✖️</span>
+            <span>خطأ</span>
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  window.answerTF = (val) => {
+    if (val === statements[idx].isTrue) {
+      playSuccess();
+      idx++;
+      if (idx < statements.length) {
+        setTimeout(render, 500);
+      } else {
+        completeCurrentGame(3, 40);
+      }
+    } else {
+      playError();
+      speakArabic('فكر جيداً وحاول مرة أخرى!');
+    }
+  };
+
+  render();
+}
+
+/* ================= GAME 8: MEMORY MATCH ================= */
+function loadGame8_Memory() {
+  const instr = 'اقلب البطاقات واكتشف الشخصيات المتشابهة!';
+  document.getElementById('instructionText').textContent = instr;
+  speakArabic(instr);
+
+  const pairs = ['👦', '💧', '👩‍⚕️', '🏥'];
+  const cards = [...pairs, ...pairs]
+    .sort(() => Math.random() - 0.5)
+    .map((symbol, i) => ({ id: i, symbol, flipped: false, matched: false }));
+
+  let flippedCards = [];
+  let lock = false;
+
+  function render() {
+    document.getElementById('gameBoard').innerHTML = `
+      <div class="memory-grid">
+        ${cards.map(c => `
+          <div class="mem-card ${c.flipped ? 'flipped' : ''} ${c.matched ? 'matched' : ''}" onclick="flipMem(${c.id})">
+            ${c.flipped || c.matched ? c.symbol : '⭐'}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  window.flipMem = (id) => {
+    if (lock) return;
+    const card = cards.find(c => c.id === id);
+    if (!card || card.flipped || card.matched) return;
+
+    playPop();
+    card.flipped = true;
+    flippedCards.push(card);
+    render();
+
+    if (flippedCards.length === 2) {
+      lock = true;
+      const [a, b] = flippedCards;
+      if (a.symbol === b.symbol) {
+        playSuccess();
+        a.matched = true;
+        b.matched = true;
+        flippedCards = [];
+        lock = false;
+        render();
+        if (cards.every(c => c.matched)) {
+          setTimeout(() => completeCurrentGame(3, 40), 500);
+        }
+      } else {
+        setTimeout(() => {
+          a.flipped = false;
+          b.flipped = false;
+          flippedCards = [];
+          lock = false;
+          render();
+        }, 800);
+      }
+    }
+  };
+
+  render();
+}
+
+/* ================= TEACHER DASHBOARD ================= */
+function openTeacherModal() {
+  const totalStars = state.stars.reduce((a, b) => a + b, 0);
+  const completedCount = state.stars.filter(s => s > 0).length;
+  document.getElementById('tStars').textContent = totalStars;
+  document.getElementById('tPoints').textContent = state.points;
+  document.getElementById('tCompleted').textContent = completedCount;
+
+  document.getElementById('teacherTableBody').innerHTML = GAMES.map((g, i) => {
+    const s = state.stars[i] || 0;
+    return `
+      <tr>
+        <td>${g.icon} ${g.title}</td>
+        <td>${g.skill}</td>
+        <td>${s > 0 ? '<span style="color:#16A34A;">✅ مكتملة</span>' : '<span style="color:#64748B;">⏳ قيد التدريب</span>'}</td>
+        <td>${s > 0 ? '⭐'.repeat(s) : '—'}</td>
+      </tr>
+    `;
+  }).join('');
+
+  document.getElementById('teacherModal').classList.add('open');
+}
+
+function copyTeacherReport() {
+  const totalStars = state.stars.reduce((a, b) => a + b, 0);
+  const lines = [
+    'تقرير إنجاز الطفل - قصة علي في مستشفى جابر',
+    `مجموع النجوم: ${totalStars}/24 | النقاط: ${state.points}`,
+    ...GAMES.map((g, i) => `- ${g.title} (${g.skill}): ${state.stars[i] || 0} نجوم`)
+  ];
+  navigator.clipboard && navigator.clipboard.writeText(lines.join('\n'));
+  alert('تم نسخ تقرير المعلمة بنجاح!');
+}
+
+function resetProgress() {
+  if (confirm('هل أنت متأكدة من تصفير جميع النجوم والنقاط؟')) {
+    state = { stars: [0,0,0,0,0,0,0,0], points: 0 };
+    saveState();
+    openTeacherModal();
+    renderHome();
+  }
+}
+
+/* ================= REAL QR CODE GENERATOR (PURE JS MATRIX) ================= */
+// Lightweight standalone QR Matrix Encoder (Version 1-6 Byte Mode, ECC-L)
+const QRGen = (function() {
+  const EXP = new Uint8Array(512), LOG = new Uint8Array(256);
+  let x = 1;
+  for (let i = 0; i < 255; i++) {
+    EXP[i] = x; LOG[x] = i;
+    x <<= 1; if (x & 0x100) x ^= 0x11d;
+  }
+  for (let i = 255; i < 512; i++) EXP[i] = EXP[i - 255];
+
+  function gfMul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+  function rsPoly(deg) {
+    let p = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) {
+        next[j] ^= p[j];
+        next[j + 1] ^= gfMul(p[j], EXP[i]);
+      }
+      p = next;
+    }
+    return p;
+  }
+  function rsEncode(data, ecLen) {
+    const gen = rsPoly(ecLen);
+    const res = new Array(data.length + ecLen).fill(0);
+    for (let i = 0; i < data.length; i++) res[i] = data[i];
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) res[i + j] ^= gfMul(gen[j], coef);
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  // Version capacities (Byte mode, ECC L): [version, totalDataBytes, ecBytesPerBlock, numBlocks]
+  const VERSIONS = [
+    [1, 19, 7, 1],
+    [2, 34, 10, 1],
+    [3, 55, 15, 1],
+    [4, 80, 20, 1],
+    [5, 108, 26, 1],
+    [6, 136, 18, 2]
+  ];
+
+  function generate(text) {
+    const bytes = new TextEncoder().encode(text);
+    let verInfo = VERSIONS.find(v => bytes.length + 2 <= v[1]);
+    if (!verInfo) verInfo = VERSIONS[VERSIONS.length - 1];
+    const [ver, dataCap, ecLen, blocks] = verInfo;
+    const size = 17 + ver * 4;
+
+    // Bit buffer
+    const bits = [];
+    const pushBits = (val, len) => { for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(Math.min(bytes.length, dataCap - 2), 8);
+    for (let i = 0; i < Math.min(bytes.length, dataCap - 2); i++) pushBits(bytes[i], 8);
+    pushBits(0, Math.min(4, dataCap * 8 - bits.length));
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xEC, 0x11];
+    let pIdx = 0;
+    while (bits.length < dataCap * 8) { pushBits(padBytes[pIdx++ % 2], 8); }
+
+    const dataBytes = [];
+    for (let i = 0; i < bits.length; i += 8) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i + j];
+      dataBytes.push(b);
+    }
+
+    // Split blocks & compute ECC
+    const blockSize = Math.floor(dataCap / blocks);
+    const dBlocks = [], eBlocks = [];
+    for (let b = 0; b < blocks; b++) {
+      const slice = dataBytes.slice(b * blockSize, (b + 1) * blockSize);
+      dBlocks.push(slice);
+      eBlocks.push(rsEncode(slice, ecLen));
+    }
+    const finalBytes = [];
+    for (let i = 0; i < blockSize; i++) for (let b = 0; b < blocks; b++) finalBytes.push(dBlocks[b][i]);
+    for (let i = 0; i < ecLen; i++) for (let b = 0; b < blocks; b++) finalBytes.push(eBlocks[b][i]);
+
+    // Matrix setup
+    const mat = Array.from({ length: size }, () => new Array(size).fill(null));
+    const reserved = Array.from({ length: size }, () => new Array(size).fill(false));
+
+    function setFinder(r, c) {
+      for (let dr = -1; dr <= 7; dr++) {
+        for (let dc = -1; dc <= 7; dc++) {
+          const rr = r + dr, cc = c + dc;
+          if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+          const inBox = dr >= 0 && dr <= 6 && dc >= 0 && dc <= 6;
+          const border = dr === 0 || dr === 6 || dc === 0 || dc === 6;
+          const center = dr >= 2 && dr <= 4 && dc >= 2 && dc <= 4;
+          mat[rr][cc] = (inBox && (border || center)) ? 1 : 0;
+          reserved[rr][cc] = true;
+        }
+      }
+    }
+    setFinder(0, 0);
+    setFinder(0, size - 7);
+    setFinder(size - 7, 0);
+
+    // Alignment pattern for ver >= 2
+    if (ver >= 2) {
+      const pos = size - 7;
+      for (let dr = -2; dr <= 2; dr++) {
+        for (let dc = -2; dc <= 2; dc++) {
+          const rr = pos + dr, cc = pos + dc;
+          mat[rr][cc] = (Math.abs(dr) === 2 || Math.abs(dc) === 2 || (dr === 0 && dc === 0)) ? 1 : 0;
+          reserved[rr][cc] = true;
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < size - 8; i++) {
+      mat[6][i] = mat[i][6] = (i % 2 === 0) ? 1 : 0;
+      reserved[6][i] = reserved[i][6] = true;
+    }
+
+    // Reserve format areas
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) { reserved[8][i] = reserved[i][8] = true; }
+    }
+    for (let i = 0; i < 8; i++) {
+      reserved[8][size - 1 - i] = true;
+      reserved[size - 1 - i][8] = true;
+    }
+    mat[size - 8][8] = 1; reserved[size - 8][8] = true;
+
+    // Place data bits with mask 0 ((r + c) % 2 === 0)
+    const allBits = [];
+    finalBytes.forEach(b => { for (let i = 7; i >= 0; i--) allBits.push((b >> i) & 1); });
+    let bitIdx = 0, up = true;
+    for (let col = size - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < size; i++) {
+        const r = up ? size - 1 - i : i;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!reserved[r][c]) {
+            const bit = bitIdx < allBits.length ? allBits[bitIdx++] : 0;
+            mat[r][c] = ((r + c) % 2 === 0) ? (bit ^ 1) : bit;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Format info for ECC-L (01) + Mask 0 (000) -> 0x77C4
+    const fmt = 0x77C4;
+    for (let i = 0; i < 6; i++) mat[8][i] = (fmt >> (14 - i)) & 1;
+    mat[8][7] = (fmt >> 8) & 1;
+    mat[8][8] = (fmt >> 7) & 1;
+    mat[7][8] = (fmt >> 6) & 1;
+    for (let i = 0; i < 6; i++) mat[5 - i][8] = (fmt >> (5 - i)) & 1;
+
+    for (let i = 0; i < 8; i++) mat[8][size - 1 - i] = (fmt >> i) & 1;
+    for (let i = 0; i < 7; i++) mat[size - 7 + i][8] = (fmt >> (14 - i)) & 1;
+
+    return mat;
+  }
+
+  return { generate };
+})();
+
+let activeQRUrl = '';
+
+function drawQRCode(url) {
+  activeQRUrl = url;
+  const canvas = document.getElementById('qrCanvas');
+  const ctx = canvas.getContext('2d');
+  const mat = QRGen.generate(url);
+  const n = mat.length;
+  const pad = 16;
+  const cell = (canvas.width - pad * 2) / n;
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      ctx.fillStyle = mat[r][c] ? '#0369A1' : '#FFFFFF';
+      ctx.fillRect(pad + c * cell, pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+    }
+  }
+  document.getElementById('qrUrlDisplay').textContent = url;
+}
+
+function openQRModal() {
+  const defaultUrl = window.location.href.startsWith('http')
+    ? window.location.href
+    : 'https://jaber-hospital-kids.edu.kw/ali-story';
+  document.getElementById('customUrlInput').value = defaultUrl;
+  drawQRCode(defaultUrl);
+  document.getElementById('qrModal').classList.add('open');
+}
+
+function updateCustomQR() {
+  const val = document.getElementById('customUrlInput').value.trim();
+  if (val) {
+    playSuccess();
+    drawQRCode(val);
+  }
+}
+
+function copyGameLink() {
+  navigator.clipboard && navigator.clipboard.writeText(activeQRUrl);
+  alert('تم نسخ رابط اللعبة بنجاح:\n' + activeQRUrl);
+}
+
+function downloadQR() {
+  const canvas = document.getElementById('qrCanvas');
+  const link = document.createElement('a');
+  link.download = 'ali-jaber-hospital-qr.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+}
+
+/* ================= MODALS & CONFETTI ================= */
+function openStoryModal() {
+  document.getElementById('storyModal').classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+
+function launchConfetti() {
+  const canvas = document.getElementById('confettiCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const pieces = Array.from({ length: 80 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 200,
+    r: 6 + Math.random() * 8,
+    c: ['#F59E0B', '#38BDF8', '#22C55E', '#F43F5E', '#A855F7'][Math.floor(Math.random() * 5)],
+    vy: 3 + Math.random() * 5,
+    vx: -2 + Math.random() * 4
+  }));
+  let frames = 0;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      ctx.fillStyle = p.c;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    if (++frames < 95) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  step();
+}
+
+/* ================= INIT ================= */
+updateHeaderStats();
+renderHome();
+</script>
+</body>
+</html>
