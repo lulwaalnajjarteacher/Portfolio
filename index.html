@@ -27,6 +27,15 @@ nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:800}
 nav ul a:hover,nav ul a:focus-visible{background:var(--sky);color:#fff;outline:none}
 
+/* initiative band */
+.initiative{background:#fff;border-bottom:3px solid #e6ecf8}
+.initiative .wrap{display:flex;align-items:center;gap:clamp(14px,3vw,28px);padding-block:16px;flex-wrap:wrap;justify-content:center}
+.initiative img{width:clamp(84px,12vw,112px);height:auto;aspect-ratio:1;border-radius:50%;flex:none}
+.initiative h2{font-size:clamp(24px,3.4vw,32px);color:#1f4aa8;margin-bottom:4px}
+.initiative ul{list-style:none;margin:0;padding:0;font-weight:700;font-size:16px;line-height:1.7}
+.initiative ul b{color:#1f4aa8}
+@media(max-width:600px){.initiative .wrap{text-align:center}}
+
 /* hero */
 .hero{background:var(--sun)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(78vh,600px);padding-block:40px}
@@ -92,6 +101,18 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   <a class="logo" href="#top"><i>ل</i>أ. لولوة النجار</a>
   <ul><li><a href="#games">الألعاب</a></li><li><a href="#stories">القصص</a></li><li><a href="#songs">الأناشيد</a></li><li><a href="#files">الملفات</a></li><li><a href="#contact">تواصل معي</a></li></ul>
 </div></nav>
+
+<div class="initiative"><div class="wrap">
+  <img src="assets/tifl-yaqra-logo.jpg" alt="شعار مبادرة طفل يقرأ" width="112" height="112">
+  <div>
+    <h2>مبادرة طفل يقرأ</h2>
+    <ul>
+      <li><b>معلمة المبادرة:</b> أ. لولوة عدنان النجار</li>
+      <li>منطقة مبارك الكبير التعليمية · روضة القصور</li>
+      <li><b>سفيرة المبادرة:</b> أ. حنان الكندري</li>
+    </ul>
+  </div>
+</div></div>
 
 <header class="hero" id="top"><div class="wrap">
   <div>
