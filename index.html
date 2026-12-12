@@ -46,6 +46,10 @@ section{padding:clamp(56px,8vw,96px) 0}
 section h2{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
 .lead{color:var(--mute);margin:0 0 32px;font-weight:700}
 #stories{background:#eef8ff}
+#files{background:#f2fbf2}
+.file .play{background:var(--green);box-shadow:0 5px 0 #37863f}
+.file .play:active{box-shadow:0 2px 0 #37863f}
+.file .thumb{aspect-ratio:16/7}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:24px}
 .card{background:var(--card);border:3px solid var(--line);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,border-color .18s}
 .card:hover{transform:translateY(-5px);border-color:var(--sky)}
@@ -82,7 +86,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>ل</i>أ. لولوة النجار</a>
-  <ul><li><a href="#games">الألعاب</a></li><li><a href="#stories">القصص</a></li><li><a href="#contact">تواصل معي</a></li></ul>
+  <ul><li><a href="#games">الألعاب</a></li><li><a href="#stories">القصص</a></li><li><a href="#files">الملفات</a></li><li><a href="#contact">تواصل معي</a></li></ul>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
@@ -141,6 +145,12 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   <div class="grid" id="storiesGrid"></div>
 </div></section>
 
+<section id="files"><div class="wrap">
+  <h2>الملفات</h2>
+  <p class="lead">ملفات الروضة، اضغط لفتح الملف.</p>
+  <div class="grid" id="filesGrid"></div>
+</div></section>
+
 <section class="contact" id="contact"><div class="wrap">
   <div>
     <h2>تواصل معي</h2>
@@ -180,11 +190,20 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     "projects/ali-jaber-hospital.html": `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#f0fdf4"/></linearGradient></defs><rect width="320" height="180" fill="url(#s2)"/><g fill="#fff"><circle cx="40" cy="40" r="14"/><circle cx="58" cy="34" r="18"/><circle cx="78" cy="42" r="13"/></g><rect y="150" width="320" height="30" fill="#86efac"/><g transform="translate(120 52)"><rect width="130" height="98" rx="10" fill="#fff" stroke="#0284c7" stroke-width="4"/><rect x="52" y="-22" width="26" height="30" rx="6" fill="#fff" stroke="#0284c7" stroke-width="4"/><path d="M65 -16 V2 M56 -7 H74" stroke="#f43f5e" stroke-width="6" stroke-linecap="round"/><g fill="#38bdf8"><rect x="16" y="20" width="22" height="20" rx="4"/><rect x="54" y="20" width="22" height="20" rx="4"/><rect x="92" y="20" width="22" height="20" rx="4"/><rect x="16" y="52" width="22" height="20" rx="4"/><rect x="92" y="52" width="22" height="20" rx="4"/></g><rect x="52" y="60" width="26" height="38" rx="5" fill="#0284c7"/></g><g transform="translate(66 104)"><path d="M0 -36 C0 -36 24 -8 24 8 A24 24 0 1 1 -24 8 C-24 -8 0 -36 0 -36Z" fill="#38bdf8" stroke="#0284c7" stroke-width="3"/><circle cx="-7" cy="6" r="3" fill="#0f172a"/><circle cx="7" cy="6" r="3" fill="#0f172a"/><path d="M-6 14 Q0 20 6 14" stroke="#0369a1" stroke-width="3" fill="none" stroke-linecap="round"/></g><g font-size="22"><text x="268" y="140">🍎</text><text x="276" y="100">🫧</text></g></svg>`
   };
 
+  // ملفات الروضة: تظهر هذه إذا لم يكن في الجدول أي سطر نوعه «ملف»
+  const builtinFiles = [
+    {type:"ملف", name:"الملف الأول", link:"https://canva.link/635hcgqcibnclxk"},
+    {type:"ملف", name:"الملف الثاني", link:"https://canva.link/4z9l86de8c02c38"},
+    {type:"ملف", name:"الملف الثالث", link:"https://canva.link/2amepsop68998wi"}
+  ];
+
   thumbs["projects/naughty-idea.html"] = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fef3c7"/><stop offset=".5" stop-color="#e0f2fe"/><stop offset="1" stop-color="#dcfce7"/></linearGradient></defs><rect width="320" height="180" fill="url(#s3)"/><g fill="#94a3b8" stroke="#475569" stroke-width="2"><rect x="18" y="104" width="34" height="56" rx="3"/><rect x="58" y="86" width="40" height="74" rx="3"/><rect x="222" y="96" width="38" height="64" rx="3"/><rect x="266" y="112" width="36" height="48" rx="3"/></g><g fill="#fff"><rect x="26" y="114" width="8" height="8"/><rect x="68" y="98" width="8" height="8"/><rect x="82" y="98" width="8" height="8"/><rect x="232" y="108" width="8" height="8"/><rect x="276" y="122" width="8" height="8"/></g><rect y="158" width="320" height="22" fill="#86efac"/><g transform="translate(160 78)"><g stroke="#f59e0b" stroke-width="5" stroke-linecap="round"><path d="M0 -62 V-50"/><path d="M-46 -40 L-37 -32"/><path d="M46 -40 L37 -32"/></g><circle r="34" fill="#facc15" stroke="#ca8a04" stroke-width="4"/><path d="M-15 30 H15 L11 48 H-11Z" fill="#94a3b8" stroke="#475569" stroke-width="3"/><circle cx="-11" cy="-4" r="4" fill="#1e293b"/><circle cx="11" cy="-4" r="4" fill="#1e293b"/><path d="M-12 8 Q0 20 12 8" fill="none" stroke="#1e293b" stroke-width="4" stroke-linecap="round"/></g><text x="196" y="44" font-size="28" font-weight="900" fill="#ea580c" font-family="Cairo">؟</text></svg>`;
 
   const pastels =[["#fff1c2","#ffc83d"],["#dff1fc","#3ba7e8"],["#ffe1e1","#ff5d5d"],["#e1f5e3","#4fb25a"],["#ece4ff","#8b5cf6"]];
   const gamePic = ([bg, c]) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/><circle cx="40" cy="36" r="10" fill="#fff"/><circle cx="286" cy="150" r="14" fill="#fff"/><g transform="translate(160 92)"><rect x="-86" y="-40" width="172" height="80" rx="40" fill="${c}" stroke="#1f2a44" stroke-width="5"/><path d="M-50 -14 V14 M-64 0 H-36" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="42" cy="-10" r="9" fill="#fff"/><circle cx="60" cy="10" r="9" fill="#fff"/></g></svg>`;
   const bookPic = ([bg, c]) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/><circle cx="44" cy="40" r="10" fill="#fff"/><circle cx="280" cy="146" r="14" fill="#fff"/><g transform="translate(160 96)" stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><path d="M0 -40 C-30 -54 -66 -50 -90 -38 V48 C-66 36 -30 32 0 46Z" fill="#fff"/><path d="M0 -40 C30 -54 66 -50 90 -38 V48 C66 36 30 32 0 46Z" fill="${c}"/><path d="M-70 -18 C-50 -26 -30 -26 -18 -20 M-70 4 C-50 -4 -30 -4 -18 2" fill="none" stroke-width="4" stroke-linecap="round" opacity=".5"/></g></svg>`;
+
+  const folderPic = ([bg, c]) => `<svg viewBox="0 0 320 140" preserveAspectRatio="xMidYMid slice"><rect width="320" height="140" fill="${bg}"/><circle cx="42" cy="34" r="9" fill="#fff"/><circle cx="282" cy="110" r="12" fill="#fff"/><g transform="translate(160 74)" stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><path d="M-70 -42 H-24 L-12 -28 H70 V42 H-70Z" fill="${c}"/><path d="M-70 -14 H70 V42 H-70Z" fill="#fff" opacity=".55"/></g></svg>`;
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ar = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
@@ -225,32 +244,36 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
       .map(r => ({type:get(r,k.type), name:get(r,k.name), cat:get(r,k.cat), skill:get(r,k.skill), idea:get(r,k.idea), desc:get(r,k.desc), link:get(r,k.link)}));
   }
 
-  function card(it, i, isStory) {
+  function card(it, i, kind) {
+    const isStory = kind === "story", isFile = kind === "file";
     const url = safeLink(it.link);
     const ext = /^https:/i.test(url) ? ' target="_blank" rel="noopener"' : "";
-    const pic = thumbs[it.link] || (isStory ? bookPic : gamePic)(pastels[i % pastels.length]);
+    const pic = thumbs[it.link] || (isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
     const chips = [it.cat && `<span class="cat">${esc(it.cat)}</span>`, it.skill && `<span class="skill">${esc(ar(it.skill))}</span>`].filter(Boolean).join("");
-    return `<article class="card${isStory ? " story" : ""}">
+    return `<article class="card${isStory ? " story" : isFile ? " file" : ""}">
       <a class="thumb" href="${esc(url)}"${ext} aria-label="${esc(it.name)}" tabindex="-1">${pic}</a>
       <div class="body">
         ${chips ? `<div class="meta">${chips}</div>` : ""}
         <h3>${esc(it.name)}</h3>
         ${it.idea ? `<p class="idea"><b>الفكرة:</b> ${esc(ar(it.idea))}</p>` : ""}
         ${it.desc ? `<p class="desc">${esc(ar(it.desc))}</p>` : ""}
-        <a class="play" href="${esc(url)}"${ext}>${isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>
+        <a class="play" href="${esc(url)}"${ext}>${isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>
       </div>
     </article>`;
   }
 
   function render(items) {
     const stories = items.filter(x => x.type === "قصة");
-    const games = items.filter(x => x.type !== "قصة");
+    const sheetFiles = items.filter(x => x.type === "ملف");
+    const files = sheetFiles.length ? sheetFiles : builtinFiles;
+    const games = items.filter(x => x.type !== "قصة" && x.type !== "ملف");
     document.getElementById("gamesGrid").innerHTML = games.length
-      ? games.map((g, i) => card(g, i, false)).join("")
+      ? games.map((g, i) => card(g, i, "game")).join("")
       : `<div class="empty">ألعاب جديدة قريباً 🎮</div>`;
     document.getElementById("storiesGrid").innerHTML = stories.length
-      ? stories.map((s, i) => card(s, i, true)).join("")
+      ? stories.map((s, i) => card(s, i, "story")).join("")
       : `<div class="empty">قصص جديدة قريباً 📚</div>`;
+    document.getElementById("filesGrid").innerHTML = files.map((f, i) => card(f, i, "file")).join("");
   }
 
   render(fallback);
