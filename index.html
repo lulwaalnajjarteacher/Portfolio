@@ -245,7 +245,12 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   ];
 
   // المشاريع الفنية: تظهر هذه إذا لم يكن في الجدول أي سطر نوعه «مشروع فني»
-  const builtinArt = [];
+  const builtinArt = [
+    {type:"مشروع فني", name:"ملف مشاريع فنية قصة صديقة الشمس", cat:"٨ مشاريع فنية", skill:"من ٤ سنوات",
+     idea:"نصنع في البيت أعمالاً فنية من أحداث قصة «صديقة الشمس».",
+     desc:"زهرة دوّار الشمس، وشمس الكفوف، ودولاب الفصول، ودمى العصا، ونزرع زهرتنا بأنفسنا. وفي آخره شهادة «صديق الشمس».",
+     link:"art/sun-friend-art-projects.pdf"}
+  ];
 
   // القصص: تظهر هذه إذا لم يكن في الجدول أي سطر نوعه «قصة»
   const builtinStories = [
@@ -271,7 +276,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   const safeLink = l => {
     l = String(l || "").trim();
     if (/^https:\/\/[^\s"'<>]+$/i.test(l)) return l;
-    if (/^(?!\/\/)[\w\-./%]+\.(html|mp4|webm)$/i.test(l) && !l.includes("..")) return l;
+    if (/^(?!\/\/)[\w\-./%]+\.(html|mp4|webm|pdf)$/i.test(l) && !l.includes("..")) return l;
     return "#";
   };
 
