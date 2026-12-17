@@ -260,7 +260,12 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   ];
 
   // شهادات التكريم
-  const builtinCerts = [];
+  const builtinCerts = [
+    {type:"شهادة", name:"عبدالعزيز السالم", cat:"شكر وتقدير", skill:"المشروع الفني لقصة صديقة الشمس", link:"certs/abdulaziz-alsalem.jpg"},
+    {type:"شهادة", name:"هاشم الفيلچاوي", cat:"شكر وتقدير", skill:"المشروع الفني لقصة صديقة الشمس", link:"certs/hashem-alfailakawi.jpg"},
+    {type:"شهادة", name:"صقر العريعر", cat:"شكر وتقدير", skill:"المشروع الفني لقصة صديقة الشمس", link:"certs/saqr-alorair.jpg"},
+    {type:"شهادة", name:"حور عبدالرحمن", cat:"شكر وتقدير", skill:"المشروع الفني لقصة صديقة الشمس", link:"certs/hoor-abdulrahman.jpg"}
+  ];
 
   // المشاريع الفنية
   const builtinArt = [
@@ -338,7 +343,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     const isStory = kind === "story", isFile = kind === "file", isSong = kind === "song", isArt = kind === "art", isCert = kind === "cert";
     const url = safeLink(it.link);
     const ext = /^https:/i.test(url) ? ' target="_blank" rel="noopener"' : "";
-    const pic = thumbs[it.link] || (isCert ? certPic : isArt ? artPic : isSong ? notePic : isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
+    const pic = thumbs[it.link] || (/\.(jpe?g|png|webp)$/i.test(url) ? `<img src="${esc(url)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">` : "") || (isCert ? certPic : isArt ? artPic : isSong ? notePic : isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
     const chips = [it.cat && `<span class="cat">${esc(it.cat)}</span>`, it.skill && `<span class="skill">${esc(ar(it.skill))}</span>`].filter(Boolean).join("");
     return `<article class="card${isStory ? " story" : isFile ? " file" : isSong ? " song" : isArt ? " art" : isCert ? " cert" : ""}">
       ${url === "#" ? `<div class="thumb">${pic}</div>` : `<a class="thumb" href="${esc(url)}"${ext} aria-label="${esc(it.name)}" tabindex="-1">${pic}</a>`}
