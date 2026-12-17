@@ -61,6 +61,9 @@ section h2{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
 #art{background:#fffaf0}
 .art .play{background:#ff9f1c;box-shadow:0 5px 0 #c97300}
 .art .play:active{box-shadow:0 2px 0 #c97300}
+#certs{background:#f4f7ff}
+.cert .play{background:#1f4aa8;box-shadow:0 5px 0 #143580}
+.cert .play:active{box-shadow:0 2px 0 #143580}
 #files{background:#f2fbf2}
 .file .play{background:var(--green);box-shadow:0 5px 0 #37863f}
 .file .play:active{box-shadow:0 2px 0 #37863f}
@@ -102,7 +105,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>ل</i>أ. لولوة النجار</a>
-  <ul><li><a href="#games">الألعاب</a></li><li><a href="#stories">القصص</a></li><li><a href="#songs">الأناشيد</a></li><li><a href="#art">المشاريع الفنية</a></li><li><a href="#files">الملفات</a></li><li><a href="#contact">تواصل معي</a></li></ul>
+  <ul><li><a href="#games">الألعاب</a></li><li><a href="#stories">القصص</a></li><li><a href="#songs">الأناشيد</a></li><li><a href="#art">المشاريع الفنية</a></li><li><a href="#certs">شهادات تكريم</a></li><li><a href="#files">الملفات</a></li><li><a href="#contact">تواصل معي</a></li></ul>
 </div></nav>
 
 <div class="initiative"><div class="wrap">
@@ -185,6 +188,12 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   <div class="grid" id="artGrid"></div>
 </div></section>
 
+<section id="certs"><div class="wrap">
+  <h2>شهادات تكريم</h2>
+  <p class="lead">شهادات الشكر والتكريم التي نعتز بها.</p>
+  <div class="grid" id="certsGrid"></div>
+</div></section>
+
 <section id="files"><div class="wrap">
   <h2>الملفات</h2>
   <p class="lead">ملفات الروضة، اضغط لفتح الملف.</p>
@@ -250,6 +259,9 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     {type:"نشيد", name:"نشيد صيادان في رحلة الأعداد", link:"https://canva.link/ld23y7wqcdu2sh8"}
   ];
 
+  // شهادات التكريم
+  const builtinCerts = [];
+
   // المشاريع الفنية
   const builtinArt = [
     {type:"مشروع فني", name:"ملف مشاريع فنية قصة صديقة الشمس", cat:"٨ مشاريع فنية", skill:"من ٤ سنوات",
@@ -281,12 +293,14 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
 
   const artPic = ([bg, c]) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/><circle cx="44" cy="40" r="10" fill="#fff"/><circle cx="280" cy="146" r="14" fill="#fff"/><g transform="translate(150 92)" stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><path d="M0 -56 C52 -56 78 -22 70 10 C64 34 38 28 30 40 C22 54 34 66 10 66 C-40 66 -70 34 -70 0 C-70 -32 -40 -56 0 -56Z" fill="#fff"/><circle cx="-36" cy="-12" r="11" fill="#ff5d5d" stroke-width="3"/><circle cx="-8" cy="-34" r="11" fill="#ffc83d" stroke-width="3"/><circle cx="28" cy="-28" r="11" fill="#3ba7e8" stroke-width="3"/><circle cx="-34" cy="24" r="11" fill="${c}" stroke-width="3"/></g><g transform="translate(232 40) rotate(40)" stroke="#1f2a44" stroke-width="4"><rect x="-6" y="0" width="12" height="70" rx="5" fill="#d4a373"/><path d="M-7 0 L0 -20 L7 0Z" fill="#4fb25a"/></g></svg>`;
 
+  const certPic = ([bg, c]) => `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><rect width="320" height="180" fill="${bg}"/><circle cx="40" cy="38" r="9" fill="#fff"/><circle cx="284" cy="150" r="13" fill="#fff"/><g stroke="#1f2a44" stroke-width="5" stroke-linejoin="round"><rect x="76" y="34" width="150" height="110" rx="10" fill="#fff"/><path d="M98 64 H204 M98 84 H204 M98 104 H160" stroke-width="4" stroke-linecap="round" opacity=".35"/><path d="M216 120 L204 164 L222 154 L236 168 L242 124Z" fill="#ff5d5d"/><circle cx="226" cy="114" r="24" fill="${c}"/><path d="M226 100 L230 110 L241 111 L233 118 L235 129 L226 123 L217 129 L219 118 L211 111 L222 110Z" fill="#fff" stroke-width="2.5"/></g></svg>`;
+
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const ar = s => String(s).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
   const safeLink = l => {
     l = String(l || "").trim();
     if (/^https:\/\/[^\s"'<>]+$/i.test(l)) return l;
-    if (/^(?!\/\/)[\w\-./%]+\.(html|mp4|webm|pdf)$/i.test(l) && !l.includes("..")) return l;
+    if (/^(?!\/\/)[\w\-./%]+\.(html|mp4|webm|pdf|jpe?g|png|webp)$/i.test(l) && !l.includes("..")) return l;
     return "#";
   };
 
@@ -321,19 +335,19 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   }
 
   function card(it, i, kind) {
-    const isStory = kind === "story", isFile = kind === "file", isSong = kind === "song", isArt = kind === "art";
+    const isStory = kind === "story", isFile = kind === "file", isSong = kind === "song", isArt = kind === "art", isCert = kind === "cert";
     const url = safeLink(it.link);
     const ext = /^https:/i.test(url) ? ' target="_blank" rel="noopener"' : "";
-    const pic = thumbs[it.link] || (isArt ? artPic : isSong ? notePic : isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
+    const pic = thumbs[it.link] || (isCert ? certPic : isArt ? artPic : isSong ? notePic : isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
     const chips = [it.cat && `<span class="cat">${esc(it.cat)}</span>`, it.skill && `<span class="skill">${esc(ar(it.skill))}</span>`].filter(Boolean).join("");
-    return `<article class="card${isStory ? " story" : isFile ? " file" : isSong ? " song" : isArt ? " art" : ""}">
+    return `<article class="card${isStory ? " story" : isFile ? " file" : isSong ? " song" : isArt ? " art" : isCert ? " cert" : ""}">
       ${url === "#" ? `<div class="thumb">${pic}</div>` : `<a class="thumb" href="${esc(url)}"${ext} aria-label="${esc(it.name)}" tabindex="-1">${pic}</a>`}
       <div class="body">
         ${chips ? `<div class="meta">${chips}</div>` : ""}
         <h3>${esc(it.name)}</h3>
         ${it.idea ? `<p class="idea"><b>الفكرة:</b> ${esc(ar(it.idea))}</p>` : ""}
         ${it.desc ? `<p class="desc">${esc(ar(it.desc))}</p>` : ""}
-        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isArt ? "شاهد المشروع 🎨" : isSong ? "شاهد النشيد 🎬" : isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
+        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isCert ? "اعرض الشهادة 🏅" : isArt ? "شاهد المشروع 🎨" : isSong ? "شاهد النشيد 🎬" : isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
       </div>
     </article>`;
   }
@@ -349,7 +363,9 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     const files = pick(t => t === "ملف", builtinFiles);
     const songs = pick(isSongType, builtinSongs);
     const art = pick(isArtType, builtinArt);
-    const games = pick(t => t !== "قصة" && t !== "ملف" && !isSongType(t) && !isArtType(t), builtinGames);
+    const isCertType = t => t === "شهادة" || t === "شهادة تكريم" || t === "تكريم";
+    const certs = pick(isCertType, builtinCerts);
+    const games = pick(t => t !== "قصة" && t !== "ملف" && !isSongType(t) && !isArtType(t) && !isCertType(t), builtinGames);
     document.getElementById("gamesGrid").innerHTML = games.length
       ? games.map((g, i) => card(g, i, "game")).join("")
       : `<div class="empty">ألعاب جديدة قريباً 🎮</div>`;
@@ -362,6 +378,9 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     document.getElementById("artGrid").innerHTML = art.length
       ? art.map((a, i) => card(a, i, "art")).join("")
       : `<div class="empty">مشاريع فنية جديدة قريباً 🎨</div>`;
+    document.getElementById("certsGrid").innerHTML = certs.length
+      ? certs.map((c, i) => card(c, i, "cert")).join("")
+      : `<div class="empty">الشهادات قريباً 🏅</div>`;
     document.getElementById("filesGrid").innerHTML = files.map((f, i) => card(f, i, "file")).join("");
   }
 
