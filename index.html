@@ -54,6 +54,9 @@ nav ul a:hover,nav ul a:focus-visible{background:var(--sky);color:#fff;outline:n
 section{padding:clamp(56px,8vw,96px) 0}
 section h2{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
 .lead{color:var(--mute);margin:0 0 32px;font-weight:700}
+#apps{background:#eafaf8}
+.app .play{background:#2ec4b6;box-shadow:0 5px 0 #1d8f85}
+.app .play:active{box-shadow:0 2px 0 #1d8f85}
 #stories{background:#eef8ff}
 #songs{background:#fff4f4}
 .song .play{background:#8b5cf6;box-shadow:0 5px 0 #6236c9}
@@ -105,7 +108,7 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><i>ل</i>أ. لولوة النجار</a>
-  <ul><li><a href="#games">الألعاب</a></li><li><a href="#stories">القصص</a></li><li><a href="#songs">الأناشيد</a></li><li><a href="#art">المشاريع الفنية</a></li><li><a href="#certs">شهادات تكريم</a></li><li><a href="#files">الملفات</a></li><li><a href="#contact">تواصل معي</a></li></ul>
+  <ul><li><a href="#games">الألعاب</a></li><li><a href="#apps">تطبيق مبتكر</a></li><li><a href="#stories">القصص</a></li><li><a href="#songs">الأناشيد</a></li><li><a href="#art">المشاريع الفنية</a></li><li><a href="#certs">شهادات تكريم</a></li><li><a href="#files">الملفات</a></li><li><a href="#contact">تواصل معي</a></li></ul>
 </div></nav>
 
 <div class="initiative"><div class="wrap">
@@ -168,6 +171,12 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   <h2>الألعاب</h2>
   <p class="lead">اختر لعبة واضغط «هيا نلعب».</p>
   <div class="grid" id="gamesGrid"></div>
+</div></section>
+
+<section id="apps"><div class="wrap">
+  <h2>تطبيق مبتكر</h2>
+  <p class="lead">تطبيقات تعليمية صممتها لأطفال الروضة.</p>
+  <div class="grid" id="appsGrid"></div>
 </div></section>
 
 <section id="stories"><div class="wrap">
@@ -259,6 +268,15 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     {type:"نشيد", name:"نشيد صيادان في رحلة الأعداد", link:"https://canva.link/ld23y7wqcdu2sh8"}
   ];
 
+  // تطبيق مبتكر
+  const builtinApps = [
+    {type:"تطبيق", name:"لساني فصيح", cat:"عشرة أنشطة", skill:"أصوات الحروف",
+     idea:"نتعلّم أصوات الحروف العربية ومخارجها، ونميّز بين الحروف المتشابهة بآذاننا.",
+     desc:"نستمع، ونسحب ونُفلت، ونركب قطار الحروف، ونصطاد السمك، ونجرّب تحدي الأذن الذهبية. وفيه مكتبة للحروف، ونجوم وشارات، ولوحة متابعة للمعلمة.",
+     link:"https://claude.ai/artifact/DD5jcB8bvcerx3HZFCp2iV"}
+  ];
+  thumbs["https://claude.ai/artifact/DD5jcB8bvcerx3HZFCp2iV"] = `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9f8ff"/><stop offset="1" stop-color="#fff8e6"/></linearGradient><linearGradient id="s5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe3ff"/><stop offset="1" stop-color="#22a9d8"/></linearGradient></defs><rect width="320" height="180" fill="url(#s4)"/><g font-family="Cairo" font-weight="900" opacity=".22" font-size="46"><text x="40" y="64" fill="#ff70a6">ب</text><text x="252" y="70" fill="#2ec4b6">س</text><text x="56" y="160" fill="#b8a1ff">ث</text><text x="248" y="160" fill="#ffd23f">ص</text></g><g transform="translate(112 30)"><path d="M10 20a18 18 0 0 1 18-18h44a18 18 0 0 1 18 18v36a18 18 0 0 1-18 18H46l-20 20V74h-2A18 18 0 0 1 10 56z" fill="url(#s5)" stroke="#08718f" stroke-width="4" stroke-linejoin="round"/><text x="50" y="54" text-anchor="middle" font-size="46" font-weight="900" fill="#fff" font-family="Cairo">ف</text></g><g transform="translate(214 98)" fill="none" stroke="#ff70a6" stroke-width="5" stroke-linecap="round"><path d="M0 -14 Q10 0 0 14"/><path d="M12 -24 Q28 0 12 24"/></g></svg>`;
+
   // شهادات التكريم
   const builtinCerts = [
     {type:"شهادة", name:"عبدالعزيز السالم", cat:"شكر وتقدير", skill:"المشروع الفني لقصة صديقة الشمس", link:"certs/abdulaziz-alsalem.jpg"},
@@ -341,19 +359,19 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
   }
 
   function card(it, i, kind) {
-    const isStory = kind === "story", isFile = kind === "file", isSong = kind === "song", isArt = kind === "art", isCert = kind === "cert";
+    const isStory = kind === "story", isFile = kind === "file", isSong = kind === "song", isArt = kind === "art", isCert = kind === "cert", isApp = kind === "app";
     const url = safeLink(it.link);
     const ext = /^https:/i.test(url) ? ' target="_blank" rel="noopener"' : "";
     const pic = thumbs[it.link] || (/\.(jpe?g|png|webp)$/i.test(url) ? `<img src="${esc(url)}" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block">` : "") || (isCert ? certPic : isArt ? artPic : isSong ? notePic : isFile ? folderPic : isStory ? bookPic : gamePic)(pastels[(i + (isFile ? 3 : 0)) % pastels.length]);
     const chips = [it.cat && `<span class="cat">${esc(it.cat)}</span>`, it.skill && `<span class="skill">${esc(ar(it.skill))}</span>`].filter(Boolean).join("");
-    return `<article class="card${isStory ? " story" : isFile ? " file" : isSong ? " song" : isArt ? " art" : isCert ? " cert" : ""}">
+    return `<article class="card${isStory ? " story" : isFile ? " file" : isSong ? " song" : isArt ? " art" : isCert ? " cert" : isApp ? " app" : ""}">
       ${url === "#" ? `<div class="thumb">${pic}</div>` : `<a class="thumb" href="${esc(url)}"${ext} aria-label="${esc(it.name)}" tabindex="-1">${pic}</a>`}
       <div class="body">
         ${chips ? `<div class="meta">${chips}</div>` : ""}
         <h3>${esc(it.name)}</h3>
         ${it.idea ? `<p class="idea"><b>الفكرة:</b> ${esc(ar(it.idea))}</p>` : ""}
         ${it.desc ? `<p class="desc">${esc(ar(it.desc))}</p>` : ""}
-        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isCert ? "اعرض الشهادة 🏅" : isArt ? "شاهد المشروع 🎨" : isSong ? "شاهد النشيد 🎬" : isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
+        ${url === "#" ? `<span class="play soon">قريباً ⏳</span>` : `<a class="play" href="${esc(url)}"${ext}>${isApp ? "افتح التطبيق 📱" : isCert ? "اعرض الشهادة 🏅" : isArt ? "شاهد المشروع 🎨" : isSong ? "شاهد النشيد 🎬" : isFile ? "افتح الملف 📂" : isStory ? "اقرأ القصة 📖" : "هيا نلعب ▶"}</a>`}
       </div>
     </article>`;
   }
@@ -371,7 +389,9 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     const art = pick(isArtType, builtinArt);
     const isCertType = t => t === "شهادة" || t === "شهادة تكريم" || t === "تكريم";
     const certs = pick(isCertType, builtinCerts);
-    const games = pick(t => t !== "قصة" && t !== "ملف" && !isSongType(t) && !isArtType(t) && !isCertType(t), builtinGames);
+    const isAppType = t => t === "تطبيق" || t === "تطبيق مبتكر";
+    const apps = pick(isAppType, builtinApps);
+    const games = pick(t => t !== "قصة" && t !== "ملف" && !isSongType(t) && !isArtType(t) && !isCertType(t) && !isAppType(t), builtinGames);
     document.getElementById("gamesGrid").innerHTML = games.length
       ? games.map((g, i) => card(g, i, "game")).join("")
       : `<div class="empty">ألعاب جديدة قريباً 🎮</div>`;
@@ -384,6 +404,9 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     document.getElementById("artGrid").innerHTML = art.length
       ? art.map((a, i) => card(a, i, "art")).join("")
       : `<div class="empty">مشاريع فنية جديدة قريباً 🎨</div>`;
+    document.getElementById("appsGrid").innerHTML = apps.length
+      ? apps.map((a, i) => card(a, i, "app")).join("")
+      : `<div class="empty">تطبيقات جديدة قريباً 📱</div>`;
     document.getElementById("certsGrid").innerHTML = certs.length
       ? certs.map((c, i) => card(c, i, "cert")).join("")
       : `<div class="empty">الشهادات قريباً 🏅</div>`;
