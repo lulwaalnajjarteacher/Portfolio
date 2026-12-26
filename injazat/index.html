@@ -59,6 +59,29 @@ section:nth-of-type(even){background:#f4faff}
 .item .tag{align-self:flex-start;font-size:14px;font-weight:800;padding:2px 12px;border-radius:999px;background:#fff3cc;color:#8a5a00}
 .item a.go{margin-top:auto;align-self:flex-start;font-weight:800;color:var(--navy);text-decoration:none;border-bottom:3px solid var(--sun)}
 .empty{background:#fff;border:3px dashed #cfe3f2;border-radius:24px;padding:26px;text-align:center;font-weight:800;color:var(--mute)}
+.lead-card{font-weight:700;font-size:18px;line-height:2}
+.vmv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.sub-h{font-size:clamp(22px,3vw,28px);margin:34px 0 14px}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ticks li{background:#fff;border:3px solid var(--line);border-radius:18px;padding:10px 16px 10px 16px;font-weight:700}
+.ticks li::before{content:"⭐";margin-inline-end:8px}
+.note{margin:-12px 0 18px;color:var(--mute);font-weight:800}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.timeline li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;background:#fff;border:3px solid var(--line);border-radius:18px;padding:12px 16px}
+.timeline time{font-weight:800;color:#fff;background:var(--sky);border-radius:999px;padding:2px 12px;font-size:15px;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.timeline span{font-weight:700}
+.btn{display:inline-block;margin-inline-start:6px;font-size:15px;font-weight:800;color:#fff;background:var(--coral);border-radius:999px;padding:1px 12px;text-decoration:none;white-space:nowrap}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,200px),1fr));gap:14px}
+.gallery.small{margin-top:16px}
+.gallery figure{margin:0;background:#fff;border:3px solid var(--line);border-radius:18px;overflow:hidden}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:636/900;object-fit:cover}
+.gallery figcaption{padding:8px 10px;font-weight:800;font-size:14px;line-height:1.5}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px}
+.cert{margin:0;background:#fff;border:3px solid var(--line);border-radius:22px;overflow:hidden}
+.cert img{display:block;width:100%;height:auto}
+.cert figcaption{padding:12px 16px;display:flex;flex-direction:column;gap:2px}
+.cert figcaption b{font-size:17px}.cert figcaption span{color:var(--mute);font-size:14px;font-weight:700}
+@media(max-width:520px){.timeline li{grid-template-columns:1fr;gap:6px}.timeline time{justify-self:start}}
 footer{background:var(--navy);color:#fff;text-align:center;padding:22px 0;font-weight:700;font-size:15px}
 footer a{color:var(--sun)}
 </style>
@@ -67,9 +90,11 @@ footer a{color:var(--sun)}
 
 <nav aria-label="أقسام الملف"><div class="wrap">
   <a href="#personal">البيانات الشخصية</a>
+  <a href="#about">السيرة الذاتية</a>
   <a href="#work">بيانات العمل</a>
   <a href="#courses">الدورات</a>
-  <a href="#workshops">الورش</a>
+  <a href="#workshops">الورش والأنشطة</a>
+  <a href="#visits">الزيارات الخارجية</a>
   <a href="#certificates">الشهادات</a>
   <a href="#achievements">الإنجازات</a>
 </div></nav>
@@ -118,11 +143,22 @@ footer a{color:var(--sun)}
 <section id="personal"><div class="wrap">
   <div class="head"><span class="ico" style="background:#ffe1e1">👩‍🏫</span><h2>البيانات الشخصية</h2></div>
   <div class="info">
-    <div class="row"><b>الاسم</b><span>لولوة عدنان النجار</span></div>
+    <div class="row"><b>الاسم</b><span>لولوة عدنان جاسم النجار</span></div>
     <div class="row"><b>المؤهل العلمي</b><span>ماجستير صحة نفسية – جمهورية مصر العربية</span></div>
+    <div class="row"><b>الدرجة الجامعية</b><span>بكالوريوس تربية – تخصص رياض الأطفال</span></div>
     <div class="row"><b>التخصص</b><span>رياض أطفال</span></div>
     <div class="row"><b>البريد الإلكتروني</b><span class="ltr">lulwaalnajjar.teacher@gmail.com</span></div>
     <div class="row"><b>واتساب</b><a class="ltr" href="https://wa.me/96599869268" style="font-weight:800;font-size:19px;text-decoration:none">+965 9986 9268</a></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="head"><span class="ico" style="background:#fff1c2">💡</span><h2>السيرة الذاتية</h2></div>
+  <div class="card lead-card">أعمل معلمةً مؤمنةً برسالة التعليم ودوره في بناء الأجيال وصناعة المستقبل، وأسعى إلى توفير بيئة تعليمية محفّزة تُنمّي مهارات الطلاب العلمية والشخصية، مع توظيف استراتيجيات التدريس الحديثة والتقنيات التعليمية بما يسهم في رفع مستوى التحصيل الدراسي وتحقيق نواتج التعلّم. وأحرص على التطوير المهني المستمر والمشاركة الفاعلة في الأنشطة والمبادرات التعليمية.</div>
+  <div class="vmv">
+    <div class="item"><span class="tag">الرؤية</span><p>أن أكون معلمةً ناجحةً في تأدية رسالتي التعليمية والتربوية لبناء جيلٍ متميز يساهم في بناء وطنه.</p></div>
+    <div class="item"><span class="tag">الرسالة</span><p>تقديم الخدمات التربوية والتعليمية للطلاب عن طريق دمج التقنية في التعليم وخلق مواطنٍ رقميٍّ تقني.</p></div>
+    <div class="item"><span class="tag">القيم</span><p>الإبداع، التفوّق، التطوّر المستمر، التميّز، العمل بروح الفريق.</p></div>
   </div>
 </div></section>
 
@@ -136,6 +172,13 @@ footer a{color:var(--sun)}
     <div class="row"><b>سنوات الخبرة</b><span>١٦ سنة</span></div>
     <div class="row"><b>مهام إضافية</b><span>معلمة مبادرة «طفل يقرأ»</span></div>
   </div>
+  <h3 class="sub-h">الامتيازات</h3>
+  <ul class="ticks">
+    <li>حاصلة على «معلم متميز» للعام ٢٠٢٣ / ٢٠٢٤</li>
+    <li>حاصلة على شهادة مدرّب معتمد</li>
+    <li>حاصلة على العديد من الدورات التدريبية في المجال التربوي وغير التربوي</li>
+    <li>صمّمت صفحة إنستجرام للتعاون مع معلمات المرحلة بشكل مستمر</li>
+  </ul>
 </div></section>
 
 <section id="courses"><div class="wrap">
@@ -144,24 +187,87 @@ footer a{color:var(--sun)}
 </div></section>
 
 <section id="workshops"><div class="wrap">
-  <div class="head"><span class="ico" style="background:#ece4ff">🛠️</span><h2>الورش</h2></div>
-  <div class="empty">تُضاف الورش قريباً</div>
+  <div class="head"><span class="ico" style="background:#ece4ff">🛠️</span><h2>الورش والأنشطة</h2></div>
+  <div class="list">
+    <div class="item"><span class="tag">ورشة · ٢٠٢٦/١١/٤</span><h3>ورشة «هيّا نتذكر الحروف»</h3><p>المشاركة بعرض تقديمي ووسائل تعليمية.</p></div>
+    <div class="item"><span class="tag">نشاط · ٢٠٢٦/١٢/١٧</span><h3>دعوة مؤلفة قصة المبادرة أ. مريم الحربي</h3><p>لسرد قصة «صديقة الشمس» التابعة لمبادرة وزير التربية أ. جلال الطبطبائي في الروضة، لتفعيل دور القراءة للأطفال.</p></div>
+    <div class="item"><span class="tag">نشاط · ٢٠٢٦/١٢/٢٣</span><h3>دعوة الدكتورة إيمان الشرف</h3><p>لسرد قصة «صيادان في رحلة الأعداد» من خلال الذكاء الاصطناعي، لتفعيل القراءة به وتوظيفه في إثراء اللغة العربية لصالح الطفل.</p></div>
+  </div>
+</div></section>
+
+<section id="visits"><div class="wrap">
+  <div class="head"><span class="ico" style="background:#dff1fc">🚌</span><h2>الزيارات الخارجية</h2></div>
+  <div class="list">
+    <div class="item"><span class="tag">٢٠٢٦/١٢/١٤</span><h3>معرض التجارب العلمية</h3><p>روضة النضال.</p></div>
+    <div class="item"><span class="tag">٢٠٢٦/١٢/١٥</span><h3>معرض التقنيات التربوية</h3><p>روضة القمر.</p></div>
+  </div>
+  <div class="gallery small">
+      <figure><a href="img/visit-alnidal-1.jpg" target="_blank"><img src="img/visit-alnidal-1.jpg" alt="من معرض التجارب العلمية" loading="lazy" width="636" height="900"></a><figcaption>معرض التجارب العلمية</figcaption></figure>
+      <figure><a href="img/visit-alnidal-2.jpg" target="_blank"><img src="img/visit-alnidal-2.jpg" alt="من معرض التجارب العلمية" loading="lazy" width="636" height="900"></a><figcaption>معرض التجارب العلمية</figcaption></figure>
+      <figure><a href="img/visit-alqamar.jpg" target="_blank"><img src="img/visit-alqamar.jpg" alt="من معرض التقنيات التربوية" loading="lazy" width="636" height="900"></a><figcaption>معرض التقنيات التربوية</figcaption></figure>
+  </div>
 </div></section>
 
 <section id="certificates"><div class="wrap">
   <div class="head"><span class="ico" style="background:#fff1c2">🏅</span><h2>الشهادات الحاصلة عليها</h2></div>
-  <div class="empty">تُضاف الشهادات قريباً</div>
+  <div class="certs">
+    <figure class="cert"><a href="img/cert-teacher-day.jpg" target="_blank"><img src="img/cert-teacher-day.jpg" alt="شهادة شكر وتقدير بمناسبة يوم المعلم" loading="lazy"></a><figcaption><b>شهادة شكر وتقدير بمناسبة يوم المعلم</b><span>إدارة روضة القصور · ٢٠٢٦/١٠/١٥</span></figcaption></figure>
+    <figure class="cert"><a href="img/cert-letters-activity.jpg" target="_blank"><img src="img/cert-letters-activity.jpg" alt="شهادة شكر وتقدير لمشاركتها في نشاط «هيّا نتذكر الحروف»" loading="lazy"></a><figcaption><b>شهادة شكر وتقدير لمشاركتها في نشاط «هيّا نتذكر الحروف»</b><span>إدارة روضة القصور</span></figcaption></figure>
+    <figure class="cert"><a href="img/cert-reading-ambassador.jpg" target="_blank"><img src="img/cert-reading-ambassador.jpg" alt="شهادة شكر وتقدير من سفيرة القراءة – مبادرة «طفل يقرأ»" loading="lazy"></a><figcaption><b>شهادة شكر وتقدير من سفيرة القراءة – مبادرة «طفل يقرأ»</b><span>أ. حنان الكندري · العام الدراسي ٢٠٢٦ / ٢٠٢٧</span></figcaption></figure>
+  </div>
 </div></section>
 
 <section id="achievements"><div class="wrap">
   <div class="head"><span class="ico" style="background:#ffe1e1">⭐</span><h2>الإنجازات</h2></div>
+  <p class="note">العام الدراسي ٢٠٢٦ / ٢٠٢٧</p>
+  <ol class="timeline">
+      <li><time>٢٠٢٦/٩/٢٣</time><span>إنشاء باركود أناشيد النشاط الصباحي</span></li>
+      <li><time>٢٠٢٦/١٠/٣</time><span>توزيع تطبيقات ورقية للتلوين على فصول المستويين الأول والثاني بمناسبة يوم المعلم العالمي</span></li>
+      <li><time>٢٠٢٦/١٠/٤</time><span>المشاركة مع مجموعة المناوبة في إعداد نشاط يوم المعلم العالمي</span></li>
+      <li><time>٢٠٢٦/١٠/٤</time><span>المشاركة في يوم المعلم العالمي بإنشاء نشيدة «شكراً معلمتي»</span></li>
+      <li><time>٢٠٢٦/١٠/١١</time><span>تصميم ملف «٢٠ تجربة علمية لرياض الأطفال» لركن العلوم، يُفتح بباركود <a class="btn" href="https://drive.google.com/file/d/1Bo1u9YrnRF02HV3MQxhfAxgkOkx6bLda/view" target="_blank" rel="noopener">شاهد الفيديو ↗</a></span></li>
+      <li><time>٢٠٢٦/١٠/١١</time><span>تصميم ملف لمسابقة حفظ القرآن الكريم يحتوي على جميع السور، وبوست إنستجرام للمسابقة <a class="btn" href="https://canva.link/k556v8ch7o05xqg" target="_blank" rel="noopener">افتح الملف ↗</a></span></li>
+      <li><time>٢٠٢٦/١٠/٢٦</time><span>متابعة حفظ الآيات القرآنية للمستوى الأول</span></li>
+      <li><time>٢٠٢٦/١١/٤</time><span>المشاركة في ورشة «هيّا نتذكر الحروف» بعرض تقديمي ووسائل تعليمية</span></li>
+      <li><time>٢٠٢٦/١١/٥</time><span>تصميم كراس تلوين بمناسبة الاحتفال بإطفاء آخر بئر نفطي <a class="btn" href="https://drive.google.com/file/d/1qkisQGpkrZA4DRqGxz_O9wOPsdcF9Pkb/view" target="_blank" rel="noopener">افتح الكراس ↗</a></span></li>
+      <li><time>٢٠٢٦/١١/١٢</time><span>المشاركة مع المكتبة في باركود مجهّز للقصص</span></li>
+      <li><time>٢٠٢٦/١١/١٥</time><span>تصميم قصة للخبرة تخدم القيم بعنوان «لسان حمد الجميل»</span></li>
+      <li><time>٢٠٢٦/١١/١٥</time><span>تصميم عرض تقديمي لخبرة «كويتي عز وفخر»</span></li>
+      <li><time>٢٠٢٦/١١/١٥</time><span>تصميم قصة بعنوان «ماضينا الجميل»</span></li>
+      <li><time>٢٠٢٦/١١/٢٢</time><span>الانضمام إلى مبادرة «طفل يقرأ»</span></li>
+      <li><time>٢٠٢٦/١١/٢٦</time><span>المشاركة في اجتماع خبرة الأسواق المركزية: برنامج كانفا والتطبيقات الجديدة فيه ومزاياها</span></li>
+      <li><time>٢٠٢٦/١٢/١٦</time><span>الحصول على شهادة إنجاز من سفيرة القراءة أثناء المبادرة</span></li>
+      <li><time>٢٠٢٦/١٢/١٧</time><span>زيارة مؤلفة قصة «صديقة الشمس» أ. مريم الحربي للروضة</span></li>
+      <li><time>٢٠٢٦/١٢/٢٣</time><span>زيارة الدكتورة إيمان الشرف لتفعيل دور القصة بالذكاء الاصطناعي</span></li>
+  </ol>
+
+  <h3 class="sub-h">صور من الإنجازات ومشاركات المعلمة</h3>
+  <div class="gallery">
+      <figure><a href="img/nasheed-teacher-day.jpg" target="_blank"><img src="img/nasheed-teacher-day.jpg" alt="تصميم نشيدة ليوم المعلم العالمي" loading="lazy" width="636" height="900"></a><figcaption>تصميم نشيدة ليوم المعلم العالمي</figcaption></figure>
+      <figure><a href="img/teacher-day-coloring.jpg" target="_blank"><img src="img/teacher-day-coloring.jpg" alt="المشاركة في يوم المعلم العالمي" loading="lazy" width="636" height="900"></a><figcaption>المشاركة في يوم المعلم العالمي</figcaption></figure>
+      <figure><a href="img/science-experiments.jpg" target="_blank"><img src="img/science-experiments.jpg" alt="ملف للتجارب العلمية" loading="lazy" width="636" height="900"></a><figcaption>ملف للتجارب العلمية</figcaption></figure>
+      <figure><a href="img/quran-contest.jpg" target="_blank"><img src="img/quran-contest.jpg" alt="ملف مسابقة القرآن الكريم" loading="lazy" width="636" height="900"></a><figcaption>ملف مسابقة القرآن الكريم</figcaption></figure>
+      <figure><a href="img/letters-workshop.jpg" target="_blank"><img src="img/letters-workshop.jpg" alt="ورشة «هيّا نتذكر الحروف»" loading="lazy" width="636" height="900"></a><figcaption>ورشة «هيّا نتذكر الحروف»</figcaption></figure>
+      <figure><a href="img/oil-well-coloring.jpg" target="_blank"><img src="img/oil-well-coloring.jpg" alt="كراس تلوين إطفاء آخر بئر نفطي" loading="lazy" width="636" height="900"></a><figcaption>كراس تلوين إطفاء آخر بئر نفطي</figcaption></figure>
+      <figure><a href="img/kuwaiti-pride-presentation.jpg" target="_blank"><img src="img/kuwaiti-pride-presentation.jpg" alt="عرض تقديمي لخبرة «كويتي عز وفخر»" loading="lazy" width="636" height="900"></a><figcaption>عرض تقديمي لخبرة «كويتي عز وفخر»</figcaption></figure>
+      <figure><a href="img/story-hamad.jpg" target="_blank"><img src="img/story-hamad.jpg" alt="قصة «لسان حمد الجميل»" loading="lazy" width="636" height="900"></a><figcaption>قصة «لسان حمد الجميل»</figcaption></figure>
+      <figure><a href="img/story-madina.jpg" target="_blank"><img src="img/story-madina.jpg" alt="قصة «ماضينا الجميل»" loading="lazy" width="636" height="900"></a><figcaption>قصة «ماضينا الجميل»</figcaption></figure>
+      <figure><a href="img/canva-meeting.jpg" target="_blank"><img src="img/canva-meeting.jpg" alt="اجتماع خبرة الأسواق المركزية" loading="lazy" width="636" height="900"></a><figcaption>اجتماع خبرة الأسواق المركزية</figcaption></figure>
+  </div>
+
+  <h3 class="sub-h">من أعمالي الرقمية</h3>
   <div class="list">
     <div class="item"><span class="tag">مبادرة</span><h3>معلمة مبادرة «طفل يقرأ»</h3><p>في روضة القصور، بالتعاون مع سفيرة المبادرة أ. حنان الكندري.</p></div>
     <div class="item"><span class="tag">ألعاب تعليمية</span><h3>أربع ألعاب تفاعلية من قصص الصف</h3><p>صديقة الشمس، وعلي ولمعة في المستشفى، ومغامرة الفكرة الشقية، وصيادان في رحلة الأعداد.</p><a class="go" href="../#games">شاهد الألعاب</a></div>
     <div class="item"><span class="tag">تطبيق مبتكر</span><h3>تطبيق «لساني فصيح»</h3><p>عشرة أنشطة لتعلّم أصوات الحروف العربية ومخارجها، مع لوحة متابعة للمعلمة.</p><a class="go" href="https://claude.ai/artifact/DD5jcB8bvcerx3HZFCp2iV" target="_blank" rel="noopener">افتح التطبيق</a></div>
     <div class="item"><span class="tag">مشاريع فنية</span><h3>كتيّبات مشاريع فنية للقصص</h3><p>ثمانية مشاريع لقصة «صديقة الشمس»، وعشرة مشاريع لقصة «صيادان في رحلة الأعداد».</p><a class="go" href="../#art">شاهد الكتيّبات</a></div>
     <div class="item"><span class="tag">اليوم العالمي للغة العربية</span><h3>«أطفالنا يتحدثون بالعربية، إنها لغة الضاد»</h3><p>تكريم الأطفال المشاركين بشهادات تقدير، ديسمبر ٢٠٢٦.</p><a class="go" href="../#certs">شاهد الشهادات</a></div>
+    <div class="item"><span class="tag">باركود</span><h3>البيت الكويتي القديم</h3><p>صفحة تفاعلية تُفتح بالباركود.</p><a class="go" href="https://baitq8-fmkqwavr.manus.space/" target="_blank" rel="noopener">افتح الصفحة</a></div>
   </div>
+</div></section>
+
+<section id="closing"><div class="wrap">
+  <div class="card lead-card" style="text-align:center">يُعدّ ملف إنجاز المعلم توثيقاً شاملاً لمسيرته المهنية، ويهدف إلى إبراز كفاءته وإنجازاته وجهوده في تطوير العملية التعليمية، ويعكس التزامه بالتطوير المهني المستمر وتحقيق أهداف التعليم بما يتوافق مع رؤية دولة الكويت.</div>
 </div></section>
 
 <footer>ملف إنجاز المعلمة أ. لولوة عدنان النجار – روضة القصور · <a href="../">موقع الألعاب والقصص</a></footer>
