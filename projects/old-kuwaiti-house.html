@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة في البيت الكويتي القديم – أ. لولوة النجار</title>
+<meta name="description" content="جولة تفاعلية لأطفال الروضة في البيت الكويتي القديم: الدروازة والديوانية والحوش والليوان والجليب والمطبخ والبادگير والسطح. تصميم المعلمة أ. لولوة عدنان النجار – روضة القصور.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#e9c891;--clay:#c98b4e;--clayd:#8a5527;--sky:#8fd3ff;--ink:#3b2412;--green:#4fb25a;--red:#e0403a;--cream:#fff7e8}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:linear-gradient(180deg,#bfe7ff 0,#fff3dc 60%);color:var(--ink);font:18px/1.7 Cairo,system-ui,sans-serif;min-height:100vh}
+h1,h2{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;line-height:1.2;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:14px clamp(12px,3vw,28px) 30px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+header h1{font-size:clamp(26px,4.6vw,42px);color:var(--clayd);text-shadow:0 3px 0 #fff}
+.chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid var(--sand);border-radius:999px;padding:4px 14px;font-weight:800;font-size:16px}
+.intro{margin:6px 0 12px;font-weight:700}
+.stage{position:relative;background:#fff;border:5px solid var(--sand);border-radius:28px;overflow:hidden;box-shadow:0 8px 0 rgba(138,85,39,.18)}
+svg.scene{display:block;width:100%;height:auto}
+.spot{cursor:pointer}
+.spot .hl{fill:transparent;stroke:transparent;stroke-width:6;transition:fill .2s}
+.spot:hover .hl,.spot:focus .hl{fill:rgba(255,230,0,.28);stroke:#ffcf00}
+.spot:focus{outline:none}
+.spot.seen .tag rect{fill:#4fb25a}
+.spot .tag rect{fill:#8a5527}
+.spot .tag text{fill:#fff;font:800 22px Cairo,sans-serif}
+.spot.wrong{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.spot.right .hl{fill:rgba(79,178,90,.35);stroke:#4fb25a}
+.panel{margin-top:14px;background:var(--cream);border:4px solid var(--sand);border-radius:24px;padding:16px 20px;display:flex;gap:16px;align-items:flex-start}
+.panel .emo{font-size:52px;line-height:1}
+.panel h2{font-size:clamp(26px,4vw,34px);color:var(--clayd)}
+.panel p{margin:4px 0 0;font-weight:700;font-size:19px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 24px;border:0;border-radius:999px;font:800 19px Cairo,sans-serif;color:#fff;background:var(--clay);box-shadow:0 5px 0 var(--clayd);cursor:pointer}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--clayd)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 #37863f}
+.btn.ghost{background:#fff;color:var(--clayd);border:3px solid var(--sand);box-shadow:none}
+.btn:focus-visible{outline:4px solid #3ba7e8;outline-offset:3px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.hidden{display:none!important}
+.stars{font-size:28px;letter-spacing:2px}
+.end{text-align:center;padding:26px 16px}
+.end .big{font-size:70px}
+footer{text-align:center;font-weight:800;font-size:14px;margin-top:18px;color:var(--clayd)}
+footer a{color:inherit}
+@media(max-width:600px){.panel{flex-direction:column;gap:6px}.panel .emo{font-size:40px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>رحلة في البيت الكويتي القديم 🏠</h1>
+    <span class="chip" id="progress">اكتشفت ٠ من ٨</span>
+  </header>
+  <p class="intro">كانت بيوت الكويت القديمة مبنية من الطين والحجر البحري. اضغط على كل مكان في البيت لتعرف اسمه وتسمعه!</p>
+
+  <div class="stage">
+    <svg class="scene" viewBox="0 0 1000 620" role="group" aria-label="رسم البيت الكويتي القديم">
+      <!-- sky & sun -->
+      <rect width="1000" height="620" fill="#bfe7ff"/>
+      <circle cx="905" cy="80" r="46" fill="#ffd84d"/>
+      <g fill="#fff" opacity=".95"><ellipse cx="120" cy="70" rx="60" ry="22"/><ellipse cx="165" cy="58" rx="40" ry="22"/><ellipse cx="610" cy="60" rx="54" ry="18"/></g>
+      <!-- ground -->
+      <rect y="560" width="1000" height="60" fill="#e9c891"/>
+      <!-- main walls -->
+      <rect x="60" y="200" width="880" height="365" fill="#d9a86a" stroke="#8a5527" stroke-width="5"/>
+      <!-- roof parapet with triangles -->
+      <rect x="50" y="186" width="900" height="22" fill="#c98b4e" stroke="#8a5527" stroke-width="4"/>
+      <g fill="#c98b4e" stroke="#8a5527" stroke-width="3">
+        <path d="M70 186 l12 -16 l12 16z"/><path d="M150 186 l12 -16 l12 16z"/><path d="M230 186 l12 -16 l12 16z"/><path d="M310 186 l12 -16 l12 16z"/><path d="M690 186 l12 -16 l12 16z"/><path d="M770 186 l12 -16 l12 16z"/><path d="M850 186 l12 -16 l12 16z"/><path d="M910 186 l12 -16 l12 16z"/>
+      </g>
+      <!-- wooden beam ends (چندل) -->
+      <g fill="#7a4a22"><circle cx="90" cy="222" r="6"/><circle cx="140" cy="222" r="6"/><circle cx="190" cy="222" r="6"/><circle cx="240" cy="222" r="6"/><circle cx="290" cy="222" r="6"/><circle cx="740" cy="222" r="6"/><circle cx="790" cy="222" r="6"/><circle cx="840" cy="222" r="6"/><circle cx="890" cy="222" r="6"/></g>
+      <!-- Kuwait flag on roof -->
+      <g transform="translate(540 64)"><rect x="-3" y="0" width="6" height="124" fill="#7a4a22"/><path d="M3 4 h70 v14 h-70z" fill="#007a3d"/><path d="M3 18 h70 v14 h-70z" fill="#fff"/><path d="M3 32 h70 v14 h-70z" fill="#ce1126"/><path d="M3 4 l18 14 v14 l-18 14z" fill="#000"/></g>
+
+      <!-- SPOT: السطح -->
+      <g class="spot" data-id="roof" tabindex="0" role="button" aria-label="السطح">
+        <rect class="hl" x="350" y="150" width="300" height="56" rx="10"/>
+        <g transform="translate(400 172)"><rect width="120" height="22" rx="10" fill="#f2f2f2" stroke="#8a5527" stroke-width="3"/><rect x="0" y="-12" width="34" height="16" rx="7" fill="#ffe9a8" stroke="#8a5527" stroke-width="3"/><path d="M50 2 q14 -6 28 0 t28 0" stroke="#3ba7e8" stroke-width="3" fill="none"/></g>
+        <g class="tag" transform="translate(590 156)"><rect x="-44" y="-20" width="88" height="34" rx="17"/><text text-anchor="middle" y="5">السطح</text></g>
+      </g>
+
+      <!-- SPOT: البادگير -->
+      <g class="spot" data-id="badgir" tabindex="0" role="button" aria-label="البادگير">
+        <rect class="hl" x="770" y="60" width="110" height="140" rx="12"/>
+        <rect x="790" y="80" width="70" height="110" fill="#c98b4e" stroke="#8a5527" stroke-width="5"/>
+        <path d="M784 80 h82 l-8 -14 h-66z" fill="#d9a86a" stroke="#8a5527" stroke-width="4"/>
+        <g fill="#5a3415"><rect x="800" y="92" width="10" height="44" rx="4"/><rect x="820" y="92" width="10" height="44" rx="4"/><rect x="840" y="92" width="10" height="44" rx="4"/></g>
+        <g stroke="#3ba7e8" stroke-width="4" fill="none" stroke-linecap="round"><path d="M700 96 q20 -10 40 0 t40 0"/><path d="M706 120 q20 -10 40 0 t34 0"/></g>
+        <g class="tag" transform="translate(825 52)"><rect x="-54" y="-20" width="108" height="34" rx="17"/><text text-anchor="middle" y="5">البادگير</text></g>
+      </g>
+
+      <!-- SPOT: الديوانية (left room) -->
+      <g class="spot" data-id="diwaniya" tabindex="0" role="button" aria-label="الديوانية">
+        <rect class="hl" x="70" y="240" width="250" height="315" rx="10"/>
+        <rect x="80" y="250" width="230" height="300" fill="#f3dcb4" stroke="#8a5527" stroke-width="4"/>
+        <!-- carpet + cushions -->
+        <rect x="96" y="500" width="198" height="36" fill="#b5332e"/><path d="M96 512 h198 M96 524 h198" stroke="#f1c40f" stroke-width="3"/>
+        <rect x="100" y="470" width="60" height="30" rx="8" fill="#2e6fb5"/><rect x="230" y="470" width="60" height="30" rx="8" fill="#2e6fb5"/>
+        <!-- dallah -->
+        <g transform="translate(195 470)"><path d="M0 30 q-2 -26 14 -30 q16 4 14 30z" fill="#e8b923" stroke="#7a5a00" stroke-width="3"/><path d="M14 0 v-10 M14 -10 h6" stroke="#7a5a00" stroke-width="3"/><path d="M28 14 q16 -4 18 -18" stroke="#7a5a00" stroke-width="4" fill="none"/></g>
+        <!-- window with wooden bars -->
+        <rect x="140" y="290" width="110" height="90" fill="#7fc4ef" stroke="#7a4a22" stroke-width="6"/>
+        <g stroke="#7a4a22" stroke-width="6"><path d="M167 290 v90 M195 290 v90 M222 290 v90"/></g>
+        <g class="tag" transform="translate(195 268)"><rect x="-58" y="-20" width="116" height="34" rx="17"/><text text-anchor="middle" y="5">الديوانية</text></g>
+      </g>
+
+      <!-- SPOT: الدروازة (main door) -->
+      <g class="spot" data-id="door" tabindex="0" role="button" aria-label="الدروازة">
+        <rect class="hl" x="330" y="380" width="110" height="182" rx="10"/>
+        <path d="M340 560 v-130 a45 45 0 0 1 90 0 v130z" fill="#8a5527" stroke="#5a3415" stroke-width="5"/>
+        <path d="M385 430 v130" stroke="#5a3415" stroke-width="4"/>
+        <g fill="#2b2b2b"><circle cx="356" cy="450" r="4"/><circle cx="370" cy="450" r="4"/><circle cx="400" cy="450" r="4"/><circle cx="414" cy="450" r="4"/><circle cx="356" cy="490" r="4"/><circle cx="370" cy="490" r="4"/><circle cx="400" cy="490" r="4"/><circle cx="414" cy="490" r="4"/><circle cx="356" cy="530" r="4"/><circle cx="370" cy="530" r="4"/><circle cx="400" cy="530" r="4"/><circle cx="414" cy="530" r="4"/></g>
+        <circle cx="378" cy="505" r="6" fill="#e8b923"/><circle cx="392" cy="505" r="6" fill="#e8b923"/>
+        <g class="tag" transform="translate(385 398)"><rect x="-56" y="-20" width="112" height="34" rx="17"/><text text-anchor="middle" y="5">الدروازة</text></g>
+      </g>
+
+      <!-- courtyard area (الحوش) -->
+      <g class="spot" data-id="hosh" tabindex="0" role="button" aria-label="الحوش">
+        <rect class="hl" x="452" y="410" width="230" height="150" rx="10"/>
+        <rect x="455" y="430" width="225" height="125" fill="#f1d9a8"/>
+        <!-- palm tree -->
+        <g transform="translate(640 555)"><path d="M0 0 q-6 -60 4 -120" stroke="#8a5527" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <g fill="#3f9b47"><path d="M4 -120 q-50 -10 -70 20 q36 -16 70 -20z"/><path d="M4 -120 q50 -10 70 20 q-36 -16 -70 -20z"/><path d="M4 -120 q-30 -40 -64 -36 q36 6 64 36z"/><path d="M4 -120 q30 -40 64 -36 q-36 6 -64 36z"/></g>
+          <g fill="#8a4b12"><circle cx="-4" cy="-112" r="5"/><circle cx="8" cy="-110" r="5"/><circle cx="2" cy="-104" r="5"/></g></g>
+        <!-- kids playing ball -->
+        <circle cx="520" cy="530" r="12" fill="#e0403a" stroke="#7a1f1c" stroke-width="3"/>
+        <g class="tag" transform="translate(530 448)"><rect x="-44" y="-20" width="88" height="34" rx="17"/><text text-anchor="middle" y="5">الحوش</text></g>
+      </g>
+
+      <!-- SPOT: الليوان (arcade with arches) -->
+      <g class="spot" data-id="liwan" tabindex="0" role="button" aria-label="الليوان">
+        <rect class="hl" x="452" y="240" width="230" height="166" rx="10"/>
+        <rect x="455" y="250" width="225" height="150" fill="#c98b4e" stroke="#8a5527" stroke-width="4"/>
+        <g fill="#6b3e19"><path d="M470 400 v-90 a24 24 0 0 1 48 0 v90z"/><path d="M544 400 v-90 a24 24 0 0 1 48 0 v90z"/><path d="M618 400 v-90 a24 24 0 0 1 48 0 v90z"/></g>
+        <g class="tag" transform="translate(567 272)"><rect x="-50" y="-20" width="100" height="34" rx="17"/><text text-anchor="middle" y="5">الليوان</text></g>
+      </g>
+
+      <!-- SPOT: الجليب (well) -->
+      <g class="spot" data-id="well" tabindex="0" role="button" aria-label="الجليب">
+        <rect class="hl" x="690" y="410" width="90" height="150" rx="10"/>
+        <ellipse cx="735" cy="510" rx="36" ry="12" fill="#5a3415"/>
+        <path d="M699 510 v34 a36 12 0 0 0 72 0 v-34" fill="#b9b2a4" stroke="#6d665a" stroke-width="4"/>
+        <ellipse cx="735" cy="510" rx="30" ry="9" fill="#2a7fc4"/>
+        <path d="M708 510 v-70 M762 510 v-70 M704 440 h62" stroke="#7a4a22" stroke-width="6" stroke-linecap="round"/>
+        <path d="M735 440 v40" stroke="#555" stroke-width="2"/><rect x="726" y="478" width="18" height="14" rx="3" fill="#c98b4e" stroke="#7a4a22" stroke-width="2"/>
+        <g class="tag" transform="translate(735 426)"><rect x="-46" y="-20" width="92" height="34" rx="17"/><text text-anchor="middle" y="5">الجليب</text></g>
+      </g>
+
+      <!-- SPOT: المطبخ (right room) -->
+      <g class="spot" data-id="kitchen" tabindex="0" role="button" aria-label="المطبخ">
+        <rect class="hl" x="790" y="240" width="142" height="315" rx="10"/>
+        <rect x="798" y="250" width="126" height="300" fill="#f3dcb4" stroke="#8a5527" stroke-width="4"/>
+        <!-- fire + pot -->
+        <g transform="translate(861 520)"><path d="M-30 18 l20 -14 M30 18 l-20 -14 M-6 22 l10 -18" stroke="#6b3e19" stroke-width="6" stroke-linecap="round"/><path d="M-14 6 q4 -22 14 -28 q10 12 14 28z" fill="#ff8a1f"/><path d="M-6 6 q2 -12 6 -16 q6 8 6 16z" fill="#ffd84d"/>
+          <path d="M-32 -26 h64 q-2 26 -32 28 q-30 -2 -32 -28z" fill="#555" stroke="#2b2b2b" stroke-width="3"/></g>
+        <g stroke="#bbb" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"><path d="M850 468 q-8 -14 0 -28 t0 -28"/><path d="M872 468 q8 -14 0 -28 t0 -28"/></g>
+        <!-- hanging jars -->
+        <g fill="#c98b4e" stroke="#7a4a22" stroke-width="3"><path d="M820 300 q-10 18 0 36 h22 q10 -18 0 -36z"/><path d="M880 300 q-10 18 0 36 h22 q10 -18 0 -36z"/></g>
+        <g class="tag" transform="translate(861 270)"><rect x="-50" y="-20" width="100" height="34" rx="17"/><text text-anchor="middle" y="5">المطبخ</text></g>
+      </g>
+    </svg>
+  </div>
+
+  <div class="panel" id="panel" aria-live="polite">
+    <div class="emo" id="pEmo">👆</div>
+    <div style="flex:1">
+      <h2 id="pTitle">اختر مكاناً من البيت</h2>
+      <p id="pText">اضغط على أي مكان في الرسم لتبدأ الرحلة.</p>
+      <div class="row">
+        <button class="btn ghost hidden" id="speakBtn" type="button">🔊 اسمع مرة ثانية</button>
+        <button class="btn green hidden" id="gameBtn" type="button">🎮 هيا نلعب: أين المكان؟</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="gamePanel" aria-live="polite">
+    <div class="emo">❓</div>
+    <div style="flex:1">
+      <h2 id="gQ">أين الحوش؟</h2>
+      <p id="gHint">اضغط على المكان الصحيح في الرسم.</p>
+      <div class="row"><button class="btn ghost" id="gSpeak" type="button">🔊 اسمع السؤال</button><span class="stars" id="gStars"></span></div>
+    </div>
+  </div>
+
+  <div class="panel end hidden" id="endPanel">
+    <div style="flex:1">
+      <div class="big">🏆</div>
+      <h2>أحسنت يا بطل!</h2>
+      <p>عرفت كل أماكن البيت الكويتي القديم.</p>
+      <div class="stars" id="endStars"></div>
+      <div class="row" style="justify-content:center"><button class="btn" id="againBtn" type="button">العب مرة أخرى 🔄</button></div>
+    </div>
+  </div>
+
+  <footer>تصميم المعلمة أ. لولوة عدنان النجار – روضة القصور، منطقة مبارك الكبير التعليمية · <a href="../">موقع الألعاب والقصص</a></footer>
+</div>
+
+<script>
+(() => {
+  const places = {
+    door:     {t:"الدروازة", e:"🚪", s:"الباب الكبير للبيت، مصنوع من الخشب القوي، وعليه مسامير حديد كبيرة."},
+    diwaniya: {t:"الديوانية", e:"☕", s:"هنا يجلس الرجال ويستقبلون الضيوف، ويشربون القهوة من الدلّة."},
+    hosh:     {t:"الحوش", e:"🌴", s:"ساحة مفتوحة في وسط البيت، تدخلها الشمس والهواء، ويلعب فيها الأطفال تحت النخلة."},
+    liwan:    {t:"الليوان", e:"🏛️", s:"ممر مسقوف بأقواس حول الحوش، يحمي أهل البيت من حرّ الشمس."},
+    well:     {t:"الجليب", e:"🪣", s:"الجليب هو البئر، كانوا ينزلون الدلو بالحبل ليأخذوا الماء."},
+    kitchen:  {t:"المطبخ", e:"🍲", s:"مكان الطبخ، كانوا يطبخون في القدر على نار الحطب."},
+    badgir:   {t:"البادگير", e:"🌬️", s:"برج على السطح يدخل منه الهواء البارد إلى الغرف، مثل المكيّف في الزمن القديم."},
+    roof:     {t:"السطح", e:"🌙", s:"في ليالي الصيف الحارة كان أهل البيت ينامون على السطح ليستمتعوا بالهواء."}
+  };
+  const spoken = {badgir:"البادجير"};
+  const ids = Object.keys(places);
+  const ar = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+  const $ = id => document.getElementById(id);
+  const seen = new Set();
+  let mode = "explore", queue = [], cur = null, score = 0, tries = 0, last = "";
+
+  let voice = null;
+  const pickVoice = () => { try { const v = speechSynthesis.getVoices(); voice = v.find(x => /^ar/i.test(x.lang)) || null; } catch(e){} };
+  try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch(e){}
+  function say(text){
+    last = text;
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice; u.rate = .9;
+      speechSynthesis.speak(u);
+    } catch(e){}
+  }
+  const nameFor = id => spoken[id] || places[id].t;
+
+  function show(id){
+    const p = places[id];
+    $("pEmo").textContent = p.e; $("pTitle").textContent = p.t; $("pText").textContent = p.s;
+    $("speakBtn").classList.remove("hidden");
+    say(nameFor(id) + ". " + p.s.replace(places[id].t, nameFor(id)));
+    seen.add(id);
+    document.querySelector(`.spot[data-id="${id}"]`).classList.add("seen");
+    $("progress").textContent = `اكتشفت ${ar(seen.size)} من ${ar(ids.length)}`;
+    if (seen.size === ids.length) $("gameBtn").classList.remove("hidden");
+  }
+
+  function startGame(){
+    mode = "game"; score = 0;
+    queue = ids.slice().sort(() => Math.random() - .5);
+    $("panel").classList.add("hidden"); $("endPanel").classList.add("hidden"); $("gamePanel").classList.remove("hidden");
+    next();
+  }
+  function stars(){ return "⭐".repeat(score); }
+  function next(){
+    document.querySelectorAll(".spot").forEach(s => s.classList.remove("right"));
+    cur = queue.shift(); tries = 0;
+    if (!cur) return finish();
+    $("gQ").textContent = `أين ${places[cur].t}؟`;
+    $("gHint").textContent = "اضغط على المكان الصحيح في الرسم.";
+    $("gStars").textContent = stars();
+    say(`أين ${nameFor(cur)}؟`);
+  }
+  function answer(id, el){
+    if (id === cur){
+      if (tries === 0) score++;
+      el.classList.add("right");
+      $("gHint").textContent = "صح! أحسنت 👏"; $("gStars").textContent = stars();
+      say("صح! أحسنت");
+      setTimeout(next, 1300);
+    } else {
+      tries++;
+      el.classList.remove("wrong"); void el.getBBox(); el.classList.add("wrong");
+      $("gHint").textContent = `هذا ${places[id].t}. حاول مرة ثانية!`;
+      say(`هذا ${nameFor(id)}. حاول مرة ثانية`);
+    }
+  }
+  function finish(){
+    mode = "done";
+    $("gamePanel").classList.add("hidden"); $("endPanel").classList.remove("hidden");
+    $("endStars").textContent = stars() + ` (${ar(score)} من ${ar(ids.length)})`;
+    say("أحسنت يا بطل! عرفت كل أماكن البيت الكويتي القديم");
+  }
+
+  document.querySelectorAll(".spot").forEach(el => {
+    const go = () => { const id = el.dataset.id; if (mode === "game") answer(id, el); else if (mode === "explore") show(id); };
+    el.addEventListener("click", go);
+    el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+  $("speakBtn").onclick = () => say(last);
+  $("gSpeak").onclick = () => say(`أين ${nameFor(cur)}؟`);
+  $("gameBtn").onclick = startGame;
+  $("againBtn").onclick = startGame;
+})();
+</script>
+<script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
