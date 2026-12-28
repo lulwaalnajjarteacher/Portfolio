@@ -100,6 +100,35 @@ section:nth-of-type(even){background:#f4faff}
 footer{background:var(--navy);color:#fff;text-align:center;padding:22px 0;font-weight:700;font-size:15px}
 footer a{color:var(--sun)}
 </style>
+
+<style id="certcss">
+.cbox{background:#fff;border:3px solid var(--line);border-radius:22px;padding:8px;box-shadow:0 8px 0 var(--line)}
+.chips{display:flex;gap:8px;margin:0 0 14px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;white-space:nowrap;font:inherit;font-size:15px;font-weight:800;border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:4px 14px;min-height:40px;cursor:pointer}
+.chips button.on{background:var(--navy);color:#fff}
+.chips button i{font-style:normal;opacity:.7;font-size:13px}
+.crow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;font:inherit;color:inherit;background:none;border:0;border-bottom:2px dashed var(--line);padding:8px 6px;cursor:pointer;border-radius:12px}
+.crow:last-child{border-bottom:0}
+.crow:hover{background:#fff8e1}
+.crow img{flex:none;width:68px;height:50px;object-fit:cover;object-position:top;border-radius:8px;border:2px solid var(--line);background:#f6f3ea}
+.crow .ph{flex:none;width:68px;height:50px;border-radius:8px;border:2px dashed var(--line);display:grid;place-items:center;font-size:20px}
+.crow .ct{flex:1;min-width:0;line-height:1.5}
+.crow .ct b{display:block;font-size:15.5px;font-weight:800}
+.crow .ct small{display:block;font-size:13.5px;color:var(--mute)}
+.crow .cd{flex:none;font-size:13px;font-weight:800;color:var(--navy);background:#eef3ff;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.crow[hidden]{display:none}
+div.crow{cursor:default}
+.cmore{display:block;margin:10px auto 2px;font:inherit;font-weight:800;color:var(--navy);background:#fff;border:2px solid var(--navy);border-radius:999px;padding:6px 22px;cursor:pointer}
+#certlb{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%}
+#certlb::backdrop{background:rgba(20,24,40,.82)}
+#certlb .lbw{position:relative;height:100%;background:rgba(20,24,40,.92);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px}
+#certlb img{max-width:min(1000px,100%);max-height:78vh;border-radius:12px;background:#fff;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#certlb p{margin:0;color:#fff;font-weight:800;text-align:center;max-width:900px;line-height:1.6}
+#certlb .lbn{display:flex;gap:10px}
+#certlb button{font:inherit;font-weight:800;min-width:46px;min-height:46px;border-radius:999px;border:0;background:#fff;color:var(--navy);cursor:pointer;padding:0 16px}
+#certlb .x{position:absolute;top:14px;left:14px}
+@media(max-width:600px){.crow .cd{display:none}.crow .ct small{font-size:12.5px}}
+</style>
 </head>
 <body>
 
@@ -311,12 +340,12 @@ footer a{color:var(--sun)}
 
 <section id="tatweer"><div class="wrap">
   <div class="head"><span class="ico" style="background:#e1f5e3">🎓</span><h2>شهادات ودورات إدارة التطوير والتنمية</h2></div>
-  <div class="list">
-    <div class="item"><span class="tag"><bdi dir="ltr">٢٠٢٥/٩/٢٩–٣٠</bdi> | يومان</span><h3>⭐ معايير ومؤشرات الأداء لرئيس القسم</h3><p>إدارة التطوير – جمعية المعلمين فرع الأحمدي</p></div>
-    <div class="item"><span class="tag"><bdi dir="ltr">٢٠٢٥/٨/٢٥–٢٧</bdi> | ٣ أيام · ٩ محاضرات تدريبية</span><h3>⭐ رئيس قسم متميز</h3><p>إدارة التطوير والتنمية – وزارة التربية، بالتعاون مع جمعية المعلمين فرع الجهراء</p><a class="go" href="../injazat/img/tatweer-head-of-dept-2025.jpg" target="_blank">عرض الشهادة</a></div>
-    <div class="item"><span class="tag"><bdi dir="ltr">٢٠٢٤/٥/١٢–١٥</bdi> | ٤ أيام</span><h3>فنون توجيه الطفل (كوتشينج كيدز) – المستوى الأول</h3><p>إدارة التطوير والتنمية وجمعية المعلمين الكويتية – تقديم أ. هبة فهد السعد</p><a class="go" href="../injazat/img/tatweer-coaching-kids-2024.jpg" target="_blank">عرض الشهادة</a></div>
-    <div class="item"><span class="tag"><bdi dir="ltr">٢٠٢٤/٥/١٢–١٥</bdi> | ١٥ محاضرة تدريبية</span><h3>فنون التوجيه للطفل (المستوى الأول) Kids Coaching – شهادة اجتياز</h3><p>إدارة التطوير والتنمية – وزارة التربية</p><a class="go" href="../injazat/img/tatweer-coaching-kids-2024b.jpg" target="_blank">عرض الشهادة</a></div>
-    <div class="item"><span class="tag"><bdi dir="ltr">٢٠٠٣/١٢/٢٠–٢٤</bdi> | ٢٠ ساعة تدريبية</span><h3>برنامج سجل الطالب (SIS) – الدورة الثانية للعاملين في مدارس وزارة التربية</h3><p>إدارة التطوير والتنمية – وزارة التربية</p><a class="go" href="../injazat/img/tatweer-sis-2003.jpg" target="_blank">عرض الشهادة</a></div>
+  <div class="cbox">
+    <div class="crow" data-g=""><span class="ph">📄</span><span class="ct"><b>⭐ معايير ومؤشرات الأداء لرئيس القسم</b><small>إدارة التطوير – جمعية المعلمين فرع الأحمدي · يومان</small></span><span class="cd"><bdi dir="ltr">٢٠٢٥/٩/٢٩–٣٠</bdi></span></div>
+    <button class="crow" data-g="" data-full="../injazat/img/tatweer-head-of-dept-2025.jpg" data-cap="⭐ رئيس قسم متميز – ٢٠٢٥/٨/٢٥–٢٧"><img src="../injazat/img/thumbs/tatweer-head-of-dept-2025.jpg" alt="" loading="lazy"><span class="ct"><b>⭐ رئيس قسم متميز</b><small>إدارة التطوير والتنمية بالتعاون مع جمعية المعلمين – فرع الجهراء · ٣ أيام · ٩ محاضرات</small></span><span class="cd"><bdi dir="ltr">٢٠٢٥/٨/٢٥–٢٧</bdi></span></button>
+    <button class="crow" data-g="" data-full="../injazat/img/tatweer-coaching-kids-2024.jpg" data-cap="فنون توجيه الطفل (كوتشينج كيدز) – المستوى الأول – ٢٠٢٤/٥/١٢–١٥"><img src="../injazat/img/thumbs/tatweer-coaching-kids-2024.jpg" alt="" loading="lazy"><span class="ct"><b>فنون توجيه الطفل (كوتشينج كيدز) – المستوى الأول</b><small>إدارة التطوير والتنمية وجمعية المعلمين – تقديم أ. هبة فهد السعد · ٤ أيام</small></span><span class="cd"><bdi dir="ltr">٢٠٢٤/٥/١٢–١٥</bdi></span></button>
+    <button class="crow" data-g="" data-full="../injazat/img/tatweer-coaching-kids-2024b.jpg" data-cap="فنون التوجيه للطفل (المستوى الأول) Kids Coaching – شهادة اجتياز – ٢٠٢٤/٥/١٢–١٥"><img src="../injazat/img/thumbs/tatweer-coaching-kids-2024b.jpg" alt="" loading="lazy"><span class="ct"><b>فنون التوجيه للطفل (المستوى الأول) Kids Coaching – شهادة اجتياز</b><small>إدارة التطوير والتنمية – وزارة التربية · ١٥ محاضرة</small></span><span class="cd"><bdi dir="ltr">٢٠٢٤/٥/١٢–١٥</bdi></span></button>
+    <button class="crow" data-g="" data-full="../injazat/img/tatweer-sis-2003.jpg" data-cap="برنامج سجل الطالب (SIS) – الدورة الثانية للعاملين في مدارس وزارة التربية – ٢٠٠٣/١٢/٢٠–٢٤"><img src="../injazat/img/thumbs/tatweer-sis-2003.jpg" alt="" loading="lazy"><span class="ct"><b>برنامج سجل الطالب (SIS) – الدورة الثانية للعاملين في مدارس وزارة التربية</b><small>إدارة التطوير والتنمية – وزارة التربية · ٢٠ ساعة</small></span><span class="cd"><bdi dir="ltr">٢٠٠٣/١٢/٢٠–٢٤</bdi></span></button>
   </div>
 </div></section>
 
@@ -345,5 +374,25 @@ document.querySelectorAll('.ytab').forEach(b=>b.addEventListener('click',()=>{
 }));
 </script>
 <script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+
+<dialog id="certlb" aria-label="عرض الشهادة"><div class="lbw"><button class="x" aria-label="إغلاق">✕</button><img alt=""><p></p><div class="lbn"><button class="nx" aria-label="السابقة">→</button><button class="pv" aria-label="التالية">←</button></div></div></dialog>
+<script id="certjs">
+{
+const lb=document.getElementById('certlb');let L=[],k=0;
+const show=()=>{const it=L[k];lb.querySelector('img').src=it.dataset.full;lb.querySelector('img').alt=it.dataset.cap;lb.querySelector('p').textContent=it.dataset.cap};
+document.addEventListener('click',e=>{const b=e.target.closest('button.crow');if(!b)return;
+  L=[...b.closest('.cbox').querySelectorAll('button.crow:not([hidden])')];k=L.indexOf(b);show();lb.showModal()});
+lb.querySelector('.x').onclick=()=>lb.close();
+lb.querySelector('.pv').onclick=()=>{k=(k+1)%L.length;show()};
+lb.querySelector('.nx').onclick=()=>{k=(k-1+L.length)%L.length;show()};
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lbw'))lb.close()});
+document.addEventListener('keydown',e=>{if(!lb.open)return;if(e.key==='ArrowLeft')lb.querySelector('.pv').click();if(e.key==='ArrowRight')lb.querySelector('.nx').click()});
+document.querySelectorAll('.chips').forEach(ch=>{const box=ch.nextElementSibling;const more=box.nextElementSibling;
+  const apply=(g,all)=>{let n=0;const rs=box.querySelectorAll('.crow');rs.forEach(r=>{const ok=!g||r.dataset.g===g;let v=ok;if(ok&&!g&&!all){v=n<8;n++}r.hidden=!v});more.hidden=!!g||all||rs.length<=8};
+  ch.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ch.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));apply(b.dataset.g,false)});
+  more.onclick=()=>{apply('',true)};apply('',false)});
+}
+</script>
 </body>
 </html>
