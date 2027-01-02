@@ -35,6 +35,7 @@ box.innerHTML=`<svg viewBox="-95 -222 190 226" width="${Z}" height="${Math.round
 <g class="ly" transform="translate(-112 -210) scale(.6)" style="display:none;pointer-events:none"><path d="M14 352C6 330 18 312 46 312H170C196 312 200 336 192 352Z" fill="#fff" stroke="${K}" stroke-width="5"/><g transform="translate(112 246) rotate(-78)">${head('sleep')}</g><g stroke="${K}" stroke-width="5" stroke-linejoin="round"><path d="M178 352C168 300 180 254 216 244C290 226 356 276 364 352Z" fill="#c9d05c"/><path d="M178 352C168 300 180 254 216 244C232 240 240 246 234 258C216 286 214 322 220 352Z" fill="#fff8e6"/></g><g fill="#1f4aa8" font-weight="700" font-family="sans-serif"><text class="z" x="176" y="170" font-size="40">z</text><text class="z" x="176" y="170" font-size="52">z</text></g></g></svg>`;
 if(STAND){box.style.left='auto';box.style.right='0';box.style.zIndex=9999;box.style.width='84px';box.style.height='95px';const v=box.querySelector('svg');v.setAttribute('width',84);v.setAttribute('height',95);box.querySelectorAll('.up,.ly').forEach(e=>e.style.pointerEvents='none')}
 document.body.append(box);
+const bub=document.createElement('div');let quiet=0;
 const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
 const rot=(e,a,x,y)=>e.setAttribute('transform',`rotate(${a.toFixed(1)} ${x} ${y})`),W=()=>document.documentElement.clientWidth;
 let y=0,gy=0,fast=1,done=null,x=Math.min(W()-Z,40),goal=null,mode='wave',until=performance.now()+2800,last=0,touch=performance.now(),face=1,hop=-1e4;
@@ -52,7 +53,7 @@ function draw(t){const s=Math.sin(t/115),m=mode;let a1=0,a2=0,l=0,bx=0,by=Math.s
 function tick(t){if(!box.isConnected)return;const d=Math.min(50,t-last);last=t;x=Math.min(x,Math.max(0,W()-Z));
  if(goal!==null){const a=goal-x,b=gy-y,n=Math.hypot(a,b),v=d*.06*fast;if(n<=v){x=goal;y=gy;const f=done;done=null;set(y?'wave':'idle',y?2600:900+Math.random()*2600);if(f)f()}else{x+=a/n*v;y+=b/n*v;if(fast===1&&!y&&t-hop>5000&&Math.random()<.003)hop=t}}
  else if(mode!=='sleep'&&t>until){if(t-touch>45000&&!STAND)set('sleep');else if(mode!=='idle')set('idle',900);else if(!calm){const u=Math.random();u<(STAND?.3:.12)?set('dance',4500):u<(STAND?.45:.2)?set('selfie',2800):STAND?set('idle',5000+Math.random()*6000):walk()}}
- draw(t);requestAnimationFrame(tick)}
+ draw(t);if(t>quiet)bub.style.opacity=0;else if(!STAND){const w=bub.offsetWidth;bub.style.transform=`translate(${Math.max(6,Math.min(W()-w-6,x+Z/2-w/2)).toFixed(1)}px,${(y-Z*1.1).toFixed(1)}px)`}requestAnimationFrame(tick)}
 // تتجه إلى المكان الذي يضغطه الزائر وتوقف عنده
 const go=(tx,ty,f)=>{touch=performance.now();goal=Math.max(0,Math.min(W()-Z,tx));gy=Math.max(-innerHeight+Z*1.3,Math.min(0,ty));face=goal<x?-1:1;vis(up,1);vis(ly,0);mode='walk';done=f||null;fast=f?Math.max(8,Math.hypot(goal-x,gy-y)/(600*.06)):6};
 if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!c)return go(e.clientX-Z/2,0);
@@ -61,4 +62,16 @@ if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!
  e.preventDefault();let sent=0;const nav=()=>{if(!sent++)location.href=a.href};go(k.left+k.width/2-Z/2,k.bottom-innerHeight,()=>setTimeout(nav,250));setTimeout(nav,1200)});
 addEventListener('scroll',()=>{touch=performance.now();if(mode==='sleep')set('wave',2200);if(y&&!done){goal=x;gy=0;fast=8;mode='walk'}},{passive:true});
 addEventListener('pageshow',e=>{if(e.persisted){done=null;y=gy=0;set('wave',2600)}})}
+// فقاعة الترحيب
+const SAY={top:'أهلاً وسهلاً بكم!',about:'هذه أنا، تشرّفت بكم!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',apps:'جرّبوا تطبيقنا!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
+const PAGE={'sun-friend':'أهلاً بكم مع صديقة الشمس!','ali-jaber-hospital':'أهلاً بكم مع علي ولمعة!','naughty-idea':'أهلاً بكم مع الفكرة الشقية!','two-fishermen-numbers':'أهلاً بكم يا صيادين!','old-kuwaiti-house':'حيّاكم في بيتنا القديم!',rznama:'أهلاً بكم في رزنامتنا!'};
+bub.setAttribute('aria-hidden','true');bub.dir='rtl';
+bub.style.cssText='position:fixed;z-index:'+(STAND?9999:4)+';pointer-events:none;max-width:210px;background:#fff;color:#1f2a44;border:3px solid #1f2a44;border-radius:18px;padding:6px 14px;font:800 '+(STAND?15:17)+'px/1.5 Cairo,Tajawal,system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s'+(STAND?';right:8px;bottom:102px':';left:0;bottom:0');
+document.body.append(bub);
+const say=(t,ms)=>{if(!t)return;bub.textContent=t;bub.style.opacity=1;quiet=performance.now()+(ms||4200)};
+const here=Object.keys(PAGE).find(k=>location.pathname.includes(k));
+setTimeout(()=>say(here?PAGE[here]:SAY.top,5000),700);
+if(!here){let now='top',wait=0;const spot=()=>{let id='top';for(const k of Object.keys(SAY)){const e=document.getElementById(k);if(e&&e.getBoundingClientRect().top<innerHeight*.55)id=k}if(id!==now){now=id;say(SAY[id]);if(!goal&&goal!==0&&mode==='idle')set('wave',2400)}};
+addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(spot,220)},{passive:true});
+addEventListener('click',e=>{const c=e.target.closest?.('.card');if(c)say({story:'هيا نقرأ!',song:'هيا ننشد!',app:'هيا نتعلّم!',art:'هيا نصنع!',cert:'مبروك!',file:'تفضّلوا!',cal:'هيا نرى المواعيد!'}[[...c.classList].find(x=>x!=='card')]||'هيا نلعب!',2600)},true)}
 requestAnimationFrame(tick)})();
