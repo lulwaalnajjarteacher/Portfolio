@@ -1,4 +1,4 @@
-// الشخصية الكرتونية: تتمشى أسفل الصفحة، وتتفاعل عند الضغط عليها.
+// الشخصية الكرتونية: تتمشى بروحها أسفل الصفحة، وتروح توقف عند البطاقة التي يضغطها الزائر. الزائر لا يتحكم فيها.
 // داخل الألعاب (data-stand) تقف صغيرة في الزاوية، ولا تمنع الضغط على أزرار اللعبة.
 // لإزالتها من صفحة احذف سطر pet.js منها.
 (()=>{
@@ -31,16 +31,15 @@ const Z=innerWidth<600?96:150;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box=document.createElement('div');box.setAttribute('aria-hidden','true');
 box.style.cssText=`position:fixed;left:0;bottom:0;width:${Z}px;height:${Math.round(Z*1.133)}px;z-index:4;pointer-events:none;will-change:transform;user-select:none;-webkit-user-select:none`;
-box.innerHTML=`<svg viewBox="-95 -222 190 226" width="${Z}" height="${Math.round(Z*1.133)}" style="display:block;overflow:visible"><g class="up" style="pointer-events:auto;cursor:pointer">${her}</g>
-<g class="ly" transform="translate(-112 -210) scale(.6)" style="display:none;pointer-events:auto;cursor:pointer"><path d="M14 352C6 330 18 312 46 312H170C196 312 200 336 192 352Z" fill="#fff" stroke="${K}" stroke-width="5"/><g transform="translate(112 246) rotate(-78)">${head('sleep')}</g><g stroke="${K}" stroke-width="5" stroke-linejoin="round"><path d="M178 352C168 300 180 254 216 244C290 226 356 276 364 352Z" fill="#c9d05c"/><path d="M178 352C168 300 180 254 216 244C232 240 240 246 234 258C216 286 214 322 220 352Z" fill="#fff8e6"/></g><g fill="#1f4aa8" font-weight="700" font-family="sans-serif"><text class="z" x="176" y="170" font-size="40">z</text><text class="z" x="176" y="170" font-size="52">z</text></g></g></svg>
-<button type="button" style="display:none;position:absolute;top:-26px;right:0;pointer-events:auto;width:44px;height:44px;border:3px solid #1f2a44;border-radius:50%;background:#fff;color:#1f2a44;font:800 20px/1 sans-serif;cursor:pointer" title="إخفاء">×</button>`;
+box.innerHTML=`<svg viewBox="-95 -222 190 226" width="${Z}" height="${Math.round(Z*1.133)}" style="display:block;overflow:visible"><g class="up" style="pointer-events:none">${her}</g>
+<g class="ly" transform="translate(-112 -210) scale(.6)" style="display:none;pointer-events:none"><path d="M14 352C6 330 18 312 46 312H170C196 312 200 336 192 352Z" fill="#fff" stroke="${K}" stroke-width="5"/><g transform="translate(112 246) rotate(-78)">${head('sleep')}</g><g stroke="${K}" stroke-width="5" stroke-linejoin="round"><path d="M178 352C168 300 180 254 216 244C290 226 356 276 364 352Z" fill="#c9d05c"/><path d="M178 352C168 300 180 254 216 244C232 240 240 246 234 258C216 286 214 322 220 352Z" fill="#fff8e6"/></g><g fill="#1f4aa8" font-weight="700" font-family="sans-serif"><text class="z" x="176" y="170" font-size="40">z</text><text class="z" x="176" y="170" font-size="52">z</text></g></g></svg>`;
 if(STAND){box.style.left='auto';box.style.right='0';box.style.zIndex=9999;box.style.width='84px';box.style.height='95px';const v=box.querySelector('svg');v.setAttribute('width',84);v.setAttribute('height',95);box.querySelectorAll('.up,.ly').forEach(e=>e.style.pointerEvents='none')}
 document.body.append(box);
-const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),x0=q('button'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
+const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
 const rot=(e,a,x,y)=>e.setAttribute('transform',`rotate(${a.toFixed(1)} ${x} ${y})`),W=()=>document.documentElement.clientWidth;
-let x=Math.min(W()-Z,40),goal=null,mode='wave',until=performance.now()+2800,last=0,touch=performance.now(),turn=0,face=1,hop=-1e4;
-const set=(m,ms)=>{mode=m;goal=null;until=performance.now()+(ms||0);vis(up,m!=='sleep');vis(ly,m==='sleep')};
-const walk=()=>{goal=Math.random()*Math.max(0,W()-Z);face=goal<x?-1:1;mode='walk'};
+let y=0,gy=0,fast=1,done=null,x=Math.min(W()-Z,40),goal=null,mode='wave',until=performance.now()+2800,last=0,touch=performance.now(),face=1,hop=-1e4;
+const set=(m,ms)=>{mode=m;goal=null;fast=1;until=performance.now()+(ms||0);vis(up,m!=='sleep');vis(ly,m==='sleep')};
+const walk=()=>{goal=Math.random()*Math.max(0,W()-Z);gy=0;face=goal<x?-1:1;mode='walk'};
 function draw(t){const s=Math.sin(t/115),m=mode;let a1=0,a2=0,l=0,bx=0,by=Math.sin(t/600)*1.5,br=0;
  if(m==='walk'){l=24*s;a1=-24*s;a2=24*s;by=-3*Math.abs(s);br=2*s}if(m==='wave')a2=-145+20*Math.sin(t/90);
  if(m==='dance'){a1=134+16*s;a2=-134+16*s;l=12*s;bx=5*s;by=-5*Math.abs(s);br=5*s}if(m==='selfie'){a2=-118;br=-4}
@@ -49,12 +48,17 @@ function draw(t){const s=Math.sin(t/115),m=mode;let a1=0,a2=0,l=0,bx=0,by=Math.s
  up.setAttribute('transform',`translate(0 ${up2.toFixed(1)}) scale(${m==='walk'?face:1} 1)`);vis(P.ph,m==='selfie');vis(P.nt,m==='dance');lids.forEach(e=>e.setAttribute('opacity',t%4200>4040?1:0));
  if(m==='dance')notes.forEach((e,i)=>{const k=(t/1300+i/3)%1;e.setAttribute('transform',`translate(0 ${-46*k})`);e.setAttribute('opacity',1-k)});
  if(m==='sleep')zs.forEach((e,i)=>{const k=(t/3600+i/2)%1;e.setAttribute('transform',`translate(${34*k} ${-80*k})`);e.setAttribute('opacity',Math.min(1,k*4)*(1-k))});
- if(!STAND)box.style.transform=`translateX(${x.toFixed(1)}px)`}
+ if(!STAND)box.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
 function tick(t){if(!box.isConnected)return;const d=Math.min(50,t-last);last=t;x=Math.min(x,Math.max(0,W()-Z));
- if(goal!==null){const n=goal-x,v=d*.06;if(Math.abs(n)<=v){x=goal;set('idle',900+Math.random()*2600)}else{x+=Math.sign(n)*v;if(t-hop>5000&&Math.random()<.003)hop=t}}
- else if(mode!=='sleep'&&t>until){vis(x0,0);if(t-touch>45000&&!STAND)set('sleep');else if(mode!=='idle')set('idle',900);else if(!calm){const u=Math.random();u<(STAND?.3:.12)?set('dance',4500):u<(STAND?.45:.2)?set('selfie',2800):STAND?set('idle',5000+Math.random()*6000):walk()}}
+ if(goal!==null){const a=goal-x,b=gy-y,n=Math.hypot(a,b),v=d*.06*fast;if(n<=v){x=goal;y=gy;const f=done;done=null;set(y?'wave':'idle',y?2600:900+Math.random()*2600);if(f)f()}else{x+=a/n*v;y+=b/n*v;if(fast===1&&!y&&t-hop>5000&&Math.random()<.003)hop=t}}
+ else if(mode!=='sleep'&&t>until){if(t-touch>45000&&!STAND)set('sleep');else if(mode!=='idle')set('idle',900);else if(!calm){const u=Math.random();u<(STAND?.3:.12)?set('dance',4500):u<(STAND?.45:.2)?set('selfie',2800):STAND?set('idle',5000+Math.random()*6000):walk()}}
  draw(t);requestAnimationFrame(tick)}
-box.querySelector('svg').addEventListener('click',()=>{touch=performance.now();if(mode==='sleep')set('wave',2800);else set(['dance','wave','selfie'][turn++%3],4500);vis(x0,1)});
-x0.addEventListener('click',()=>{box.remove()});
-let seen=0;addEventListener('scroll',()=>{const t=performance.now();if(mode==='sleep'&&t-seen>1500){touch=t;set('wave',2200)}else touch=t;seen=t},{passive:true});
+// تتجه إلى المكان الذي يضغطه الزائر وتوقف عنده
+const go=(tx,ty,f)=>{touch=performance.now();goal=Math.max(0,Math.min(W()-Z,tx));gy=Math.max(-innerHeight+Z*1.3,Math.min(0,ty));face=goal<x?-1:1;vis(up,1);vis(ly,0);mode='walk';done=f||null;fast=f?Math.max(8,Math.hypot(goal-x,gy-y)/(600*.06)):6};
+if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!c)return go(e.clientX-Z/2,0);
+ const k=c.getBoundingClientRect(),a=e.target.closest('a[href]'),open=a&&!a.target&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0;
+ if(!open||calm)return go(k.left+k.width/2-Z/2,k.bottom-innerHeight);
+ e.preventDefault();let sent=0;const nav=()=>{if(!sent++)location.href=a.href};go(k.left+k.width/2-Z/2,k.bottom-innerHeight,()=>setTimeout(nav,250));setTimeout(nav,1200)});
+addEventListener('scroll',()=>{touch=performance.now();if(mode==='sleep')set('wave',2200);if(y&&!done){goal=x;gy=0;fast=8;mode='walk'}},{passive:true});
+addEventListener('pageshow',e=>{if(e.persisted){done=null;y=gy=0;set('wave',2600)}})}
 requestAnimationFrame(tick)})();
