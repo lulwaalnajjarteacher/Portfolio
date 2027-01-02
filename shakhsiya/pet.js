@@ -2,7 +2,7 @@
 // داخل الألعاب (data-stand) تقف صغيرة في الزاوية، ولا تمنع الضغط على أزرار اللعبة.
 // لإزالتها من صفحة احذف سطر pet.js منها.
 (()=>{
-const STAND=document.currentScript?.hasAttribute('data-stand');
+const STAND=document.currentScript?.hasAttribute('data-stand'),SS0=innerWidth<600?84:+document.currentScript?.dataset.size||84;
 const K='#2b1c14',H='#f6eedd',HS='#dccdae',S='#efbd94',SS='#dc9d73',C='#c9a272',CS='#a98150';
 const head=m=>`<g stroke="${K}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
 <path d="M4 -98C62 -98 88 -52 85 4C83 54 72 88 44 110H-46C-76 88 -88 50 -86 2C-88 -54 -58 -98 4 -98Z" fill="${H}"/>
@@ -20,7 +20,7 @@ ${m==='sleep'?`<path d="M-12 50Q2 58 15 48" fill="none" stroke="#9c3b33" stroke-
 <g fill="#5a341d" stroke="none" ${m==='work'?'transform="translate(0 3)"':''}><circle cx="-27" cy="0" r="8.500"/><circle cx="31" cy="0" r="8.500"/><circle cx="-27" cy="0" r="4.500" fill="${K}"/><circle cx="31" cy="0" r="4.500" fill="${K}"/><circle cx="-24" cy="-3" r="2.500" fill="#fff"/><circle cx="34" cy="-3" r="2.500" fill="#fff"/></g>
 <path d="M-43 0C-36 -14 -18 -14 -11 1M-43 0L-50 -6M15 1C22 -14 40 -14 47 0M47 0L54 -6" fill="none" stroke-width="5"/>
 <g class="lid"><path d="M-44 2C-36 -14 -18 -14 -10 2C-18 14 -36 14 -44 2ZM14 2C22 -14 40 -14 48 2C40 14 22 14 14 2Z" fill="${S}" stroke="${S}"/><path d="M-43 3Q-27 13 -11 3M15 3Q31 13 47 3" fill="none"/></g>
-<path d="M-22 40C-8 46 12 46 27 38C22 60 -12 64 -22 40Z" fill="#c9473f"/><path d="M-15 43C-4 47 10 47 20 42C16 50 -8 52 -15 43Z" fill="#fff" stroke="none"/>`}</g>`;
+<g class="mo"><path d="M-22 40C-8 46 12 46 27 38C22 60 -12 64 -22 40Z" fill="#c9473f"/><path d="M-15 43C-4 47 10 47 20 42C16 50 -8 52 -15 43Z" fill="#fff" stroke="none"/></g>`}</g>`;
 
 const arm=(c,x)=>`<g class="${c}"><path d="M${x} -96L${x*1.35} -52" stroke="${K}" stroke-width="21" stroke-linecap="round"/><path d="M${x} -96L${x*1.35} -52" stroke="${C}" stroke-width="15" stroke-linecap="round"/><circle cx="${x*1.4}" cy="-44" r="8" fill="${S}" stroke="${K}" stroke-width="3"/>${c==='a2'?`<g class="ph"><rect x="32" y="-42" width="17" height="29" rx="3" fill="#222" stroke="${K}" stroke-width="2"/></g>`:''}</g>`;
 const leg=(c,x)=>`<g class="${c}"><path d="M${x-9} -54H${x+9}V-10H${x-9}Z" fill="#3b4a6b" stroke="${K}" stroke-width="3"/><path d="M${x-12} 0C${x-13} -12 ${x-6} -14 ${x+4} -13C${x+14} -12 ${x+17} -6 ${x+16} 0Z" fill="#fff" stroke="${K}" stroke-width="3" stroke-linejoin="round"/></g>`;
@@ -33,17 +33,18 @@ const box=document.createElement('div');box.setAttribute('aria-hidden','true');
 box.style.cssText=`position:fixed;left:0;bottom:0;width:${Z}px;height:${Math.round(Z*1.133)}px;z-index:4;pointer-events:none;will-change:transform;user-select:none;-webkit-user-select:none`;
 box.innerHTML=`<svg viewBox="-95 -222 190 226" width="${Z}" height="${Math.round(Z*1.133)}" style="display:block;overflow:visible"><g class="up" style="pointer-events:none">${her}</g>
 <g class="ly" transform="translate(-112 -210) scale(.6)" style="display:none;pointer-events:none"><path d="M14 352C6 330 18 312 46 312H170C196 312 200 336 192 352Z" fill="#fff" stroke="${K}" stroke-width="5"/><g transform="translate(112 246) rotate(-78)">${head('sleep')}</g><g stroke="${K}" stroke-width="5" stroke-linejoin="round"><path d="M178 352C168 300 180 254 216 244C290 226 356 276 364 352Z" fill="#c9d05c"/><path d="M178 352C168 300 180 254 216 244C232 240 240 246 234 258C216 286 214 322 220 352Z" fill="#fff8e6"/></g><g fill="#1f4aa8" font-weight="700" font-family="sans-serif"><text class="z" x="176" y="170" font-size="40">z</text><text class="z" x="176" y="170" font-size="52">z</text></g></g></svg>`;
-if(STAND){box.style.left='auto';box.style.right='0';box.style.zIndex=9999;box.style.width='84px';box.style.height='95px';const v=box.querySelector('svg');v.setAttribute('width',84);v.setAttribute('height',95);box.querySelectorAll('.up,.ly').forEach(e=>e.style.pointerEvents='none')}
-document.body.append(box);
+if(STAND){box.style.left='auto';box.style.right='0';box.style.zIndex=9999;box.style.width=SS0+'px';box.style.height=Math.round(SS0*1.133)+'px';const v=box.querySelector('svg');v.setAttribute('width',SS0);v.setAttribute('height',Math.round(SS0*1.133));box.querySelectorAll('.up,.ly').forEach(e=>e.style.pointerEvents='none')}
+document.body.append(box);{const s=document.createElement('style');s.textContent='@media print{.petx{display:none!important}}';document.head.append(s);box.className='petx'}
 const bub=document.createElement('div');let quiet=0;
-const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
+const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt'),mo:q('.mo')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
 const rot=(e,a,x,y)=>e.setAttribute('transform',`rotate(${a.toFixed(1)} ${x} ${y})`),W=()=>document.documentElement.clientWidth;
 let y=0,gy=0,fast=1,done=null,x=Math.min(W()-Z,40),goal=null,mode='wave',until=performance.now()+2800,last=0,touch=performance.now(),face=1,hop=-1e4;
 const set=(m,ms)=>{mode=m;goal=null;fast=1;until=performance.now()+(ms||0);vis(up,m!=='sleep');vis(ly,m==='sleep')};
 const walk=()=>{goal=Math.random()*Math.max(0,W()-Z);gy=0;face=goal<x?-1:1;mode='walk'};
 function draw(t){const s=Math.sin(t/115),m=mode;let a1=0,a2=0,l=0,bx=0,by=Math.sin(t/600)*1.5,br=0;
  if(m==='walk'){l=24*s;a1=-24*s;a2=24*s;by=-3*Math.abs(s);br=2*s}if(m==='wave')a2=-145+20*Math.sin(t/90);
- if(m==='dance'){a1=134+16*s;a2=-134+16*s;l=12*s;bx=5*s;by=-5*Math.abs(s);br=5*s}if(m==='selfie'){a2=-118;br=-4}
+ if(m==='dance'){a1=134+16*s;a2=-134+16*s;l=12*s;bx=5*s;by=-5*Math.abs(s);br=5*s}if(m==='selfie'){a2=-118;br=-4}if(m==='talk'){a1=14+10*Math.sin(t/420);a2=-30+16*Math.sin(t/520);br=1.5*Math.sin(t/700)}
+ const mk=m==='talk'?.55+.75*Math.abs(Math.sin(t/95)*Math.sin(t/260)):1;P.mo.setAttribute('transform',`translate(0 ${(40-40*mk).toFixed(1)}) scale(1 ${mk.toFixed(2)})`);
  const h=(t-hop)/620,up2=h>0&&h<1?-46*Math.sin(h*Math.PI):0;if(up2){a1=70;a2=-70;l=16}
  rot(P.a1,a1,-29,-96);rot(P.a2,a2,29,-96);rot(P.l1,l,-13,-52);rot(P.l2,-l,13,-52);P.bd.setAttribute('transform',`translate(${bx.toFixed(1)} ${by.toFixed(1)}) rotate(${br.toFixed(1)})`);
  up.setAttribute('transform',`translate(0 ${up2.toFixed(1)}) scale(${m==='walk'?face:1} 1)`);vis(P.ph,m==='selfie');vis(P.nt,m==='dance');lids.forEach(e=>e.setAttribute('opacity',t%4200>4040?1:0));
@@ -63,14 +64,26 @@ if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!
 addEventListener('scroll',()=>{touch=performance.now();if(mode==='sleep')set('wave',2200);if(y&&!done){goal=x;gy=0;fast=8;mode='walk'}},{passive:true});
 addEventListener('pageshow',e=>{if(e.persisted){done=null;y=gy=0;set('wave',2600)}})}
 // فقاعة الترحيب
-const SAY={top:'أهلاً وسهلاً بكم!',about:'هذه أنا، تشرّفت بكم!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',apps:'جرّبوا تطبيقنا!',stars:'هؤلاء نجومي!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
-const PAGE={'star-':'أهلاً بكم مع نجومي!','sun-friend':'أهلاً بكم مع صديقة الشمس!','ali-jaber-hospital':'أهلاً بكم مع علي ولمعة!','naughty-idea':'أهلاً بكم مع الفكرة الشقية!','two-fishermen-numbers':'أهلاً بكم يا صيادين!','old-kuwaiti-house':'حيّاكم في بيتنا القديم!',rznama:'أهلاً بكم في رزنامتنا!'};
+const SAY={top:'أهلاً وسهلاً بكم!',about:'هذه أنا، تشرّفت بكم!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',mubadara:'هذه إنجازاتنا!',apps:'جرّبوا تطبيقنا!',stars:'هؤلاء نجومي!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
+const PAGE={'injazat-2026':'أهلاً بكم في إنجازاتي!',mubadara:'أهلاً بكم في إنجازات مبادرتنا!','star-':'أهلاً بكم مع نجومي!','sun-friend':'أهلاً بكم مع صديقة الشمس!','ali-jaber-hospital':'أهلاً بكم مع علي ولمعة!','naughty-idea':'أهلاً بكم مع الفكرة الشقية!','two-fishermen-numbers':'أهلاً بكم يا صيادين!','old-kuwaiti-house':'حيّاكم في بيتنا القديم!',rznama:'أهلاً بكم في رزنامتنا!'};
 bub.setAttribute('aria-hidden','true');bub.dir='rtl';
-bub.style.cssText='position:fixed;z-index:'+(STAND?9999:4)+';pointer-events:none;max-width:210px;background:#fff;color:#1f2a44;border:3px solid #1f2a44;border-radius:18px;padding:6px 14px;font:800 '+(STAND?15:17)+'px/1.5 Cairo,Tajawal,system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s'+(STAND?';right:8px;bottom:102px':';left:0;bottom:0');
-document.body.append(bub);
+bub.style.cssText='position:fixed;z-index:'+(STAND?9999:4)+';pointer-events:none;max-width:210px;background:#fff;color:#1f2a44;border:3px solid #1f2a44;border-radius:18px;padding:6px 14px;font:800 '+(STAND?15:17)+'px/1.5 Cairo,Tajawal,system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s'+(STAND?';right:8px;bottom:'+Math.round(SS0*1.133+7)+'px':';left:0;bottom:0');
+bub.className='petx';document.body.append(bub);
 const say=(t,ms)=>{if(!t)return;bub.textContent=t;bub.style.opacity=1;quiet=performance.now()+(ms||4200)};
 // تناديها الألعاب عند الإجابة: petSay(true) صحيحة، petSay(false) خاطئة
-window.petSay=ok=>{say(ok?'أحسنت!':'حاول مرة أخرى!',2600);set(ok?'dance':'wave',ok?2400:1800)};
+// petSay(ok,1) بلا صوت، لأن اللعبة نفسها تنطق الكلمة
+const syn=window.speechSynthesis;let voice=null,keep=null;
+const pick=()=>{try{const v=syn.getVoices().filter(v=>/^ar/i.test(v.lang));voice=v.find(x=>/laila|lila|mariam|salma|zariyah|hoda|amira|noura|amina|female|ليلى|مريم/i.test(x.name))||v.find(x=>/ar-SA/i.test(x.lang))||v[0]||null}catch(e){}};
+if(syn){pick();try{syn.onvoiceschanged=pick}catch(e){}
+// الآيباد لا يسمح بالصوت إلا بعد أول ضغطة
+addEventListener('click',()=>{try{if(syn.speaking||syn.pending)return;const u=new SpeechSynthesisUtterance(' ');u.volume=0;syn.speak(u)}catch(e){}},{once:true,capture:true});
+addEventListener('pagehide',()=>syn.cancel())}
+window.petTalk=(t,on={})=>{if(!syn)return false;try{syn.cancel();if(!voice)pick();const u=keep=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'ar-SA';if(voice)u.voice=voice;u.rate=on.rate||.9;u.pitch=1.15;
+u.onstart=()=>{if(keep!==u)return;quiet=0;set('talk',9e5);on.start?.()};u.onboundary=e=>{if(keep===u)on.word?.(e.charIndex)};
+const end=e=>{if(keep!==u)return;keep=null;if(mode==='talk')set('idle',900);on.end?.(e)};u.onend=()=>end(true);u.onerror=()=>end(false);syn.speak(u);return true}catch(e){return false}};
+window.petHush=()=>{keep=null;if(syn)syn.cancel();if(mode==='talk')set('idle',900)};
+window.petSay=(ok,mute)=>{if(!mute&&syn&&!syn.speaking){const t=ok?'أحسنت!':'حاول مرة أخرى!';try{if(!voice)pick();const u=keep=new SpeechSynthesisUtterance(t);u.lang=voice?voice.lang:'ar-SA';if(voice)u.voice=voice;u.rate=.95;u.pitch=1.15;syn.speak(u)}catch(e){}}
+say(ok?'أحسنت!':'حاول مرة أخرى!',2600);set(ok?'dance':'wave',ok?2400:1800)};
 const here=Object.keys(PAGE).find(k=>location.pathname.includes(k));
 setTimeout(()=>say(here?PAGE[here]:SAY.top,5000),700);
 if(!here){let now='top',wait=0;const spot=()=>{let id='top';for(const k of Object.keys(SAY)){const e=document.getElementById(k);if(e&&e.getBoundingClientRect().top<innerHeight*.55)id=k}if(id!==now){now=id;say(SAY[id]);if(!goal&&goal!==0&&mode==='idle')set('wave',2400)}};

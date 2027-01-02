@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنجازات مبادرة طفل يقرأ – روضة القصور</title>
+<link rel="icon" type="image/png" href="../assets/icon-games.png"><link rel="apple-touch-icon" href="../assets/icon-games.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fffdf6;color:#1f2a44;font:600 18px/1.8 Cairo,system-ui,sans-serif}h1,h2,h3{font-family:"Baloo Bhaijaan 2",Cairo,sans-serif;font-weight:800;margin:0;line-height:1.35}a{color:#1f4aa8}
+.in{width:min(1000px,100%);margin:auto;padding:0 20px}header{background:#1f4aa8;color:#fff;padding:14px 0 34px}header a{color:#fff;display:inline-block;padding:8px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.lg{display:flex;gap:10px}.lg img{width:68px;height:68px;border-radius:50%;background:#fff;object-fit:contain}
+h1{font-size:clamp(32px,6vw,52px);margin-top:12px}header p{margin:4px 0 0;color:#dbe7ff}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;padding:34px 0 10px}.hero b{display:block;font:800 clamp(34px,6vw,54px)/1.25 "Baloo Bhaijaan 2",Cairo,sans-serif;color:#1f4aa8}.hero p{margin:6px 0 0}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.steps i{aspect-ratio:1;border-radius:12px;border:3px solid #c9d3e6;display:grid;place-items:center;font:800 20px Cairo;color:#5b6884;background:#fff}.steps i.y{background:#2f7d3a;border-color:#1f2a44;color:#fff}
+.nums{display:grid;grid-template-columns:repeat(5,1fr);margin:30px 0 0;padding:0;list-style:none;border-block:3px solid #1f2a44}.nums li{padding:14px 8px;text-align:center}.nums li+li{border-inline-start:2px solid #dfe5f0}.nums b{display:block;font:800 40px/1.2 "Baloo Bhaijaan 2",Cairo,sans-serif;color:#c43d3d}
+h2{font-size:32px;margin:46px 0 14px}.st{display:grid;grid-template-columns:230px 1fr;gap:22px;padding:22px 0;border-top:2px solid #dfe5f0}.st h3{font-size:25px}.dt{color:#8a5a00;margin:0}.st p{margin:0}.ln{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:8px}.ln a{padding:6px 0}
+.kids{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}.kids a{color:inherit;text-decoration:none;font-weight:800;line-height:1.5;text-align:center;font-size:16px}.kids svg{display:block;width:100%;border:3px solid #1f2a44;border-radius:18px;margin-bottom:6px;background:#fff}
+.nx{background:#fff6d9;border-radius:22px;padding:20px 24px;margin-top:46px}.nx h2{margin:0 0 4px;font-size:27px}.nx p{margin:0}footer{margin-top:44px;padding:22px 0 190px;border-top:4px solid #ffc83d;text-align:center;font-weight:800}footer p{margin:0}
+a:focus-visible{outline:4px solid #3ba7e8;outline-offset:3px}
+@media(max-width:760px){.hero,.st{grid-template-columns:1fr;gap:12px}.nums{grid-template-columns:repeat(2,1fr)}.nums li+li{border:0}.nums li:first-child{grid-column:1/-1}.kids{grid-template-columns:repeat(2,1fr)}.lg img{width:54px;height:54px}}
+</style></head><body>
+<header><div class="in"><div class="top"><a href="../index.html#mubadara">رجوع للموقع</a><div class="lg"><img src="../assets/tifl-yaqra-logo.jpg" alt="شعار مبادرة طفل يقرأ"><img src="../injazat/rawdat-alqusour-logo.jpg" alt="شعار روضة القصور"></div></div>
+<h1>إنجازات مبادرة طفل يقرأ</h1><p>روضة القصور، العام الدراسي ٢٠٢٧/٢٠٢٦</p></div></header>
+<main class="in">
+<section class="hero"><div><b>٤ قصص من ١٢</b><p>أنهينا قصص الفصل الدراسي الأول كاملة، وتبقى ثماني قصص للفصل الثاني.</p></div><div class="steps" role="img" aria-label="أربع قصص منجزة من اثنتي عشرة" id="sp"></div></section>
+<ul class="nums"><li><b>٥</b>ألعاب تعليمية</li><li><b>٤</b>أناشيد</li><li><b>١٨</b>مشروعًا فنيًا</li><li><b>٥</b>قصص لنجومي</li><li><b>٩</b>شهادات تكريم</li></ul>
+<h2>قصص الفصل الأول</h2><div id="ss"></div>
+<h2>قصص نجومي الموهوبين</h2><div class="kids" id="kk"></div>
+<section class="nx"><h2>أدوات المبادرة</h2><p><a href="../rznama/index.html">رزنامة المبادرة</a> بمواعيد القصص والتقويم، وتطبيق <a href="../index.html#apps">لساني فصيح</a> لأصوات الحروف، و<a href="../index.html#certs">شهادات التكريم</a>.</p></section>
+</main>
+<footer><div class="in"><p>إعداد معلمة المبادرة أ. لولوة عدنان النجار</p></div></footer>
+<script src="../stories/stars.js"></script>
+<script>
+{const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+document.getElementById('sp').innerHTML=Array.from({length:12},(_,i)=>`<i class="${i<4?'y':''}">${i<4?'✓':A(i+1)}</i>`).join('');
+// القصص المنفَّذة: الاسم، التاريخ، التفعيل، اللعبة، النشيد، المشاريع الفنية
+const L=[["علي في مستشفى جابر", "من ٢٢ إلى ٢٦ نوفمبر ٢٠٢٦", "رافق الأطفال عليًّا وقطرة الماء «لمعة» في زيارته لمستشفى جابر، عبر قصة مصوّرة ونشيد، وثماني ألعاب قصيرة: ترتيب أحداث القصة، ومطاردة الجراثيم بالصابون، واختيار الطعام الصحي، والمتاهة.", "ali-jaber-hospital", "550s5zl4wkowzd5", ""], ["الفكرة الشقية", "من ٢٩ نوفمبر إلى ١٠ ديسمبر ٢٠٢٦", "ساعد الأطفال دانة وأهل المدينة على تحويل الأشياء العملاقة إلى أشياء نافعة، عبر قصة بالفيديو ونشيد، ولعبة من سبع مراحل: سحب الأشياء إلى أصحابها، وإكمال الجملة الجميلة، والإجابة عن أسئلة القصة.", "naughty-idea", "dewoxnczyp8ycqb", ""], ["صديقة الشمس", "من ١٣ إلى ١٧ ديسمبر ٢٠٢٦", "تعرّف الأطفال على الزهرة والشمس وفصول السنة، عبر قصة بالفيديو ونشيد، ولعبة مغامرة من أربع مراحل بأسئلة مسموعة، وملف ٨ مشاريع فنية في البيت منها زهرة دوّار الشمس ودولاب الفصول، وفي آخره شهادة «صديق الشمس».", "sun-friend", "i632l9sdgz8k0gp", "sun-friend-art-projects"], ["صيادان في رحلة الأعداد", "من ٢٠ إلى ٢٤ ديسمبر ٢٠٢٦", "تعلّم الأطفال العدّ من ١ إلى ١٠ وماذا قبل وماذا بعد، عبر قصة مصوّرة ونشيد، ولعبة من عشر محطات يجمعون فيها اللؤلؤ، وملف ١٠ مشاريع فنية منها محارة اللؤلؤة ومركب الصيادَين، وفي آخره شهادة «بطل الأعداد».", "two-fishermen-numbers", "ld23y7wqcdu2sh8", "two-fishermen-art-projects"]];
+document.getElementById('ss').innerHTML=L.map(s=>`<article class="st"><div><h3>${s[0]}</h3><p class="dt">${s[1]}</p></div><div><p>${s[2]}</p><div class="ln"><a href="../projects/${s[3]}.html">اللعبة</a><a href="https://canva.link/${s[4]}">النشيد</a>${s[5]?`<a href="../art/${s[5]}.pdf">المشاريع الفنية</a>`:''}</div></div></article>`).join('');
+document.getElementById('kk').innerHTML=STARS.list.map(s=>`<a href="../stories/${s.id}.html">${STARS.art(s.id)}${s.name}</a>`).join('')}
+</script>
+<script src="../shakhsiya/pet.js?v=6"></script>
+<script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
