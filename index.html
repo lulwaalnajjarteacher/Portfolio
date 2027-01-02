@@ -60,6 +60,15 @@ section h2{font-size:clamp(34px,5vw,48px);margin-bottom:6px}
 #apps{background:#eafaf8}
 .app .play{background:#2ec4b6;box-shadow:0 5px 0 #1d8f85}
 .app .play:active{box-shadow:0 2px 0 #1d8f85}
+#about{padding:clamp(40px,6vw,68px) 0;background:#fff}
+.about{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+.about>div{border:3px solid var(--line);border-radius:28px;padding:24px 26px}
+.about .me{display:flex;gap:22px;align-items:flex-start}
+.about img{width:clamp(88px,13vw,128px);height:auto;aspect-ratio:1;border-radius:28px;flex:none}
+.about .in{background:#eef3ff;border-color:#d3defa}
+.about h2{font-size:clamp(28px,3.6vw,36px)}.about .in h2{color:#1f4aa8}
+.about p{margin:8px 0 0;font-weight:500}
+@media(max-width:820px){.about{grid-template-columns:1fr}}@media(max-width:520px){.about .me{flex-direction:column;align-items:center;text-align:center}}
 #calendar{background:#eef3ff}
 .cal .play{background:#1f4aa8;box-shadow:0 5px 0 #143580}
 .cal .play:active{box-shadow:0 2px 0 #143580}
@@ -172,6 +181,22 @@ footer{background:var(--sun);padding:22px 0;font-weight:800;font-size:15px;text-
     </g>
   </svg>
 </div></header>
+
+<section id="about"><div class="wrap about">
+  <div class="me">
+    <img src="shakhsiya/icon.png" alt="رسمة كرتونية للمعلمة" width="128" height="128">
+    <div>
+      <h2>من أنا؟</h2>
+      <p>أنا لولوة عدنان النجار، معلمة رياض أطفال في روضة القصور، ومعلمة مبادرة «طفل يقرأ». أحمل ماجستير في الصحة النفسية وبكالوريوس تربية تخصص رياض أطفال، وحصلت على لقب «معلم متميز» للعام ٢٠٢٣ / ٢٠٢٤.</p>
+      <p>أحوّل قصص المبادرة إلى ألعاب وأناشيد ومشاريع فنية، ليحب الطفل القراءة ويتعلّم وهو يلعب.</p>
+    </div>
+  </div>
+  <div class="in">
+    <h2>عن المبادرة</h2>
+    <p>«طفل يقرأ» مبادرة وطنية أطلقتها وزارة التربية لمرحلة رياض الأطفال، تنمّي لغة الطفل واستماعه وتعبيره من خلال القصة والأنشطة.</p>
+    <p>مع كل قصة نسمع ونتحدث ونلعب، ويشاركنا الأهل من البيت.</p>
+  </div>
+</div></section>
 
 <section id="games"><div class="wrap">
   <h2>الألعاب</h2>
