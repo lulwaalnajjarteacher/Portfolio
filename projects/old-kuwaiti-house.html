@@ -269,13 +269,13 @@ footer a{color:inherit}
       if (tries === 0) score++;
       el.classList.add("right");
       $("gHint").textContent = "صح! أحسنت 👏"; $("gStars").textContent = stars();
-      say("صح! أحسنت");
+      say("صح! أحسنت"); window.petSay?.(true);
       setTimeout(next, 1300);
     } else {
       tries++;
       el.classList.remove("wrong"); void el.getBBox(); el.classList.add("wrong");
       $("gHint").textContent = `هذا ${places[id].t}. حاول مرة ثانية!`;
-      say(`هذا ${nameFor(id)}. حاول مرة ثانية`);
+      say(`هذا ${nameFor(id)}. حاول مرة ثانية`); window.petSay?.(false);
     }
   }
   function finish(){
@@ -297,6 +297,6 @@ footer a{color:inherit}
 })();
 </script>
 <script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../shakhsiya/pet.js?v=4" data-stand></script>
+<script src="../shakhsiya/pet.js?v=5" data-stand></script>
 </body>
 </html>

@@ -1052,11 +1052,13 @@ function playTone(freq, type = 'sine', duration = 0.25, delay = 0) {
 }
 
 function playSuccess() {
+  window.petSay?.(true);
   playTone(523.25, 'triangle', 0.18, 0);
   playTone(659.25, 'triangle', 0.18, 0.12);
   playTone(783.99, 'triangle', 0.3, 0.24);
 }
 function playError() {
+  window.petSay?.(false);
   playTone(240, 'sawtooth', 0.22, 0);
   playTone(190, 'sawtooth', 0.28, 0.15);
 }
@@ -1967,6 +1969,6 @@ updateHeaderStats();
 renderHome();
 </script>
 <script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../shakhsiya/pet.js?v=4" data-stand></script>
+<script src="../shakhsiya/pet.js?v=5" data-stand></script>
 </body>
 </html>

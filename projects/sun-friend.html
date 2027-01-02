@@ -1811,7 +1811,7 @@
 
       if (selectedIndex === qData.correctIndex) {
         // إجابة صحيحة!
-        sound.correct();
+        sound.correct(); window.petSay?.(true);
         allBtns.forEach(b => (b.disabled = true));
         btnEl.classList.add("correct-anim");
 
@@ -1857,7 +1857,7 @@
 
       } else {
         // إجابة خاطئة -> رسالة تشجيعية والسماح بالمحاولة مجدداً
-        sound.wrong();
+        sound.wrong(); window.petSay?.(false);
         btnEl.classList.remove("wrong-anim");
         void btnEl.offsetWidth;
         btnEl.classList.add("wrong-anim");
@@ -2748,6 +2748,6 @@
     };
   </script>
 <script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../shakhsiya/pet.js?v=4" data-stand></script>
+<script src="../shakhsiya/pet.js?v=5" data-stand></script>
 </body>
 </html>

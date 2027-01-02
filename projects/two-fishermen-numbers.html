@@ -261,7 +261,7 @@ function spawn(){
 function move(d){if(!S||paused)return;S.lane=Math.max(0,Math.min(2,S.lane+d));tone(440,.05,'triangle',.06)}
 function resolve(r){
   r.hit=true;const ok=S.lane===r.correct;S.marks[S.done]=ok;S.done++;
-  if(ok){S.pearls++;S.right++;S.streak++;store.pearls++;
+  window.petSay?.(ok);if(ok){S.pearls++;S.right++;S.streak++;store.pearls++;
     if(S.streak%3===0){S.pearls++;store.pearls++;say('ثلاث متتالية! لؤلؤة إضافية','#ffc83d')}else say(['أحسنت!','صيد موفق!','ممتاز يا بحّار!','رائع!'][rnd(0,3)],'#fff');
     save();good();
     for(let i=0;i<18;i++)S.fx.push({x:laneX(r.correct),y:boatY()-30,vx:(Math.random()-.5)*220,vy:-Math.random()*260-60,l:1,c:i%2?'#fff':'#ffc83d'});
@@ -428,6 +428,6 @@ hud();
 }
 </script>
 <script data-goatcounter="https://lukwaalnajjar.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="../shakhsiya/pet.js?v=4" data-stand></script>
+<script src="../shakhsiya/pet.js?v=5" data-stand></script>
 </body>
 </html>

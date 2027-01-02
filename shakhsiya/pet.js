@@ -63,15 +63,17 @@ if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!
 addEventListener('scroll',()=>{touch=performance.now();if(mode==='sleep')set('wave',2200);if(y&&!done){goal=x;gy=0;fast=8;mode='walk'}},{passive:true});
 addEventListener('pageshow',e=>{if(e.persisted){done=null;y=gy=0;set('wave',2600)}})}
 // فقاعة الترحيب
-const SAY={top:'أهلاً وسهلاً بكم!',about:'هذه أنا، تشرّفت بكم!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',apps:'جرّبوا تطبيقنا!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
-const PAGE={'sun-friend':'أهلاً بكم مع صديقة الشمس!','ali-jaber-hospital':'أهلاً بكم مع علي ولمعة!','naughty-idea':'أهلاً بكم مع الفكرة الشقية!','two-fishermen-numbers':'أهلاً بكم يا صيادين!','old-kuwaiti-house':'حيّاكم في بيتنا القديم!',rznama:'أهلاً بكم في رزنامتنا!'};
+const SAY={top:'أهلاً وسهلاً بكم!',about:'هذه أنا، تشرّفت بكم!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',apps:'جرّبوا تطبيقنا!',stars:'هؤلاء نجومي!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
+const PAGE={'star-':'أهلاً بكم مع نجومي!','sun-friend':'أهلاً بكم مع صديقة الشمس!','ali-jaber-hospital':'أهلاً بكم مع علي ولمعة!','naughty-idea':'أهلاً بكم مع الفكرة الشقية!','two-fishermen-numbers':'أهلاً بكم يا صيادين!','old-kuwaiti-house':'حيّاكم في بيتنا القديم!',rznama:'أهلاً بكم في رزنامتنا!'};
 bub.setAttribute('aria-hidden','true');bub.dir='rtl';
 bub.style.cssText='position:fixed;z-index:'+(STAND?9999:4)+';pointer-events:none;max-width:210px;background:#fff;color:#1f2a44;border:3px solid #1f2a44;border-radius:18px;padding:6px 14px;font:800 '+(STAND?15:17)+'px/1.5 Cairo,Tajawal,system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s'+(STAND?';right:8px;bottom:102px':';left:0;bottom:0');
 document.body.append(bub);
 const say=(t,ms)=>{if(!t)return;bub.textContent=t;bub.style.opacity=1;quiet=performance.now()+(ms||4200)};
+// تناديها الألعاب عند الإجابة: petSay(true) صحيحة، petSay(false) خاطئة
+window.petSay=ok=>{say(ok?'أحسنت!':'حاول مرة أخرى!',2600);set(ok?'dance':'wave',ok?2400:1800)};
 const here=Object.keys(PAGE).find(k=>location.pathname.includes(k));
 setTimeout(()=>say(here?PAGE[here]:SAY.top,5000),700);
 if(!here){let now='top',wait=0;const spot=()=>{let id='top';for(const k of Object.keys(SAY)){const e=document.getElementById(k);if(e&&e.getBoundingClientRect().top<innerHeight*.55)id=k}if(id!==now){now=id;say(SAY[id]);if(!goal&&goal!==0&&mode==='idle')set('wave',2400)}};
 addEventListener('scroll',()=>{clearTimeout(wait);wait=setTimeout(spot,220)},{passive:true});
-addEventListener('click',e=>{const c=e.target.closest?.('.card');if(c)say({story:'هيا نقرأ!',song:'هيا ننشد!',app:'هيا نتعلّم!',art:'هيا نصنع!',cert:'مبروك!',file:'تفضّلوا!',cal:'هيا نرى المواعيد!'}[[...c.classList].find(x=>x!=='card')]||'هيا نلعب!',2600)},true)}
+addEventListener('click',e=>{const c=e.target.closest?.('.card');if(c)say({star:'هيا نقرأ!',story:'هيا نقرأ!',song:'هيا ننشد!',app:'هيا نتعلّم!',art:'هيا نصنع!',cert:'مبروك!',file:'تفضّلوا!',cal:'هيا نرى المواعيد!'}[[...c.classList].find(x=>x!=='card')]||'هيا نلعب!',2600)},true)}
 requestAnimationFrame(tick)})();
