@@ -32,14 +32,15 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const box=document.createElement('div');box.setAttribute('aria-hidden','true');
 box.style.cssText=`position:fixed;left:0;bottom:0;width:${Z}px;height:${Math.round(Z*1.133)}px;z-index:4;pointer-events:none;will-change:transform;user-select:none;-webkit-user-select:none`;
 box.innerHTML=`<svg viewBox="-95 -222 190 226" width="${Z}" height="${Math.round(Z*1.133)}" style="display:block;overflow:visible"><g class="up" style="pointer-events:none">${her}</g>
+<g class="tag" transform="translate(${STAND?-60:60} -28)"><path d="M0 -17V-27" stroke="${K}" stroke-width="3"/><circle cy="-28" r="3.500" fill="#ffc83d" stroke="${K}" stroke-width="2"/><rect x="-38" y="-18" width="76" height="37" rx="9" fill="#fff" stroke="${K}" stroke-width="3.500"/><text y="9" font-size="27" font-weight="800" font-family="Cairo,Tajawal,system-ui,sans-serif" text-anchor="middle" direction="rtl" fill="#1f4aa8">لؤلؤة</text></g>
 <g class="ly" transform="translate(-112 -210) scale(.6)" style="display:none;pointer-events:none"><path d="M14 352C6 330 18 312 46 312H170C196 312 200 336 192 352Z" fill="#fff" stroke="${K}" stroke-width="5"/><g transform="translate(112 246) rotate(-78)">${head('sleep')}</g><g stroke="${K}" stroke-width="5" stroke-linejoin="round"><path d="M178 352C168 300 180 254 216 244C290 226 356 276 364 352Z" fill="#c9d05c"/><path d="M178 352C168 300 180 254 216 244C232 240 240 246 234 258C216 286 214 322 220 352Z" fill="#fff8e6"/></g><g fill="#1f4aa8" font-weight="700" font-family="sans-serif"><text class="z" x="176" y="170" font-size="40">z</text><text class="z" x="176" y="170" font-size="52">z</text></g></g></svg>`;
 if(STAND){box.style.left='auto';box.style.right='0';box.style.zIndex=9999;box.style.width=SS0+'px';box.style.height=Math.round(SS0*1.133)+'px';const v=box.querySelector('svg');v.setAttribute('width',SS0);v.setAttribute('height',Math.round(SS0*1.133));box.querySelectorAll('.up,.ly').forEach(e=>e.style.pointerEvents='none')}
 document.body.append(box);{const s=document.createElement('style');s.textContent='@media print{.petx{display:none!important}}';document.head.append(s);box.className='petx'}
 const bub=document.createElement('div');let quiet=0;
-const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt'),mo:q('.mo')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
+const q=c=>box.querySelector(c),vis=(e,v)=>{e.style.display=v?'':'none'},up=q('.up'),ly=q('.ly'),tag=q('.tag'),P={a1:q('.a1'),a2:q('.a2'),l1:q('.l1'),l2:q('.l2'),bd:q('.bd'),ph:q('.ph'),nt:q('.nt'),mo:q('.mo')},lids=box.querySelectorAll('.lid'),notes=[...P.nt.children],zs=box.querySelectorAll('.z');
 const rot=(e,a,x,y)=>e.setAttribute('transform',`rotate(${a.toFixed(1)} ${x} ${y})`),W=()=>document.documentElement.clientWidth;
 let y=0,gy=0,fast=1,done=null,x=Math.min(W()-Z,40),goal=null,mode='wave',until=performance.now()+2800,last=0,touch=performance.now(),face=1,hop=-1e4;
-const set=(m,ms)=>{mode=m;goal=null;fast=1;until=performance.now()+(ms||0);vis(up,m!=='sleep');vis(ly,m==='sleep')};
+const set=(m,ms)=>{mode=m;goal=null;fast=1;until=performance.now()+(ms||0);vis(up,m!=='sleep');vis(ly,m==='sleep');vis(tag,m!=='sleep')};
 const walk=()=>{goal=Math.random()*Math.max(0,W()-Z);gy=0;face=goal<x?-1:1;mode='walk'};
 function draw(t){const s=Math.sin(t/115),m=mode;let a1=0,a2=0,l=0,bx=0,by=Math.sin(t/600)*1.5,br=0;
  if(m==='walk'){l=24*s;a1=-24*s;a2=24*s;by=-3*Math.abs(s);br=2*s}if(m==='wave')a2=-145+20*Math.sin(t/90);
@@ -56,7 +57,7 @@ function tick(t){if(!box.isConnected)return;const d=Math.min(50,t-last);last=t;x
  else if(mode!=='sleep'&&t>until){if(t-touch>45000&&!STAND)set('sleep');else if(mode!=='idle')set('idle',900);else if(!calm){const u=Math.random();u<(STAND?.3:.12)?set('dance',4500):u<(STAND?.45:.2)?set('selfie',2800):STAND?set('idle',5000+Math.random()*6000):walk()}}
  draw(t);if(t>quiet)bub.style.opacity=0;else if(!STAND){const w=bub.offsetWidth;bub.style.transform=`translate(${Math.max(6,Math.min(W()-w-6,x+Z/2-w/2)).toFixed(1)}px,${(y-Z*1.1).toFixed(1)}px)`}requestAnimationFrame(tick)}
 // تتجه إلى المكان الذي يضغطه الزائر وتوقف عنده
-const go=(tx,ty,f)=>{touch=performance.now();goal=Math.max(0,Math.min(W()-Z,tx));gy=Math.max(-innerHeight+Z*1.3,Math.min(0,ty));face=goal<x?-1:1;vis(up,1);vis(ly,0);mode='walk';done=f||null;fast=f?Math.max(8,Math.hypot(goal-x,gy-y)/(600*.06)):6};
+const go=(tx,ty,f)=>{touch=performance.now();goal=Math.max(0,Math.min(W()-Z,tx));gy=Math.max(-innerHeight+Z*1.3,Math.min(0,ty));face=goal<x?-1:1;vis(up,1);vis(ly,0);vis(tag,1);mode='walk';done=f||null;fast=f?Math.max(8,Math.hypot(goal-x,gy-y)/(600*.06)):6};
 if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!c)return go(e.clientX-Z/2,0);
  const k=c.getBoundingClientRect(),a=e.target.closest('a[href]'),open=a&&!a.target&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&e.button===0;
  if(!open||calm)return go(k.left+k.width/2-Z/2,k.bottom-innerHeight);
@@ -64,7 +65,7 @@ if(!STAND){addEventListener('click',e=>{const c=e.target.closest?.('.card');if(!
 addEventListener('scroll',()=>{touch=performance.now();if(mode==='sleep')set('wave',2200);if(y&&!done){goal=x;gy=0;fast=8;mode='walk'}},{passive:true});
 addEventListener('pageshow',e=>{if(e.persisted){done=null;y=gy=0;set('wave',2600)}})}
 // فقاعة الترحيب
-const SAY={top:'أهلاً وسهلاً بكم!',about:'هذه أنا، تشرّفت بكم!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',mubadara:'هذه إنجازاتنا!',apps:'جرّبوا تطبيقنا!',stars:'هؤلاء نجومي!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
+const SAY={top:'أهلاً وسهلاً، أنا لؤلؤة!',about:'تشرّفت بكم، أنا لؤلؤة!',games:'أهلاً بكم في الألعاب!',calendar:'هنا مواعيد قصصنا!',mubadara:'هذه إنجازاتنا!',apps:'جرّبوا تطبيقنا!',stars:'هؤلاء نجومي!',stories:'أهلاً بكم في القصص!',songs:'هيا ننشد معاً!',art:'ما أجمل أعمالكم!',certs:'مبروك لأبطالنا!',files:'تفضّلوا بالملفات!',contact:'يسعدني تواصلكم!'};
 const PAGE={'injazat-2026':'أهلاً بكم في إنجازاتي!',mubadara:'أهلاً بكم في إنجازات مبادرتنا!','star-':'أهلاً بكم مع نجومي!','sun-friend':'أهلاً بكم مع صديقة الشمس!','ali-jaber-hospital':'أهلاً بكم مع علي ولمعة!','naughty-idea':'أهلاً بكم مع الفكرة الشقية!','two-fishermen-numbers':'أهلاً بكم يا صيادين!','old-kuwaiti-house':'حيّاكم في بيتنا القديم!',rznama:'أهلاً بكم في رزنامتنا!'};
 bub.setAttribute('aria-hidden','true');bub.dir='rtl';
 bub.style.cssText='position:fixed;z-index:'+(STAND?9999:4)+';pointer-events:none;max-width:210px;background:#fff;color:#1f2a44;border:3px solid #1f2a44;border-radius:18px;padding:6px 14px;font:800 '+(STAND?15:17)+'px/1.5 Cairo,Tajawal,system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .25s'+(STAND?';right:8px;bottom:'+Math.round(SS0*1.133+7)+'px':';left:0;bottom:0');
